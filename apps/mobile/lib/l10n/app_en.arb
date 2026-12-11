@@ -323,5 +323,450 @@
       }
     }
   },
-  "cardOtherCurrencies": "Other currencies (no rate yet):"
+  "cardOtherCurrencies": "Other currencies (no rate yet):",
+  "budgetsTitle": "Budget & savings",
+  "budgetMonthly": "Monthly budget",
+  "budgetNone": "No monthly budget yet.",
+  "budgetSet": "Set budget",
+  "budgetSpentOf": "{spent} of {limit}",
+  "@budgetSpentOf": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetRemaining": "Remaining: {amount}",
+  "@budgetRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetOver": "Over by {amount}",
+  "@budgetOver": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "budgetCategories": "Category budgets",
+  "budgetAddCategory": "Add category budget",
+  "budgetAmount": "Budget amount",
+  "budgetZeroRemoves": "Enter 0 to remove it.",
+  "budgetAlert": "{name}: {percent}% of the budget used",
+  "@budgetAlert": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "limitsTitle": "Spending limits",
+  "limitDaily": "Daily limit",
+  "limitWeekly": "Weekly limit",
+  "limitToday": "Spent today: {amount}",
+  "@limitToday": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "limitThisWeek": "Spent this week: {amount}",
+  "@limitThisWeek": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "limitAverage": "Daily average this month: {amount}",
+  "@limitAverage": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "monthStartDay": "Financial month starts on day",
+  "monthStartHint": "Changing it does not change past records.",
+  "planTitle": "Monthly plan",
+  "planExpectedIncome": "Expected income",
+  "planIncomeHint": "Based on recurring income, or edit it.",
+  "planBills": "Bills",
+  "planInstallments": "Installments and debts",
+  "planRecurring": "Recurring expenses",
+  "planGoals": "Savings goals",
+  "planAvailable": "Available to spend",
+  "goalsTitle": "Savings goals",
+  "goalsEmpty": "No goals yet.",
+  "goalAdd": "Add goal",
+  "goalName": "Goal name",
+  "goalTarget": "Target amount",
+  "goalDeadline": "Target date (optional)",
+  "goalNoDeadline": "No date",
+  "goalDeposit": "Add money",
+  "goalWithdraw": "Take money",
+  "goalSaved": "{saved} of {target} · {percent}%",
+  "@goalSaved": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "goalPerMonth": "{amount} per month to finish on time",
+  "@goalPerMonth": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalPerWeek": "{amount} per week",
+  "@goalPerWeek": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalDone": "Goal reached! 🎉",
+  "goalEarmarkHint": "Money stays in your accounts but is set aside from what you can spend.",
+  "goalArchive": "Archive goal",
+  "emergencyTitle": "Emergency fund",
+  "emergencySetup": "Set up emergency fund",
+  "emergencyMonths": "Months of essential spending",
+  "emergencyAuto": "Automatic target: {amount}",
+  "@emergencyAuto": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyAutoHint": "Average essential spending of the last 3 months × months.",
+  "emergencyManual": "Set the target manually",
+  "emergencyWithdrawWarning": "You are taking money from your emergency fund.",
+  "emergencyLow": "Emergency fund is below 50% of its target.",
+  "canBuyTitle": "Can I buy it?",
+  "canBuyPrice": "Price",
+  "canBuyCheck": "Check",
+  "canBuyYes": "Yes, you can afford it.",
+  "canBuyCareful": "You can, but be careful.",
+  "canBuyNo": "Not now.",
+  "canBuyAvailable": "Spendable now (balances minus savings): {amount}",
+  "@canBuyAvailable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "canBuyUpcoming": "Commitments in the next 30 days: {amount}",
+  "@canBuyUpcoming": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "canBuyAfter": "Left after buying and commitments: {amount}",
+  "@canBuyAfter": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonNotEnoughCash": "The price is more than your spendable money.",
+  "reasonBreaksCommitments": "You would not cover upcoming bills and installments.",
+  "reasonOverBudget": "It is more than what is left of this month's budget.",
+  "reasonDelaysGoals": "It would delay your savings goals.",
+  "reasonAffordable": "Money covers the purchase and your commitments.",
+  "canBuyBaseOnly": "Only accounts in your base currency are counted.",
+  "debtsTitle": "Debts & installments",
+  "debtPayable": "I owe",
+  "debtReceivable": "Owed to me",
+  "debtsEmpty": "No debts here.",
+  "debtAdd": "Add debt",
+  "debtCounterparty": "Person or company",
+  "debtTotal": "Total amount",
+  "debtHasInstallments": "Pay in installments",
+  "debtInstallmentAmount": "Installment amount",
+  "debtInstallmentCount": "Number of installments",
+  "debtFirstDue": "First due date",
+  "debtFrequency": "Frequency",
+  "debtRemaining": "Remaining: {amount}",
+  "@debtRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPaid": "Paid: {amount}",
+  "@debtPaid": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "debtPay": "Pay",
+  "debtCollect": "Collect",
+  "debtClosed": "Settled",
+  "debtNext": "Next: {amount} on {date}",
+  "@debtNext": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "debtOverdue": "Overdue",
+  "debtInstallments": "Installments",
+  "debtPayments": "Payments",
+  "debtUndoPayment": "Undo payment",
+  "debtOverpay": "This is more than what is left.",
+  "debtDelete": "Delete debt",
+  "billsTitle": "Bills & subscriptions",
+  "billsEmpty": "No bills yet.",
+  "billAdd": "Add bill",
+  "billName": "Provider name",
+  "billType": "Type",
+  "billNextDue": "Next due date",
+  "billPay": "Pay now",
+  "billPaid": "Paid",
+  "billDue": "Due",
+  "billCancelled": "Cancelled",
+  "billCancel": "Stop this bill",
+  "billCancelHint": "Paid expenses are kept.",
+  "billUndo": "Undo payment",
+  "billMonthlyTotal": "Subscriptions: {month} per month · {year} per year",
+  "@billMonthlyTotal": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "billPriceUp": "Price went up from {old} to {now}",
+  "@billPriceUp": {
+    "placeholders": {
+      "old": {
+        "type": "String"
+      },
+      "now": {
+        "type": "String"
+      }
+    }
+  },
+  "billHistory": "History",
+  "billAlreadyPaid": "This bill is already paid.",
+  "billTypeElectricity": "Electricity",
+  "billTypeWater": "Water",
+  "billTypeGas": "Gas",
+  "billTypeInternet": "Internet",
+  "billTypeMobile": "Mobile",
+  "billTypeRent": "Rent",
+  "billTypeDigital": "Digital subscription",
+  "billTypeAnnual": "Annual subscription",
+  "billTypeOther": "Other",
+  "freqDaily": "Daily",
+  "freqWeekly": "Weekly",
+  "freqMonthly": "Monthly",
+  "freqQuarterly": "Every 3 months",
+  "freqSemiannual": "Every 6 months",
+  "freqYearly": "Yearly",
+  "freqCustom": "Custom",
+  "freqOnce": "One time",
+  "freqEveryDays": "Every how many days?",
+  "recurringTitle": "Recurring",
+  "recurringEmpty": "No recurring items yet.",
+  "recurringAdd": "Add recurring item",
+  "recurringStart": "Start date",
+  "recurringEnd": "End date (optional)",
+  "recurringRemind": "Remind days before",
+  "recurringNext": "Next: {date}",
+  "@recurringNext": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "recurringPause": "Pause",
+  "recurringResume": "Resume",
+  "recurringPaused": "Paused",
+  "recurringBillHint": "For bills, use the Bills section so payments are not counted twice.",
+  "recurringCreated": "{count} recurring transactions were added.",
+  "@recurringCreated": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "periodCloseTitle": "Close financial period",
+  "periodCloseCurrent": "Close {period}",
+  "@periodCloseCurrent": {
+    "placeholders": {
+      "period": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCloseHint": "Closing saves a final summary and blocks accidental changes. You can reopen it.",
+  "periodReopen": "Reopen",
+  "periodReopenConfirm": "Reopen this period? Changes will be allowed again.",
+  "periodClosed": "Closed",
+  "periodReopened": "Reopened",
+  "periodSummary": "Income {income} · Expenses {expenses} · Net {net}",
+  "@periodSummary": {
+    "placeholders": {
+      "income": {
+        "type": "String"
+      },
+      "expenses": {
+        "type": "String"
+      },
+      "net": {
+        "type": "String"
+      }
+    }
+  },
+  "notificationsTitle": "Notifications",
+  "notificationsEmpty": "Nothing needs your attention.",
+  "alertBillDue": "{name} is due on {date}",
+  "@alertBillDue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertBillOverdue": "{name} is overdue since {date}",
+  "@alertBillOverdue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertInstallmentDue": "{name}: installment of {amount} due on {date}",
+  "@alertInstallmentDue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertInstallmentOverdue": "{name}: installment overdue since {date}",
+  "@alertInstallmentOverdue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertRecurring": "{name} will be recorded on {date}",
+  "@alertRecurring": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alertGoalDone": "Goal reached: {name}",
+  "@alertGoalDone": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "notifChannelName": "Reminders",
+  "notifPermissionHint": "Allow notifications to get reminders before bills and installments.",
+  "settingsNotifications": "Reminders",
+  "settingsNotificationsOn": "Reminder notifications",
+  "menuGoals": "Savings goals",
+  "menuEmergency": "Emergency fund",
+  "menuCanBuy": "Can I buy it?",
+  "menuBills": "Bills & subscriptions",
+  "menuRecurring": "Recurring",
+  "menuPeriodClose": "Close period",
+  "menuNotifications": "Notifications",
+  "commonDate": "Date",
+  "commonDays": "{count} days",
+  "@commonDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cardGoalsSummary": "{count} goals · {percent}% overall",
+  "@cardGoalsSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "cardNoBillsDue": "No bills due in the next 7 days.",
+  "cardNoDebtsDue": "No installments due in the next 30 days.",
+  "notifInstallmentDue": "{name}: an installment is due on {date}",
+  "@notifInstallmentDue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

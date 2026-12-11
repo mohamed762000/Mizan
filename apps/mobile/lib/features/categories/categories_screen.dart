@@ -107,6 +107,8 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
           ),
         ],
       ),
+      // Start side, so it never covers the shell's (+) button.
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('category-add'),
         onPressed: () => _edit(),

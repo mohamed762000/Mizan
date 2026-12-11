@@ -1480,6 +1480,1026 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Other currencies (no rate yet):'**
   String get cardOtherCurrencies;
+
+  /// No description provided for @budgetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget & savings'**
+  String get budgetsTitle;
+
+  /// No description provided for @budgetMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly budget'**
+  String get budgetMonthly;
+
+  /// No description provided for @budgetNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No monthly budget yet.'**
+  String get budgetNone;
+
+  /// No description provided for @budgetSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set budget'**
+  String get budgetSet;
+
+  /// No description provided for @budgetSpentOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{spent} of {limit}'**
+  String budgetSpentOf(String spent, String limit);
+
+  /// No description provided for @budgetRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {amount}'**
+  String budgetRemaining(String amount);
+
+  /// No description provided for @budgetOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Over by {amount}'**
+  String budgetOver(String amount);
+
+  /// No description provided for @budgetCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Category budgets'**
+  String get budgetCategories;
+
+  /// No description provided for @budgetAddCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category budget'**
+  String get budgetAddCategory;
+
+  /// No description provided for @budgetAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget amount'**
+  String get budgetAmount;
+
+  /// No description provided for @budgetZeroRemoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter 0 to remove it.'**
+  String get budgetZeroRemoves;
+
+  /// No description provided for @budgetAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {percent}% of the budget used'**
+  String budgetAlert(String name, int percent);
+
+  /// No description provided for @limitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spending limits'**
+  String get limitsTitle;
+
+  /// No description provided for @limitDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily limit'**
+  String get limitDaily;
+
+  /// No description provided for @limitWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly limit'**
+  String get limitWeekly;
+
+  /// No description provided for @limitToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent today: {amount}'**
+  String limitToday(String amount);
+
+  /// No description provided for @limitThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent this week: {amount}'**
+  String limitThisWeek(String amount);
+
+  /// No description provided for @limitAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily average this month: {amount}'**
+  String limitAverage(String amount);
+
+  /// No description provided for @monthStartDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial month starts on day'**
+  String get monthStartDay;
+
+  /// No description provided for @monthStartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Changing it does not change past records.'**
+  String get monthStartHint;
+
+  /// No description provided for @planTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get planTitle;
+
+  /// No description provided for @planExpectedIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected income'**
+  String get planExpectedIncome;
+
+  /// No description provided for @planIncomeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Based on recurring income, or edit it.'**
+  String get planIncomeHint;
+
+  /// No description provided for @planBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get planBills;
+
+  /// No description provided for @planInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments and debts'**
+  String get planInstallments;
+
+  /// No description provided for @planRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring expenses'**
+  String get planRecurring;
+
+  /// No description provided for @planGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get planGoals;
+
+  /// No description provided for @planAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available to spend'**
+  String get planAvailable;
+
+  /// No description provided for @goalsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get goalsTitle;
+
+  /// No description provided for @goalsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No goals yet.'**
+  String get goalsEmpty;
+
+  /// No description provided for @goalAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add goal'**
+  String get goalAdd;
+
+  /// No description provided for @goalName.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal name'**
+  String get goalName;
+
+  /// No description provided for @goalTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'Target amount'**
+  String get goalTarget;
+
+  /// No description provided for @goalDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Target date (optional)'**
+  String get goalDeadline;
+
+  /// No description provided for @goalNoDeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'No date'**
+  String get goalNoDeadline;
+
+  /// No description provided for @goalDeposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get goalDeposit;
+
+  /// No description provided for @goalWithdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Take money'**
+  String get goalWithdraw;
+
+  /// No description provided for @goalSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{saved} of {target} · {percent}%'**
+  String goalSaved(String saved, String target, int percent);
+
+  /// No description provided for @goalPerMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per month to finish on time'**
+  String goalPerMonth(String amount);
+
+  /// No description provided for @goalPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} per week'**
+  String goalPerWeek(String amount);
+
+  /// No description provided for @goalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached! 🎉'**
+  String get goalDone;
+
+  /// No description provided for @goalEarmarkHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Money stays in your accounts but is set aside from what you can spend.'**
+  String get goalEarmarkHint;
+
+  /// No description provided for @goalArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive goal'**
+  String get goalArchive;
+
+  /// No description provided for @emergencyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get emergencyTitle;
+
+  /// No description provided for @emergencySetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up emergency fund'**
+  String get emergencySetup;
+
+  /// No description provided for @emergencyMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months of essential spending'**
+  String get emergencyMonths;
+
+  /// No description provided for @emergencyAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic target: {amount}'**
+  String emergencyAuto(String amount);
+
+  /// No description provided for @emergencyAutoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Average essential spending of the last 3 months × months.'**
+  String get emergencyAutoHint;
+
+  /// No description provided for @emergencyManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the target manually'**
+  String get emergencyManual;
+
+  /// No description provided for @emergencyWithdrawWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'You are taking money from your emergency fund.'**
+  String get emergencyWithdrawWarning;
+
+  /// No description provided for @emergencyLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund is below 50% of its target.'**
+  String get emergencyLow;
+
+  /// No description provided for @canBuyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I buy it?'**
+  String get canBuyTitle;
+
+  /// No description provided for @canBuyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get canBuyPrice;
+
+  /// No description provided for @canBuyCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get canBuyCheck;
+
+  /// No description provided for @canBuyYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, you can afford it.'**
+  String get canBuyYes;
+
+  /// No description provided for @canBuyCareful.
+  ///
+  /// In en, this message translates to:
+  /// **'You can, but be careful.'**
+  String get canBuyCareful;
+
+  /// No description provided for @canBuyNo.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now.'**
+  String get canBuyNo;
+
+  /// No description provided for @canBuyAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Spendable now (balances minus savings): {amount}'**
+  String canBuyAvailable(String amount);
+
+  /// No description provided for @canBuyUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Commitments in the next 30 days: {amount}'**
+  String canBuyUpcoming(String amount);
+
+  /// No description provided for @canBuyAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Left after buying and commitments: {amount}'**
+  String canBuyAfter(String amount);
+
+  /// No description provided for @reasonNotEnoughCash.
+  ///
+  /// In en, this message translates to:
+  /// **'The price is more than your spendable money.'**
+  String get reasonNotEnoughCash;
+
+  /// No description provided for @reasonBreaksCommitments.
+  ///
+  /// In en, this message translates to:
+  /// **'You would not cover upcoming bills and installments.'**
+  String get reasonBreaksCommitments;
+
+  /// No description provided for @reasonOverBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'It is more than what is left of this month\'s budget.'**
+  String get reasonOverBudget;
+
+  /// No description provided for @reasonDelaysGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'It would delay your savings goals.'**
+  String get reasonDelaysGoals;
+
+  /// No description provided for @reasonAffordable.
+  ///
+  /// In en, this message translates to:
+  /// **'Money covers the purchase and your commitments.'**
+  String get reasonAffordable;
+
+  /// No description provided for @canBuyBaseOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Only accounts in your base currency are counted.'**
+  String get canBuyBaseOnly;
+
+  /// No description provided for @debtsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts & installments'**
+  String get debtsTitle;
+
+  /// No description provided for @debtPayable.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe'**
+  String get debtPayable;
+
+  /// No description provided for @debtReceivable.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me'**
+  String get debtReceivable;
+
+  /// No description provided for @debtsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No debts here.'**
+  String get debtsEmpty;
+
+  /// No description provided for @debtAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add debt'**
+  String get debtAdd;
+
+  /// No description provided for @debtCounterparty.
+  ///
+  /// In en, this message translates to:
+  /// **'Person or company'**
+  String get debtCounterparty;
+
+  /// No description provided for @debtTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total amount'**
+  String get debtTotal;
+
+  /// No description provided for @debtHasInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay in installments'**
+  String get debtHasInstallments;
+
+  /// No description provided for @debtInstallmentAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Installment amount'**
+  String get debtInstallmentAmount;
+
+  /// No description provided for @debtInstallmentCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of installments'**
+  String get debtInstallmentCount;
+
+  /// No description provided for @debtFirstDue.
+  ///
+  /// In en, this message translates to:
+  /// **'First due date'**
+  String get debtFirstDue;
+
+  /// No description provided for @debtFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequency'**
+  String get debtFrequency;
+
+  /// No description provided for @debtRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining: {amount}'**
+  String debtRemaining(String amount);
+
+  /// No description provided for @debtPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid: {amount}'**
+  String debtPaid(String amount);
+
+  /// No description provided for @debtPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get debtPay;
+
+  /// No description provided for @debtCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get debtCollect;
+
+  /// No description provided for @debtClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Settled'**
+  String get debtClosed;
+
+  /// No description provided for @debtNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {amount} on {date}'**
+  String debtNext(String amount, String date);
+
+  /// No description provided for @debtOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'Overdue'**
+  String get debtOverdue;
+
+  /// No description provided for @debtInstallments.
+  ///
+  /// In en, this message translates to:
+  /// **'Installments'**
+  String get debtInstallments;
+
+  /// No description provided for @debtPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get debtPayments;
+
+  /// No description provided for @debtUndoPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo payment'**
+  String get debtUndoPayment;
+
+  /// No description provided for @debtOverpay.
+  ///
+  /// In en, this message translates to:
+  /// **'This is more than what is left.'**
+  String get debtOverpay;
+
+  /// No description provided for @debtDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete debt'**
+  String get debtDelete;
+
+  /// No description provided for @billsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & subscriptions'**
+  String get billsTitle;
+
+  /// No description provided for @billsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills yet.'**
+  String get billsEmpty;
+
+  /// No description provided for @billAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add bill'**
+  String get billAdd;
+
+  /// No description provided for @billName.
+  ///
+  /// In en, this message translates to:
+  /// **'Provider name'**
+  String get billName;
+
+  /// No description provided for @billType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get billType;
+
+  /// No description provided for @billNextDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Next due date'**
+  String get billNextDue;
+
+  /// No description provided for @billPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay now'**
+  String get billPay;
+
+  /// No description provided for @billPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get billPaid;
+
+  /// No description provided for @billDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Due'**
+  String get billDue;
+
+  /// No description provided for @billCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get billCancelled;
+
+  /// No description provided for @billCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop this bill'**
+  String get billCancel;
+
+  /// No description provided for @billCancelHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid expenses are kept.'**
+  String get billCancelHint;
+
+  /// No description provided for @billUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo payment'**
+  String get billUndo;
+
+  /// No description provided for @billMonthlyTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions: {month} per month · {year} per year'**
+  String billMonthlyTotal(String month, String year);
+
+  /// No description provided for @billPriceUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Price went up from {old} to {now}'**
+  String billPriceUp(String old, String now);
+
+  /// No description provided for @billHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get billHistory;
+
+  /// No description provided for @billAlreadyPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'This bill is already paid.'**
+  String get billAlreadyPaid;
+
+  /// No description provided for @billTypeElectricity.
+  ///
+  /// In en, this message translates to:
+  /// **'Electricity'**
+  String get billTypeElectricity;
+
+  /// No description provided for @billTypeWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get billTypeWater;
+
+  /// No description provided for @billTypeGas.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas'**
+  String get billTypeGas;
+
+  /// No description provided for @billTypeInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get billTypeInternet;
+
+  /// No description provided for @billTypeMobile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile'**
+  String get billTypeMobile;
+
+  /// No description provided for @billTypeRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get billTypeRent;
+
+  /// No description provided for @billTypeDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'Digital subscription'**
+  String get billTypeDigital;
+
+  /// No description provided for @billTypeAnnual.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual subscription'**
+  String get billTypeAnnual;
+
+  /// No description provided for @billTypeOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get billTypeOther;
+
+  /// No description provided for @freqDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get freqDaily;
+
+  /// No description provided for @freqWeekly.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly'**
+  String get freqWeekly;
+
+  /// No description provided for @freqMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly'**
+  String get freqMonthly;
+
+  /// No description provided for @freqQuarterly.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 3 months'**
+  String get freqQuarterly;
+
+  /// No description provided for @freqSemiannual.
+  ///
+  /// In en, this message translates to:
+  /// **'Every 6 months'**
+  String get freqSemiannual;
+
+  /// No description provided for @freqYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly'**
+  String get freqYearly;
+
+  /// No description provided for @freqCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get freqCustom;
+
+  /// No description provided for @freqOnce.
+  ///
+  /// In en, this message translates to:
+  /// **'One time'**
+  String get freqOnce;
+
+  /// No description provided for @freqEveryDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Every how many days?'**
+  String get freqEveryDays;
+
+  /// No description provided for @recurringTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get recurringTitle;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No recurring items yet.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add recurring item'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get recurringStart;
+
+  /// No description provided for @recurringEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End date (optional)'**
+  String get recurringEnd;
+
+  /// No description provided for @recurringRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind days before'**
+  String get recurringRemind;
+
+  /// No description provided for @recurringNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next: {date}'**
+  String recurringNext(String date);
+
+  /// No description provided for @recurringPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get recurringPause;
+
+  /// No description provided for @recurringResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get recurringResume;
+
+  /// No description provided for @recurringPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get recurringPaused;
+
+  /// No description provided for @recurringBillHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For bills, use the Bills section so payments are not counted twice.'**
+  String get recurringBillHint;
+
+  /// No description provided for @recurringCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} recurring transactions were added.'**
+  String recurringCreated(int count);
+
+  /// No description provided for @periodCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close financial period'**
+  String get periodCloseTitle;
+
+  /// No description provided for @periodCloseCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {period}'**
+  String periodCloseCurrent(String period);
+
+  /// No description provided for @periodCloseHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing saves a final summary and blocks accidental changes. You can reopen it.'**
+  String get periodCloseHint;
+
+  /// No description provided for @periodReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get periodReopen;
+
+  /// No description provided for @periodReopenConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen this period? Changes will be allowed again.'**
+  String get periodReopenConfirm;
+
+  /// No description provided for @periodClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get periodClosed;
+
+  /// No description provided for @periodReopened.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopened'**
+  String get periodReopened;
+
+  /// No description provided for @periodSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Income {income} · Expenses {expenses} · Net {net}'**
+  String periodSummary(String income, String expenses, String net);
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing needs your attention.'**
+  String get notificationsEmpty;
+
+  /// No description provided for @alertBillDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is due on {date}'**
+  String alertBillDue(String name, String date);
+
+  /// No description provided for @alertBillOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is overdue since {date}'**
+  String alertBillOverdue(String name, String date);
+
+  /// No description provided for @alertInstallmentDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: installment of {amount} due on {date}'**
+  String alertInstallmentDue(String name, String amount, String date);
+
+  /// No description provided for @alertInstallmentOverdue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: installment overdue since {date}'**
+  String alertInstallmentOverdue(String name, String date);
+
+  /// No description provided for @alertRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will be recorded on {date}'**
+  String alertRecurring(String name, String date);
+
+  /// No description provided for @alertGoalDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Goal reached: {name}'**
+  String alertGoalDone(String name);
+
+  /// No description provided for @notifChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get notifChannelName;
+
+  /// No description provided for @notifPermissionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow notifications to get reminders before bills and installments.'**
+  String get notifPermissionHint;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder notifications'**
+  String get settingsNotificationsOn;
+
+  /// No description provided for @menuGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings goals'**
+  String get menuGoals;
+
+  /// No description provided for @menuEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency fund'**
+  String get menuEmergency;
+
+  /// No description provided for @menuCanBuy.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I buy it?'**
+  String get menuCanBuy;
+
+  /// No description provided for @menuBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills & subscriptions'**
+  String get menuBills;
+
+  /// No description provided for @menuRecurring.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurring'**
+  String get menuRecurring;
+
+  /// No description provided for @menuPeriodClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close period'**
+  String get menuPeriodClose;
+
+  /// No description provided for @menuNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get menuNotifications;
+
+  /// No description provided for @commonDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get commonDate;
+
+  /// No description provided for @commonDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} days'**
+  String commonDays(int count);
+
+  /// No description provided for @cardGoalsSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} goals · {percent}% overall'**
+  String cardGoalsSummary(int count, int percent);
+
+  /// No description provided for @cardNoBillsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills due in the next 7 days.'**
+  String get cardNoBillsDue;
+
+  /// No description provided for @cardNoDebtsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'No installments due in the next 30 days.'**
+  String get cardNoDebtsDue;
+
+  /// No description provided for @notifInstallmentDue.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: an installment is due on {date}'**
+  String notifInstallmentDue(String name, String date);
 }
 
 class _AppLocalizationsDelegate

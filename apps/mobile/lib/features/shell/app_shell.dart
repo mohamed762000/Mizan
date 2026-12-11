@@ -1,3 +1,4 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mizan_core/mizan_core.dart';
@@ -5,11 +6,13 @@ import 'package:mizan_core/mizan_core.dart';
 import '../../app/router.dart';
 import '../../design/spacing.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../../data/repositories/planning_repository.dart';
 import '../common/coming_soon_screen.dart';
+import '../debts/debts_screen.dart';
 
 /// Five-tab navigation (PRD §3) with the (+) button on every tab.
 /// Phones get a bottom bar; tablets get a side rail.
-class AppShell extends StatelessWidget {
+class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell});
 
   final StatefulNavigationShell shell;
@@ -17,7 +20,7 @@ class AppShell extends StatelessWidget {
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
     final destinations = [
       (Icons.home_outlined, Icons.home_rounded, l.navHome),
@@ -29,7 +32,7 @@ class AppShell extends StatelessWidget {
     final fab = FloatingActionButton(
       key: const ValueKey('quick-add'),
       tooltip: l.quickAdd,
-      onPressed: () => _showQuickAdd(context),
+      onPressed: () => _showQuickAdd(context, ref),
       child: const Icon(Icons.add_rounded, size: 30),
     );
 
@@ -68,7 +71,7 @@ class AppShell extends StatelessWidget {
     );
   }
 
-  Future<void> _showQuickAdd(BuildContext context) async {
+  Future<void> _showQuickAdd(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
     final actions = [
       (Feature.expense, Icons.arrow_upward_rounded, l.actionExpense),
@@ -96,6 +99,10 @@ class AppShell extends StatelessWidget {
       ),
     );
     if (picked == null || !context.mounted) return;
+    if (picked == Feature.payInstallment || picked == Feature.collectDebt) {
+      await pickDebtAndPay(context, ref, picked == Feature.payInstallment ? DebtDirection.payable : DebtDirection.receivable);
+      return;
+    }
     final route = switch (picked) {
       Feature.expense => Routes.newTx(TxKind.expense),
       Feature.income => Routes.newTx(TxKind.income),

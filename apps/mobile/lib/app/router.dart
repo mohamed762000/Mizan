@@ -3,6 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/about/about_screen.dart';
+import '../features/bills/bills_screen.dart';
+import '../features/budgets/budgets_screen.dart';
+import '../features/budgets/goals_screen.dart';
+import '../features/debts/debts_screen.dart';
+import '../features/recurring/recurring_screen.dart';
 import '../features/accounts/account_details_screen.dart';
 import '../features/accounts/accounts_screen.dart';
 import '../features/activity/activity_screen.dart';
@@ -23,6 +28,7 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/splash/splash_screen.dart';
+import 'background_jobs.dart';
 import 'providers.dart';
 
 abstract final class Routes {
@@ -41,6 +47,7 @@ abstract final class Routes {
   static const trash = '/more/trash';
   static const activity = '/more/activity';
   static const rates = '/more/rates';
+  static const notifications = '/notifications';
   static String newTx(TxKind kind) => '/tx/new/${kind.name}';
   static String soon(Feature feature) => '/soon/${feature.name}';
 }
@@ -75,6 +82,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, state) =>
             ComingSoonScreen(feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic),
       ),
+      GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
       GoRoute(
         path: '/tx/new/:kind',
         builder: (_, state) =>
@@ -91,7 +99,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => AppShell(shell: shell),
+        builder: (_, _, shell) => BackgroundJobs(child: AppShell(shell: shell)),
         branches: [
           StatefulShellBranch(
             routes: [GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen())],
@@ -103,7 +111,21 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.budgets,
-                builder: (_, _) => const ComingSoonScreen(feature: Feature.budgets, inShell: true),
+                builder: (_, _) => const BudgetsScreen(),
+                routes: [
+                  GoRoute(path: 'goals', builder: (_, _) => const GoalsScreen()),
+                  GoRoute(path: 'emergency', builder: (_, _) => const EmergencyFundScreen()),
+                  GoRoute(path: 'can-buy', builder: (_, _) => const CanBuyScreen()),
+                  GoRoute(
+                    path: 'bills',
+                    builder: (_, _) => const BillsScreen(),
+                    routes: [
+                      GoRoute(path: ':id', builder: (_, state) => BillDetailsScreen(id: state.pathParameters['id']!)),
+                    ],
+                  ),
+                  GoRoute(path: 'recurring', builder: (_, _) => const RecurringScreen()),
+                  GoRoute(path: 'close', builder: (_, _) => const PeriodCloseScreen()),
+                ],
               ),
             ],
           ),
@@ -111,7 +133,13 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: Routes.debts,
-                builder: (_, _) => const ComingSoonScreen(feature: Feature.debts, inShell: true),
+                builder: (_, state) => DebtsScreen(
+                  key: ValueKey(state.uri.queryParameters['tab']),
+                  initialTab: state.uri.queryParameters['tab'] == '1' ? 1 : 0,
+                ),
+                routes: [
+                  GoRoute(path: ':id', builder: (_, state) => DebtDetailsScreen(id: state.pathParameters['id']!)),
+                ],
               ),
             ],
           ),

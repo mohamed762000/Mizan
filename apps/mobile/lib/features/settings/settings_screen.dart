@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/background_jobs.dart';
 import '../../app/providers.dart';
 import '../../design/spacing.dart';
 import '../../design/widgets.dart';
@@ -68,6 +69,28 @@ class SettingsScreen extends ConsumerWidget {
             icon: Icons.lock_rounded,
             title: l.settingsSecurity,
             child: Text(settings.lockEnabled ? l.settingsLockOn : l.settingsLockOff),
+          ),
+          const SizedBox(height: Space.md),
+          SectionCard(
+            icon: Icons.notifications_rounded,
+            title: l.settingsNotifications,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SwitchListTile(
+                  key: const ValueKey('notifications-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.settingsNotificationsOn),
+                  value: ref.watch(notificationsEnabledProvider),
+                  onChanged: (on) async {
+                    final messenger = ScaffoldMessenger.of(context);
+                    final ok = await ref.read(notificationsEnabledProvider.notifier).set(on);
+                    if (!ok) messenger.showSnackBar(SnackBar(content: Text(l.notifPermissionHint)));
+                  },
+                ),
+                EmptyHint(l.notifPermissionHint),
+              ],
+            ),
           ),
         ],
       ),

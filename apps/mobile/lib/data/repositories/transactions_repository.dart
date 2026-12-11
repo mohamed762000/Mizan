@@ -375,6 +375,21 @@ class TransactionsRepository {
         readsFrom: {_db.splits, _db.transactions},
       );
 
+  /// Base-currency expenses marked essential in `[from, to)` (PRD §10,
+  /// emergency fund). Unmarked expenses are not counted.
+  Future<int> essentialSpending(DateTime from, DateTime to) async {
+    final row = await _db
+        .customSelect(
+          'SELECT COALESCE(SUM(base_amount_minor), 0) AS total FROM transactions '
+          "WHERE deleted_at IS NULL AND kind = 'expense' AND necessity = 'essential' "
+          'AND occurred_at >= ? AND occurred_at < ?',
+          variables: [Variable.withDateTime(from), Variable.withDateTime(to)],
+          readsFrom: {_db.transactions},
+        )
+        .getSingle();
+    return row.read<int>('total');
+  }
+
   /// What can still be refunded on [expenseId].
   Future<RefundContext> refundContext(String expenseId) => _refundContext(expenseId);
 

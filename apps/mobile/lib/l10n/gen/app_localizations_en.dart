@@ -749,4 +749,590 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cardOtherCurrencies => 'Other currencies (no rate yet):';
+
+  @override
+  String get budgetsTitle => 'Budget & savings';
+
+  @override
+  String get budgetMonthly => 'Monthly budget';
+
+  @override
+  String get budgetNone => 'No monthly budget yet.';
+
+  @override
+  String get budgetSet => 'Set budget';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent of $limit';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'Over by $amount';
+  }
+
+  @override
+  String get budgetCategories => 'Category budgets';
+
+  @override
+  String get budgetAddCategory => 'Add category budget';
+
+  @override
+  String get budgetAmount => 'Budget amount';
+
+  @override
+  String get budgetZeroRemoves => 'Enter 0 to remove it.';
+
+  @override
+  String budgetAlert(String name, int percent) {
+    return '$name: $percent% of the budget used';
+  }
+
+  @override
+  String get limitsTitle => 'Spending limits';
+
+  @override
+  String get limitDaily => 'Daily limit';
+
+  @override
+  String get limitWeekly => 'Weekly limit';
+
+  @override
+  String limitToday(String amount) {
+    return 'Spent today: $amount';
+  }
+
+  @override
+  String limitThisWeek(String amount) {
+    return 'Spent this week: $amount';
+  }
+
+  @override
+  String limitAverage(String amount) {
+    return 'Daily average this month: $amount';
+  }
+
+  @override
+  String get monthStartDay => 'Financial month starts on day';
+
+  @override
+  String get monthStartHint => 'Changing it does not change past records.';
+
+  @override
+  String get planTitle => 'Monthly plan';
+
+  @override
+  String get planExpectedIncome => 'Expected income';
+
+  @override
+  String get planIncomeHint => 'Based on recurring income, or edit it.';
+
+  @override
+  String get planBills => 'Bills';
+
+  @override
+  String get planInstallments => 'Installments and debts';
+
+  @override
+  String get planRecurring => 'Recurring expenses';
+
+  @override
+  String get planGoals => 'Savings goals';
+
+  @override
+  String get planAvailable => 'Available to spend';
+
+  @override
+  String get goalsTitle => 'Savings goals';
+
+  @override
+  String get goalsEmpty => 'No goals yet.';
+
+  @override
+  String get goalAdd => 'Add goal';
+
+  @override
+  String get goalName => 'Goal name';
+
+  @override
+  String get goalTarget => 'Target amount';
+
+  @override
+  String get goalDeadline => 'Target date (optional)';
+
+  @override
+  String get goalNoDeadline => 'No date';
+
+  @override
+  String get goalDeposit => 'Add money';
+
+  @override
+  String get goalWithdraw => 'Take money';
+
+  @override
+  String goalSaved(String saved, String target, int percent) {
+    return '$saved of $target · $percent%';
+  }
+
+  @override
+  String goalPerMonth(String amount) {
+    return '$amount per month to finish on time';
+  }
+
+  @override
+  String goalPerWeek(String amount) {
+    return '$amount per week';
+  }
+
+  @override
+  String get goalDone => 'Goal reached! 🎉';
+
+  @override
+  String get goalEarmarkHint =>
+      'Money stays in your accounts but is set aside from what you can spend.';
+
+  @override
+  String get goalArchive => 'Archive goal';
+
+  @override
+  String get emergencyTitle => 'Emergency fund';
+
+  @override
+  String get emergencySetup => 'Set up emergency fund';
+
+  @override
+  String get emergencyMonths => 'Months of essential spending';
+
+  @override
+  String emergencyAuto(String amount) {
+    return 'Automatic target: $amount';
+  }
+
+  @override
+  String get emergencyAutoHint =>
+      'Average essential spending of the last 3 months × months.';
+
+  @override
+  String get emergencyManual => 'Set the target manually';
+
+  @override
+  String get emergencyWithdrawWarning =>
+      'You are taking money from your emergency fund.';
+
+  @override
+  String get emergencyLow => 'Emergency fund is below 50% of its target.';
+
+  @override
+  String get canBuyTitle => 'Can I buy it?';
+
+  @override
+  String get canBuyPrice => 'Price';
+
+  @override
+  String get canBuyCheck => 'Check';
+
+  @override
+  String get canBuyYes => 'Yes, you can afford it.';
+
+  @override
+  String get canBuyCareful => 'You can, but be careful.';
+
+  @override
+  String get canBuyNo => 'Not now.';
+
+  @override
+  String canBuyAvailable(String amount) {
+    return 'Spendable now (balances minus savings): $amount';
+  }
+
+  @override
+  String canBuyUpcoming(String amount) {
+    return 'Commitments in the next 30 days: $amount';
+  }
+
+  @override
+  String canBuyAfter(String amount) {
+    return 'Left after buying and commitments: $amount';
+  }
+
+  @override
+  String get reasonNotEnoughCash =>
+      'The price is more than your spendable money.';
+
+  @override
+  String get reasonBreaksCommitments =>
+      'You would not cover upcoming bills and installments.';
+
+  @override
+  String get reasonOverBudget =>
+      'It is more than what is left of this month\'s budget.';
+
+  @override
+  String get reasonDelaysGoals => 'It would delay your savings goals.';
+
+  @override
+  String get reasonAffordable =>
+      'Money covers the purchase and your commitments.';
+
+  @override
+  String get canBuyBaseOnly =>
+      'Only accounts in your base currency are counted.';
+
+  @override
+  String get debtsTitle => 'Debts & installments';
+
+  @override
+  String get debtPayable => 'I owe';
+
+  @override
+  String get debtReceivable => 'Owed to me';
+
+  @override
+  String get debtsEmpty => 'No debts here.';
+
+  @override
+  String get debtAdd => 'Add debt';
+
+  @override
+  String get debtCounterparty => 'Person or company';
+
+  @override
+  String get debtTotal => 'Total amount';
+
+  @override
+  String get debtHasInstallments => 'Pay in installments';
+
+  @override
+  String get debtInstallmentAmount => 'Installment amount';
+
+  @override
+  String get debtInstallmentCount => 'Number of installments';
+
+  @override
+  String get debtFirstDue => 'First due date';
+
+  @override
+  String get debtFrequency => 'Frequency';
+
+  @override
+  String debtRemaining(String amount) {
+    return 'Remaining: $amount';
+  }
+
+  @override
+  String debtPaid(String amount) {
+    return 'Paid: $amount';
+  }
+
+  @override
+  String get debtPay => 'Pay';
+
+  @override
+  String get debtCollect => 'Collect';
+
+  @override
+  String get debtClosed => 'Settled';
+
+  @override
+  String debtNext(String amount, String date) {
+    return 'Next: $amount on $date';
+  }
+
+  @override
+  String get debtOverdue => 'Overdue';
+
+  @override
+  String get debtInstallments => 'Installments';
+
+  @override
+  String get debtPayments => 'Payments';
+
+  @override
+  String get debtUndoPayment => 'Undo payment';
+
+  @override
+  String get debtOverpay => 'This is more than what is left.';
+
+  @override
+  String get debtDelete => 'Delete debt';
+
+  @override
+  String get billsTitle => 'Bills & subscriptions';
+
+  @override
+  String get billsEmpty => 'No bills yet.';
+
+  @override
+  String get billAdd => 'Add bill';
+
+  @override
+  String get billName => 'Provider name';
+
+  @override
+  String get billType => 'Type';
+
+  @override
+  String get billNextDue => 'Next due date';
+
+  @override
+  String get billPay => 'Pay now';
+
+  @override
+  String get billPaid => 'Paid';
+
+  @override
+  String get billDue => 'Due';
+
+  @override
+  String get billCancelled => 'Cancelled';
+
+  @override
+  String get billCancel => 'Stop this bill';
+
+  @override
+  String get billCancelHint => 'Paid expenses are kept.';
+
+  @override
+  String get billUndo => 'Undo payment';
+
+  @override
+  String billMonthlyTotal(String month, String year) {
+    return 'Subscriptions: $month per month · $year per year';
+  }
+
+  @override
+  String billPriceUp(String old, String now) {
+    return 'Price went up from $old to $now';
+  }
+
+  @override
+  String get billHistory => 'History';
+
+  @override
+  String get billAlreadyPaid => 'This bill is already paid.';
+
+  @override
+  String get billTypeElectricity => 'Electricity';
+
+  @override
+  String get billTypeWater => 'Water';
+
+  @override
+  String get billTypeGas => 'Gas';
+
+  @override
+  String get billTypeInternet => 'Internet';
+
+  @override
+  String get billTypeMobile => 'Mobile';
+
+  @override
+  String get billTypeRent => 'Rent';
+
+  @override
+  String get billTypeDigital => 'Digital subscription';
+
+  @override
+  String get billTypeAnnual => 'Annual subscription';
+
+  @override
+  String get billTypeOther => 'Other';
+
+  @override
+  String get freqDaily => 'Daily';
+
+  @override
+  String get freqWeekly => 'Weekly';
+
+  @override
+  String get freqMonthly => 'Monthly';
+
+  @override
+  String get freqQuarterly => 'Every 3 months';
+
+  @override
+  String get freqSemiannual => 'Every 6 months';
+
+  @override
+  String get freqYearly => 'Yearly';
+
+  @override
+  String get freqCustom => 'Custom';
+
+  @override
+  String get freqOnce => 'One time';
+
+  @override
+  String get freqEveryDays => 'Every how many days?';
+
+  @override
+  String get recurringTitle => 'Recurring';
+
+  @override
+  String get recurringEmpty => 'No recurring items yet.';
+
+  @override
+  String get recurringAdd => 'Add recurring item';
+
+  @override
+  String get recurringStart => 'Start date';
+
+  @override
+  String get recurringEnd => 'End date (optional)';
+
+  @override
+  String get recurringRemind => 'Remind days before';
+
+  @override
+  String recurringNext(String date) {
+    return 'Next: $date';
+  }
+
+  @override
+  String get recurringPause => 'Pause';
+
+  @override
+  String get recurringResume => 'Resume';
+
+  @override
+  String get recurringPaused => 'Paused';
+
+  @override
+  String get recurringBillHint =>
+      'For bills, use the Bills section so payments are not counted twice.';
+
+  @override
+  String recurringCreated(int count) {
+    return '$count recurring transactions were added.';
+  }
+
+  @override
+  String get periodCloseTitle => 'Close financial period';
+
+  @override
+  String periodCloseCurrent(String period) {
+    return 'Close $period';
+  }
+
+  @override
+  String get periodCloseHint =>
+      'Closing saves a final summary and blocks accidental changes. You can reopen it.';
+
+  @override
+  String get periodReopen => 'Reopen';
+
+  @override
+  String get periodReopenConfirm =>
+      'Reopen this period? Changes will be allowed again.';
+
+  @override
+  String get periodClosed => 'Closed';
+
+  @override
+  String get periodReopened => 'Reopened';
+
+  @override
+  String periodSummary(String income, String expenses, String net) {
+    return 'Income $income · Expenses $expenses · Net $net';
+  }
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsEmpty => 'Nothing needs your attention.';
+
+  @override
+  String alertBillDue(String name, String date) {
+    return '$name is due on $date';
+  }
+
+  @override
+  String alertBillOverdue(String name, String date) {
+    return '$name is overdue since $date';
+  }
+
+  @override
+  String alertInstallmentDue(String name, String amount, String date) {
+    return '$name: installment of $amount due on $date';
+  }
+
+  @override
+  String alertInstallmentOverdue(String name, String date) {
+    return '$name: installment overdue since $date';
+  }
+
+  @override
+  String alertRecurring(String name, String date) {
+    return '$name will be recorded on $date';
+  }
+
+  @override
+  String alertGoalDone(String name) {
+    return 'Goal reached: $name';
+  }
+
+  @override
+  String get notifChannelName => 'Reminders';
+
+  @override
+  String get notifPermissionHint =>
+      'Allow notifications to get reminders before bills and installments.';
+
+  @override
+  String get settingsNotifications => 'Reminders';
+
+  @override
+  String get settingsNotificationsOn => 'Reminder notifications';
+
+  @override
+  String get menuGoals => 'Savings goals';
+
+  @override
+  String get menuEmergency => 'Emergency fund';
+
+  @override
+  String get menuCanBuy => 'Can I buy it?';
+
+  @override
+  String get menuBills => 'Bills & subscriptions';
+
+  @override
+  String get menuRecurring => 'Recurring';
+
+  @override
+  String get menuPeriodClose => 'Close period';
+
+  @override
+  String get menuNotifications => 'Notifications';
+
+  @override
+  String get commonDate => 'Date';
+
+  @override
+  String commonDays(int count) {
+    return '$count days';
+  }
+
+  @override
+  String cardGoalsSummary(int count, int percent) {
+    return '$count goals · $percent% overall';
+  }
+
+  @override
+  String get cardNoBillsDue => 'No bills due in the next 7 days.';
+
+  @override
+  String get cardNoDebtsDue => 'No installments due in the next 30 days.';
+
+  @override
+  String notifInstallmentDue(String name, String date) {
+    return '$name: an installment is due on $date';
+  }
 }

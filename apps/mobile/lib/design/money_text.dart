@@ -51,3 +51,7 @@ class MoneyText extends StatelessWidget {
     );
   }
 }
+
+/// [money] as text for the current locale, or a mask when [hidden].
+String moneyLabel(BuildContext context, Money money, {bool hidden = false}) =>
+    hidden ? '••••' : formatMoney(money, arabic: Localizations.localeOf(context).languageCode == 'ar');

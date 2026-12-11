@@ -79,6 +79,8 @@ class RatesScreen extends ConsumerWidget {
     final rates = ref.watch(ratesProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l.ratesTitle)),
+      // Start side, so it never covers the shell's (+) button.
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _add(context, ref),
         icon: const Icon(Icons.add_rounded),

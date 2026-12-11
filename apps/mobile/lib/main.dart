@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app/app.dart';
 import 'app/providers.dart';
+import 'app/reminders.dart';
 import 'app/services.dart';
 
 Future<void> main() async {
@@ -18,7 +19,10 @@ Future<void> main() async {
   }
   runApp(
     ProviderScope(
-      overrides: [servicesProvider.overrideWithValue(services)],
+      overrides: [
+        servicesProvider.overrideWithValue(services),
+        remindersProvider.overrideWithValue(LocalReminders()),
+      ],
       child: const MizanApp(),
     ),
   );

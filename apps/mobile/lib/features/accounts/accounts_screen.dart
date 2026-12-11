@@ -41,6 +41,8 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
           ),
         ],
       ),
+      // Start side, so it never covers the shell's (+) button.
+      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
       floatingActionButton: FloatingActionButton.extended(
         key: const ValueKey('account-add'),
         onPressed: () => showAccountEditor(context, ref),

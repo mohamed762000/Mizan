@@ -1,8 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mizan_core/mizan_core.dart';
 
+import '../../app/planning_providers.dart';
 import '../../app/providers.dart';
+import '../../app/router.dart';
+import '../../data/repositories/planning_repository.dart';
+import '../../design/formats.dart';
+import '../budgets/budgets_screen.dart';
+import '../recurring/recurring_screen.dart';
 import '../../data/models.dart';
 import '../../design/money_text.dart';
 import '../../design/spacing.dart';
@@ -25,6 +32,16 @@ class DashboardScreen extends ConsumerWidget {
       appBar: AppBar(
         title: Text(l.dashboardTitle),
         actions: [
+          IconButton(
+            key: const ValueKey('open-notifications'),
+            tooltip: l.notificationsTitle,
+            icon: Badge(
+              isLabelVisible: ref.watch(alertsProvider).isNotEmpty,
+              label: Text('${ref.watch(alertsProvider).length}'),
+              child: const Icon(Icons.notifications_rounded),
+            ),
+            onPressed: () => context.push(Routes.notifications),
+          ),
           IconButton(
             key: const ValueKey('toggle-balances'),
             tooltip: settings.hideBalances ? l.dashboardShowBalances : l.dashboardHideBalances,
@@ -86,7 +103,109 @@ class _DashboardCardView extends ConsumerWidget {
     if (card == DashboardCard.monthlyIncome || card == DashboardCard.monthlyExpenses) {
       return _MonthTotalCard(income: card == DashboardCard.monthlyIncome);
     }
-    return SectionCard(icon: icon, title: title, child: EmptyHint(empty));
+    final hidden = ref.watch(settingsProvider.select((s) => s.hideBalances));
+    String m(Money v) => moneyLabel(context, v, hidden: hidden);
+    final child = switch (card) {
+      DashboardCard.budgetRemaining => () {
+          final status = ref.watch(monthlyBudgetStatusProvider);
+          if (status == null) return EmptyHint(empty);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                status.remaining.isNegative ? l.budgetOver(m(-status.remaining)) : l.budgetRemaining(m(status.remaining)),
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: Space.xs),
+              BudgetBar(status),
+              const SizedBox(height: Space.xs),
+              EmptyHint(l.budgetSpentOf(m(status.spent), m(status.limit))),
+            ],
+          );
+        }(),
+      DashboardCard.dueBills => () {
+          final soon = ref
+              .watch(alertsProvider)
+              .where((a) => a.kind == AlertKind.billDue || a.kind == AlertKind.billOverdue)
+              .toList();
+          if ((ref.watch(billsProvider).value ?? const []).isEmpty) return EmptyHint(empty);
+          if (soon.isEmpty) return EmptyHint(l.cardNoBillsDue);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final a in soon.take(3)) Text(alertText(context, a))],
+          );
+        }(),
+      DashboardCard.upcomingDebts => () {
+          final debts = (ref.watch(debtsProvider).value ?? const <Debt>[]).where((d) => !d.closed).toList();
+          if (debts.isEmpty) return EmptyHint(empty);
+          final limit = DateTime(today().year, today().month, today().day + 30);
+          final next = [
+            for (final d in debts)
+              if (d.nextInstallment?.dueDate != null && !d.nextInstallment!.dueDate!.isAfter(limit)) d,
+          ]..sort((a, b) => a.nextInstallment!.dueDate!.compareTo(b.nextInstallment!.dueDate!));
+          if (next.isEmpty) return EmptyHint(l.cardNoDebtsDue);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final d in next.take(3))
+                Text('${d.counterparty} · ${l.debtNext(m(d.nextInstallment!.amount - d.nextInstallment!.paid), formatDate(context, d.nextInstallment!.dueDate!))}'),
+            ],
+          );
+        }(),
+      DashboardCard.savingsGoals => () {
+          final goals = (ref.watch(goalsProvider).value ?? const <Goal>[]).where((g) => !g.archived && !g.isEmergencyFund).toList();
+          if (goals.isEmpty) return EmptyHint(empty);
+          final target = goals.fold<int>(0, (s, g) => s + g.target.minor);
+          final saved = goals.fold<int>(0, (s, g) => s + g.saved.minor.clamp(0, g.target.minor));
+          final percent = target == 0 ? 100 : saved * 100 ~/ target;
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.cardGoalsSummary(goals.length, percent)),
+              const SizedBox(height: Space.xs),
+              LinearProgressIndicator(value: percent / 100),
+            ],
+          );
+        }(),
+      DashboardCard.emergencyFund => () {
+          final fund = (ref.watch(goalsProvider).value ?? const <Goal>[]).where((g) => g.isEmergencyFund && !g.archived).firstOrNull;
+          if (fund == null) return EmptyHint(empty);
+          final p = GoalProgress(target: fund.target, saved: fund.saved);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l.goalSaved(m(fund.saved), m(fund.target), p.percent)),
+              const SizedBox(height: Space.xs),
+              LinearProgressIndicator(value: p.percent / 100),
+            ],
+          );
+        }(),
+      DashboardCard.alerts => () {
+          final alerts = ref.watch(alertsProvider);
+          if (alerts.isEmpty) return EmptyHint(l.notificationsEmpty);
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [for (final a in alerts.take(3)) Text('• ${alertText(context, a)}')],
+          );
+        }(),
+      _ => EmptyHint(empty),
+    };
+    final route = switch (card) {
+      DashboardCard.budgetRemaining => Routes.budgets,
+      DashboardCard.dueBills => '/budgets/bills',
+      DashboardCard.upcomingDebts => Routes.debts,
+      DashboardCard.savingsGoals => '/budgets/goals',
+      DashboardCard.emergencyFund => '/budgets/emergency',
+      DashboardCard.alerts => Routes.notifications,
+      _ => null,
+    };
+    final section = SectionCard(icon: icon, title: title, child: child);
+    if (route == null) return section;
+    return GestureDetector(
+      // Tab roots switch tabs; other screens open on top.
+      onTap: () => route == Routes.budgets || route == Routes.debts ? context.go(route) : context.push(route),
+      child: section,
+    );
   }
 }
 

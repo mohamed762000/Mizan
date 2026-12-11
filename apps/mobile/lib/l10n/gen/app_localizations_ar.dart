@@ -747,4 +747,585 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cardOtherCurrencies => 'عملات أخرى (بدون سعر صرف):';
+
+  @override
+  String get budgetsTitle => 'الميزانية والادخار';
+
+  @override
+  String get budgetMonthly => 'الميزانية الشهرية';
+
+  @override
+  String get budgetNone => 'لا توجد ميزانية شهرية بعد.';
+
+  @override
+  String get budgetSet => 'تحديد الميزانية';
+
+  @override
+  String budgetSpentOf(String spent, String limit) {
+    return '$spent من $limit';
+  }
+
+  @override
+  String budgetRemaining(String amount) {
+    return 'المتبقي: $amount';
+  }
+
+  @override
+  String budgetOver(String amount) {
+    return 'تجاوز بمقدار $amount';
+  }
+
+  @override
+  String get budgetCategories => 'ميزانيات التصنيفات';
+
+  @override
+  String get budgetAddCategory => 'إضافة ميزانية تصنيف';
+
+  @override
+  String get budgetAmount => 'قيمة الميزانية';
+
+  @override
+  String get budgetZeroRemoves => 'أدخل 0 لإزالتها.';
+
+  @override
+  String budgetAlert(String name, int percent) {
+    return '$name: تم استخدام $percent% من الميزانية';
+  }
+
+  @override
+  String get limitsTitle => 'حدود الإنفاق';
+
+  @override
+  String get limitDaily => 'الحد اليومي';
+
+  @override
+  String get limitWeekly => 'الحد الأسبوعي';
+
+  @override
+  String limitToday(String amount) {
+    return 'إنفاق اليوم: $amount';
+  }
+
+  @override
+  String limitThisWeek(String amount) {
+    return 'إنفاق الأسبوع: $amount';
+  }
+
+  @override
+  String limitAverage(String amount) {
+    return 'متوسط الإنفاق اليومي هذا الشهر: $amount';
+  }
+
+  @override
+  String get monthStartDay => 'يبدأ الشهر المالي يوم';
+
+  @override
+  String get monthStartHint => 'تغييره لا يغير السجلات السابقة.';
+
+  @override
+  String get planTitle => 'الخطة الشهرية';
+
+  @override
+  String get planExpectedIncome => 'الدخل المتوقع';
+
+  @override
+  String get planIncomeHint => 'محسوب من الدخل المتكرر، ويمكنك تعديله.';
+
+  @override
+  String get planBills => 'الفواتير';
+
+  @override
+  String get planInstallments => 'الأقساط والديون';
+
+  @override
+  String get planRecurring => 'المصروفات المتكررة';
+
+  @override
+  String get planGoals => 'أهداف الادخار';
+
+  @override
+  String get planAvailable => 'المتاح للإنفاق';
+
+  @override
+  String get goalsTitle => 'أهداف الادخار';
+
+  @override
+  String get goalsEmpty => 'لا توجد أهداف بعد.';
+
+  @override
+  String get goalAdd => 'إضافة هدف';
+
+  @override
+  String get goalName => 'اسم الهدف';
+
+  @override
+  String get goalTarget => 'المبلغ المستهدف';
+
+  @override
+  String get goalDeadline => 'الموعد المستهدف (اختياري)';
+
+  @override
+  String get goalNoDeadline => 'بدون موعد';
+
+  @override
+  String get goalDeposit => 'إيداع';
+
+  @override
+  String get goalWithdraw => 'سحب';
+
+  @override
+  String goalSaved(String saved, String target, int percent) {
+    return '$saved من $target · $percent%';
+  }
+
+  @override
+  String goalPerMonth(String amount) {
+    return '$amount شهرياً للوصول في الموعد';
+  }
+
+  @override
+  String goalPerWeek(String amount) {
+    return '$amount أسبوعياً';
+  }
+
+  @override
+  String get goalDone => 'تم تحقيق الهدف! 🎉';
+
+  @override
+  String get goalEarmarkHint =>
+      'تبقى الأموال في حساباتك لكنها تُفصل عن المتاح للإنفاق.';
+
+  @override
+  String get goalArchive => 'أرشفة الهدف';
+
+  @override
+  String get emergencyTitle => 'صندوق الطوارئ';
+
+  @override
+  String get emergencySetup => 'إعداد صندوق الطوارئ';
+
+  @override
+  String get emergencyMonths => 'عدد أشهر المصروفات الأساسية';
+
+  @override
+  String emergencyAuto(String amount) {
+    return 'الهدف التلقائي: $amount';
+  }
+
+  @override
+  String get emergencyAutoHint =>
+      'متوسط المصروفات الضرورية لآخر 3 أشهر × عدد الأشهر.';
+
+  @override
+  String get emergencyManual => 'تحديد الهدف يدوياً';
+
+  @override
+  String get emergencyWithdrawWarning => 'أنت تسحب من صندوق الطوارئ.';
+
+  @override
+  String get emergencyLow => 'صندوق الطوارئ أقل من 50% من هدفه.';
+
+  @override
+  String get canBuyTitle => 'أقدر أشتري؟';
+
+  @override
+  String get canBuyPrice => 'السعر';
+
+  @override
+  String get canBuyCheck => 'تحقق';
+
+  @override
+  String get canBuyYes => 'نعم، تقدر تشتريه.';
+
+  @override
+  String get canBuyCareful => 'تقدر، لكن بحذر.';
+
+  @override
+  String get canBuyNo => 'ليس الآن.';
+
+  @override
+  String canBuyAvailable(String amount) {
+    return 'المتاح الآن (الأرصدة ناقص المدخرات): $amount';
+  }
+
+  @override
+  String canBuyUpcoming(String amount) {
+    return 'الالتزامات خلال 30 يوماً: $amount';
+  }
+
+  @override
+  String canBuyAfter(String amount) {
+    return 'المتبقي بعد الشراء والالتزامات: $amount';
+  }
+
+  @override
+  String get reasonNotEnoughCash => 'السعر أكبر من المتاح للإنفاق.';
+
+  @override
+  String get reasonBreaksCommitments =>
+      'لن تكفي الأموال للفواتير والأقساط القادمة.';
+
+  @override
+  String get reasonOverBudget => 'السعر أكبر من المتبقي من ميزانية الشهر.';
+
+  @override
+  String get reasonDelaysGoals => 'سيؤخر أهداف الادخار.';
+
+  @override
+  String get reasonAffordable => 'الأموال تكفي الشراء والالتزامات.';
+
+  @override
+  String get canBuyBaseOnly => 'تُحسب الحسابات بالعملة الأساسية فقط.';
+
+  @override
+  String get debtsTitle => 'الديون والأقساط';
+
+  @override
+  String get debtPayable => 'ديون عليّ';
+
+  @override
+  String get debtReceivable => 'ديون ليا';
+
+  @override
+  String get debtsEmpty => 'لا توجد ديون هنا.';
+
+  @override
+  String get debtAdd => 'إضافة دين';
+
+  @override
+  String get debtCounterparty => 'الشخص أو الجهة';
+
+  @override
+  String get debtTotal => 'إجمالي المبلغ';
+
+  @override
+  String get debtHasInstallments => 'السداد على أقساط';
+
+  @override
+  String get debtInstallmentAmount => 'قيمة القسط';
+
+  @override
+  String get debtInstallmentCount => 'عدد الأقساط';
+
+  @override
+  String get debtFirstDue => 'تاريخ أول قسط';
+
+  @override
+  String get debtFrequency => 'الدورية';
+
+  @override
+  String debtRemaining(String amount) {
+    return 'المتبقي: $amount';
+  }
+
+  @override
+  String debtPaid(String amount) {
+    return 'المدفوع: $amount';
+  }
+
+  @override
+  String get debtPay => 'سداد';
+
+  @override
+  String get debtCollect => 'تحصيل';
+
+  @override
+  String get debtClosed => 'تمت التسوية';
+
+  @override
+  String debtNext(String amount, String date) {
+    return 'القادم: $amount في $date';
+  }
+
+  @override
+  String get debtOverdue => 'متأخر';
+
+  @override
+  String get debtInstallments => 'الأقساط';
+
+  @override
+  String get debtPayments => 'سجل السداد';
+
+  @override
+  String get debtUndoPayment => 'إلغاء الدفعة';
+
+  @override
+  String get debtOverpay => 'المبلغ أكبر من المتبقي.';
+
+  @override
+  String get debtDelete => 'حذف الدين';
+
+  @override
+  String get billsTitle => 'الفواتير والاشتراكات';
+
+  @override
+  String get billsEmpty => 'لا توجد فواتير بعد.';
+
+  @override
+  String get billAdd => 'إضافة فاتورة';
+
+  @override
+  String get billName => 'اسم الجهة';
+
+  @override
+  String get billType => 'النوع';
+
+  @override
+  String get billNextDue => 'تاريخ الاستحقاق القادم';
+
+  @override
+  String get billPay => 'ادفع الآن';
+
+  @override
+  String get billPaid => 'مدفوعة';
+
+  @override
+  String get billDue => 'مستحقة';
+
+  @override
+  String get billCancelled => 'ملغاة';
+
+  @override
+  String get billCancel => 'إيقاف الفاتورة';
+
+  @override
+  String get billCancelHint => 'المصروفات المدفوعة لا تُحذف.';
+
+  @override
+  String get billUndo => 'إلغاء الدفع';
+
+  @override
+  String billMonthlyTotal(String month, String year) {
+    return 'الاشتراكات: $month شهرياً · $year سنوياً';
+  }
+
+  @override
+  String billPriceUp(String old, String now) {
+    return 'زاد السعر من $old إلى $now';
+  }
+
+  @override
+  String get billHistory => 'السجل';
+
+  @override
+  String get billAlreadyPaid => 'هذه الفاتورة مدفوعة بالفعل.';
+
+  @override
+  String get billTypeElectricity => 'الكهرباء';
+
+  @override
+  String get billTypeWater => 'المياه';
+
+  @override
+  String get billTypeGas => 'الغاز';
+
+  @override
+  String get billTypeInternet => 'الإنترنت';
+
+  @override
+  String get billTypeMobile => 'الموبايل';
+
+  @override
+  String get billTypeRent => 'الإيجار';
+
+  @override
+  String get billTypeDigital => 'اشتراك رقمي';
+
+  @override
+  String get billTypeAnnual => 'اشتراك سنوي';
+
+  @override
+  String get billTypeOther => 'أخرى';
+
+  @override
+  String get freqDaily => 'يومي';
+
+  @override
+  String get freqWeekly => 'أسبوعي';
+
+  @override
+  String get freqMonthly => 'شهري';
+
+  @override
+  String get freqQuarterly => 'كل 3 أشهر';
+
+  @override
+  String get freqSemiannual => 'كل 6 أشهر';
+
+  @override
+  String get freqYearly => 'سنوي';
+
+  @override
+  String get freqCustom => 'فترة مخصصة';
+
+  @override
+  String get freqOnce => 'مرة واحدة';
+
+  @override
+  String get freqEveryDays => 'كل كم يوم؟';
+
+  @override
+  String get recurringTitle => 'العمليات المتكررة';
+
+  @override
+  String get recurringEmpty => 'لا توجد عمليات متكررة بعد.';
+
+  @override
+  String get recurringAdd => 'إضافة عملية متكررة';
+
+  @override
+  String get recurringStart => 'تاريخ البداية';
+
+  @override
+  String get recurringEnd => 'تاريخ النهاية (اختياري)';
+
+  @override
+  String get recurringRemind => 'التنبيه قبل (أيام)';
+
+  @override
+  String recurringNext(String date) {
+    return 'القادم: $date';
+  }
+
+  @override
+  String get recurringPause => 'إيقاف مؤقت';
+
+  @override
+  String get recurringResume => 'استئناف';
+
+  @override
+  String get recurringPaused => 'متوقف مؤقتاً';
+
+  @override
+  String get recurringBillHint =>
+      'للفواتير استخدم قسم الفواتير حتى لا يُحسب الدفع مرتين.';
+
+  @override
+  String recurringCreated(int count) {
+    return 'تمت إضافة $count عمليات متكررة.';
+  }
+
+  @override
+  String get periodCloseTitle => 'إغلاق الفترة المالية';
+
+  @override
+  String periodCloseCurrent(String period) {
+    return 'إغلاق $period';
+  }
+
+  @override
+  String get periodCloseHint =>
+      'الإغلاق يحفظ ملخصاً نهائياً ويمنع التعديلات غير المقصودة. يمكنك إعادة فتحه.';
+
+  @override
+  String get periodReopen => 'إعادة فتح';
+
+  @override
+  String get periodReopenConfirm =>
+      'إعادة فتح الفترة؟ سيُسمح بالتعديل مرة أخرى.';
+
+  @override
+  String get periodClosed => 'مغلقة';
+
+  @override
+  String get periodReopened => 'أُعيد فتحها';
+
+  @override
+  String periodSummary(String income, String expenses, String net) {
+    return 'الدخل $income · المصروفات $expenses · الصافي $net';
+  }
+
+  @override
+  String get notificationsTitle => 'الإشعارات';
+
+  @override
+  String get notificationsEmpty => 'لا يوجد ما يحتاج انتباهك.';
+
+  @override
+  String alertBillDue(String name, String date) {
+    return 'فاتورة $name مستحقة في $date';
+  }
+
+  @override
+  String alertBillOverdue(String name, String date) {
+    return 'فاتورة $name متأخرة منذ $date';
+  }
+
+  @override
+  String alertInstallmentDue(String name, String amount, String date) {
+    return '$name: قسط $amount مستحق في $date';
+  }
+
+  @override
+  String alertInstallmentOverdue(String name, String date) {
+    return '$name: قسط متأخر منذ $date';
+  }
+
+  @override
+  String alertRecurring(String name, String date) {
+    return 'سيتم تسجيل $name في $date';
+  }
+
+  @override
+  String alertGoalDone(String name) {
+    return 'تم تحقيق الهدف: $name';
+  }
+
+  @override
+  String get notifChannelName => 'التذكيرات';
+
+  @override
+  String get notifPermissionHint =>
+      'اسمح بالإشعارات لتصلك التذكيرات قبل الفواتير والأقساط.';
+
+  @override
+  String get settingsNotifications => 'التذكيرات';
+
+  @override
+  String get settingsNotificationsOn => 'إشعارات التذكير';
+
+  @override
+  String get menuGoals => 'أهداف الادخار';
+
+  @override
+  String get menuEmergency => 'صندوق الطوارئ';
+
+  @override
+  String get menuCanBuy => 'أقدر أشتري؟';
+
+  @override
+  String get menuBills => 'الفواتير والاشتراكات';
+
+  @override
+  String get menuRecurring => 'العمليات المتكررة';
+
+  @override
+  String get menuPeriodClose => 'إغلاق الفترة';
+
+  @override
+  String get menuNotifications => 'الإشعارات';
+
+  @override
+  String get commonDate => 'التاريخ';
+
+  @override
+  String commonDays(int count) {
+    return '$count يوم';
+  }
+
+  @override
+  String cardGoalsSummary(int count, int percent) {
+    return '$count أهداف · $percent% إجمالاً';
+  }
+
+  @override
+  String get cardNoBillsDue => 'لا فواتير مستحقة خلال 7 أيام.';
+
+  @override
+  String get cardNoDebtsDue => 'لا أقساط مستحقة خلال 30 يوماً.';
+
+  @override
+  String notifInstallmentDue(String name, String date) {
+    return '$name: قسط مستحق في $date';
+  }
 }
