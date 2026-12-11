@@ -9,14 +9,16 @@
 //   approved. No account names, card numbers, receipts or SMS (PRD §11).
 // - Nothing is stored here except a per-device daily counter.
 import "jsr:@supabase/functions-js/edge-runtime.d.ts";
-import Anthropic from "npm:@anthropic-ai/sdk";
-import { createClient } from "npm:@supabase/supabase-js@2";
+import Anthropic from "npm:@anthropic-ai/sdk@1.20.0";
+import { createClient } from "npm:@supabase/supabase-js@2.120.0";
 
 const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.1-flash-lite";
 const ANTHROPIC_MODEL = Deno.env.get("AI_MODEL") ?? "claude-haiku-5-5";
 const MAX_QUESTION = 600;
 const MAX_FACTS = 12_000;
 const MAX_OUTPUT = 2000;
+const MAX_BODY_BYTES = 16_384;
+const LANGUAGES = new Set(["ar", "en"]);
 
 const SYSTEM = `You are the financial assistant inside MIZAN, a personal finance app.
 Rules:
@@ -32,10 +34,24 @@ type Outcome =
   | { kind: "answer"; text: string }
   | { kind: "refused" }
   | { kind: "busy" }
-  | { kind: "error"; status?: number };
+  | { kind: "error" };
 
-const json = (status: number, body: unknown) =>
-  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
+// Security headers on every response. Answers are personal: never cached.
+const HEADERS = {
+  "Content-Type": "application/json; charset=utf-8",
+  "Cache-Control": "no-store",
+  "X-Content-Type-Options": "nosniff",
+  "X-Frame-Options": "DENY",
+  "Referrer-Policy": "no-referrer",
+  "Content-Security-Policy": "default-src 'none'; frame-ancestors 'none'",
+  "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+};
+
+// Only a fixed error code reaches the app; details stay in the function logs.
+const json = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: HEADERS });
+
+const isPlainObject = (v: unknown): v is Record<string, unknown> =>
+  typeof v === "object" && v !== null && !Array.isArray(v);
 
 async function askGemini(key: string, prompt: string): Promise<Outcome> {
   const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
@@ -54,7 +70,10 @@ async function askGemini(key: string, prompt: string): Promise<Outcome> {
     return { kind: "error" };
   }
   if (res.status === 429 || res.status === 503) return { kind: "busy" };
-  if (!res.ok) return { kind: "error", status: res.status };
+  if (!res.ok) {
+    console.error("gemini error", res.status);
+    return { kind: "error" };
+  }
   // deno-lint-ignore no-explicit-any
   const data: any = await res.json().catch(() => null);
   if (!data || data.promptFeedback?.blockReason) return { kind: "refused" };
@@ -86,7 +105,7 @@ async function askAnthropic(key: string, prompt: string): Promise<Outcome> {
     return { kind: "answer", text };
   } catch (e) {
     if (e instanceof Anthropic.RateLimitError) return { kind: "busy" };
-    if (e instanceof Anthropic.APIError) return { kind: "error", status: e.status };
+    console.error("anthropic error", e instanceof Anthropic.APIError ? e.status : "network");
     return { kind: "error" };
   }
 }
@@ -109,20 +128,37 @@ Deno.serve(async (req) => {
   const { data: user } = await supabase.auth.getUser();
   if (!user?.user) return json(401, { error: "unauthorized" });
 
-  let body: { question?: unknown; facts?: unknown; language?: unknown };
+  // Validate everything before spending quota: size, JSON shape, types.
+  if (!(req.headers.get("Content-Type") ?? "").startsWith("application/json")) {
+    return json(415, { error: "bad_request" });
+  }
+  const raw = await req.text();
+  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return json(413, { error: "bad_request" });
+  let body: unknown;
   try {
-    body = await req.json();
+    body = JSON.parse(raw);
   } catch {
     return json(400, { error: "bad_request" });
   }
-  const question = typeof body.question === "string" ? body.question.trim() : "";
+  if (!isPlainObject(body)) return json(400, { error: "bad_request" });
+  // Control characters are removed; the text is only ever sent as plain text.
+  const question = typeof body.question === "string"
+    ? body.question.replace(/[\u0000-\u0008\u000B-\u001F\u007F]/g, "").trim()
+    : "";
+  const language = body.language ?? "ar";
+  if (!isPlainObject(body.facts ?? {}) || typeof language !== "string" || !LANGUAGES.has(language)) {
+    return json(400, { error: "bad_request" });
+  }
   const facts = JSON.stringify(body.facts ?? {});
   if (!question || question.length > MAX_QUESTION || facts.length > MAX_FACTS) {
     return json(400, { error: "bad_request" });
   }
 
   const { data: left, error: quotaError } = await supabase.rpc("ai_take_quota", { daily_limit: 20 });
-  if (quotaError) return json(500, { error: "quota_unavailable" });
+  if (quotaError) {
+    console.error("quota error", quotaError.code);
+    return json(500, { error: "quota_unavailable" });
+  }
   if (left < 0) return json(429, { error: "daily_limit" });
 
   const prompt = `FACTS (JSON):\n${facts}\n\nQUESTION:\n${question}`;
@@ -135,6 +171,6 @@ Deno.serve(async (req) => {
     case "busy":
       return json(503, { error: "busy" });
     default:
-      return json(502, { error: "provider_error", status: outcome.status });
+      return json(502, { error: "provider_error" });
   }
 });

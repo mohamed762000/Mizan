@@ -3758,7 +3758,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupRemind.
   ///
   /// In en, this message translates to:
-  /// **'Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.'**
+  /// **'Make a backup file at least once a week and keep it off this phone. The daily automatic backup below stays on this phone only.'**
   String get backupRemind;
 
   /// No description provided for @syncTitle.
@@ -4306,6 +4306,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Record this zakat as paid'**
   String get zakatPayDue;
+
+  /// No description provided for @fileWrongType.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type isn\'t supported. Pick the right file and try again.'**
+  String get fileWrongType;
+
+  /// No description provided for @fileTooBig.
+  ///
+  /// In en, this message translates to:
+  /// **'This file is empty or larger than {mb} MB.'**
+  String fileTooBig(int mb);
+
+  /// No description provided for @autoBackupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily automatic backup'**
+  String get autoBackupTitle;
+
+  /// No description provided for @autoBackupSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up automatically every day'**
+  String get autoBackupSwitch;
+
+  /// No description provided for @autoBackupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day, while the app is open, MIZAN saves an encrypted copy on this phone and keeps the last 7. They protect you from mistakes on this phone, but they can\'t be opened on another phone: for a new phone, use a backup file or sync.'**
+  String get autoBackupIntro;
+
+  /// No description provided for @autoBackupNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up now'**
+  String get autoBackupNow;
+
+  /// No description provided for @autoBackupDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup saved on this phone.'**
+  String get autoBackupDone;
+
+  /// No description provided for @autoBackupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get autoBackupRestore;
 }
 
 class _AppLocalizationsDelegate

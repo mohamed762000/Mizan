@@ -2062,7 +2062,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupRemind =>
-      'Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.';
+      'Make a backup file at least once a week and keep it off this phone. The daily automatic backup below stays on this phone only.';
 
   @override
   String get syncTitle => 'Sync and devices';
@@ -2380,4 +2380,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatPayDue => 'Record this zakat as paid';
+
+  @override
+  String get fileWrongType =>
+      'This file type isn\'t supported. Pick the right file and try again.';
+
+  @override
+  String fileTooBig(int mb) {
+    return 'This file is empty or larger than $mb MB.';
+  }
+
+  @override
+  String get autoBackupTitle => 'Daily automatic backup';
+
+  @override
+  String get autoBackupSwitch => 'Back up automatically every day';
+
+  @override
+  String get autoBackupIntro =>
+      'Once a day, while the app is open, MIZAN saves an encrypted copy on this phone and keeps the last 7. They protect you from mistakes on this phone, but they can\'t be opened on another phone: for a new phone, use a backup file or sync.';
+
+  @override
+  String get autoBackupNow => 'Back up now';
+
+  @override
+  String get autoBackupDone => 'Backup saved on this phone.';
+
+  @override
+  String get autoBackupRestore => 'Restore';
 }

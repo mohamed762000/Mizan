@@ -34,7 +34,7 @@ class CategoriesRepository {
     String? parentId,
     String icon = 'category',
   }) {
-    final trimmed = name.trim();
+    final trimmed = TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '';
     if (trimmed.isEmpty) throw ArgumentError.value(name, 'name', 'must not be empty');
     return _db.transaction(() async {
       final id = newId();
@@ -67,7 +67,7 @@ class CategoriesRepository {
   /// Renames a category. A built-in category keeps both language names
   /// in sync with what the user typed.
   Future<void> rename(String id, String name) {
-    final trimmed = name.trim();
+    final trimmed = TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '';
     if (trimmed.isEmpty) throw ArgumentError.value(name, 'name', 'must not be empty');
     return _db.transaction(() async {
       final row = await (_db.select(_db.categories)..where((c) => c.id.equals(id))).getSingle();

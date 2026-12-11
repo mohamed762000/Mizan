@@ -11,15 +11,20 @@ import '../../data/models.dart';
 import '../../design/spacing.dart';
 import '../../design/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../common/file_limits.dart';
 
 /// Reads an XLSX or CSV file into a table. Nothing leaves the device.
 Future<List<List<String>>?> pickTable() async {
   final picked = await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: const ['xlsx', 'csv', 'txt']);
   final file = picked.firstOrNull;
   if (file == null) return null;
-  final bytes = await file.xFile.readAsBytes();
-  final name = file.name.toLowerCase();
-  final table = name.endsWith('.xlsx') ? Xlsx.decode(bytes) : Csv.decode(utf8.decode(bytes, allowMalformed: true));
+  final bytes = await FileLimits.read(file.xFile, file.name,
+      extensions: FileLimits.statementExtensions, maxBytes: FileLimits.statementBytes);
+  final isXlsx = file.name.toLowerCase().endsWith('.xlsx');
+  if (isXlsx ? !FileLimits.looksLikeXlsx(bytes) : !FileLimits.looksLikeText(bytes)) {
+    throw const FileRejected(FileProblem.type);
+  }
+  final table = isXlsx ? Xlsx.decode(bytes) : Csv.decode(utf8.decode(bytes, allowMalformed: true));
   return table.where((r) => r.any((c) => c.trim().isNotEmpty)).toList();
 }
 
@@ -40,6 +45,7 @@ class _StatementLoaderState extends ConsumerState<StatementLoader> {
   bool _dayFirst = true;
   String? _accountId;
   bool _failed = false;
+  FileRejected? _rejected;
 
   Future<void> _pick() async {
     try {
@@ -48,10 +54,13 @@ class _StatementLoaderState extends ConsumerState<StatementLoader> {
       if (table.isEmpty) return setState(() => _failed = true);
       setState(() {
         _failed = false;
+        _rejected = null;
         _table = table;
         _map = ColumnMap.guess(table.first);
       });
       _emit();
+    } on FileRejected catch (e) {
+      if (mounted) setState(() => _rejected = e);
     } catch (e) {
       debugPrint('MIZAN import read: $e');
       if (mounted) setState(() => _failed = true);
@@ -107,7 +116,10 @@ class _StatementLoaderState extends ConsumerState<StatementLoader> {
           label: Text(l.importPick),
         ),
         EmptyHint(l.importXlsHint),
-        if (_failed) Text(l.importBadFile, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        if (_rejected != null)
+          Text(fileRejectedText(l, _rejected!), style: TextStyle(color: Theme.of(context).colorScheme.error))
+        else if (_failed)
+          Text(l.importBadFile, style: TextStyle(color: Theme.of(context).colorScheme.error)),
         if (_table != null) ...[
           const SizedBox(height: Space.md),
           Text(l.importStepColumns, style: Theme.of(context).textTheme.titleSmall),

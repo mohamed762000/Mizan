@@ -33,7 +33,7 @@ class AccountsRepository {
     required AccountType type,
     required Money openingBalance,
   }) async {
-    final trimmed = name.trim();
+    final trimmed = TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '';
     if (trimmed.isEmpty) {
       throw ArgumentError.value(name, 'name', 'must not be empty');
     }
@@ -78,7 +78,7 @@ class AccountsRepository {
   /// Renames an account or changes its type. The balance only changes
   /// through transactions and logged adjustments (PRD §26.9).
   Future<void> update(String id, {required String name, required AccountType type}) {
-    final trimmed = name.trim();
+    final trimmed = TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '';
     if (trimmed.isEmpty) throw ArgumentError.value(name, 'name', 'must not be empty');
     return _db.transaction(() async {
       final row = await (_db.select(_db.accounts)..where((a) => a.id.equals(id))).getSingle();

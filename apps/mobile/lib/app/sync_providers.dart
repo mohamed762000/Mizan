@@ -1,7 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path_provider/path_provider.dart';
+
+import '../data/backup/auto_backup.dart';
+import '../data/backup/backup_service.dart';
 
 import '../data/sync/supabase_transport.dart';
 import '../data/sync/sync_engine.dart';
@@ -11,6 +16,19 @@ import 'providers.dart';
 
 /// libsodium is loaded once, the first time backup or sync needs it.
 final vaultCryptoProvider = Provider<Future<VaultCrypto>>((ref) => VaultCrypto.create());
+
+/// Daily automatic backups on this device. Null where it is not available
+/// (widget tests).
+final autoBackupProvider = Provider<Future<AutoBackup?>>((ref) async {
+  final services = ref.watch(servicesProvider);
+  final dir = await getApplicationSupportDirectory();
+  return AutoBackup(
+    service: BackupService(services.db, await ref.read(vaultCryptoProvider)),
+    keyStore: services.keyStore,
+    settings: services.settings,
+    directory: Directory('${dir.path}/auto-backups'),
+  );
+});
 
 final syncTransportProvider = Provider<SyncTransport>((ref) => SupabaseTransport());
 

@@ -11,6 +11,7 @@
 | `20261211140000_pairing_recovery.sql` | ربط الأجهزة، والاسترداد، وإزالة جهاز وتغيير المفتاح، والحذف |
 | `20261211150000_delete_account.sql` | "حذف بياناتي من السحابة" بيمسح كمان الحسابات المجهولة للأجهزة |
 | `20261211160000_lock_rls_auto_enable.sql` | قفل `rls_auto_enable()` عن الـ API (الحماية التلقائية لسه شغالة) |
+| `20261212100000_security_hardening.sql` | RLS على كل جدول، وقفل الكتابة المباشرة، وإخفاء عمود التحقق من الاسترداد |
 
 ودالة `functions/ai-advisor`: مفتاحها `GEMINI_API_KEY` (أو `ANTHROPIC_API_KEY` كبديل) في أسرار Edge Functions بس.
 

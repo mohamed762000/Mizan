@@ -107,8 +107,8 @@ class TransactionsRepository {
       rate: Value(rate?.rate.toString()),
       rateSource: Value(rate?.source),
       rateAsOf: Value(rate?.asOf),
-      description: Value(_clean(input.description)),
-      note: Value(_clean(input.note)),
+      description: Value(TextSanitizer.description(input.description)),
+      note: Value(TextSanitizer.note(input.note)),
       necessity: Value(input.kind == TxKind.expense ? input.necessity?.name : null),
       parentId: Value(input.parentId),
       origin: Value(input.origin ?? existing?.origin),
@@ -550,8 +550,4 @@ class TransactionsRepository {
     };
   }
 
-  static String? _clean(String? s) {
-    final t = s?.trim();
-    return t == null || t.isEmpty ? null : t;
-  }
 }

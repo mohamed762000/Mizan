@@ -2049,7 +2049,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backupRemind =>
-      'اعمل نسخة مرة في الأسبوع على الأقل. النسخ التلقائي على Google Drive أو iCloud محتاج إعداد في تحديث جاي.';
+      'اعمل ملف نسخة مرة في الأسبوع على الأقل واحفظه بعيد عن الموبايل ده. النسخ التلقائي اليومي اللي تحت بيفضل على الموبايل ده بس.';
 
   @override
   String get syncTitle => 'المزامنة والأجهزة';
@@ -2360,4 +2360,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatPayDue => 'سجّل الزكاة دي كمدفوعة';
+
+  @override
+  String get fileWrongType =>
+      'نوع الملف ده مش مدعوم. اختار الملف الصحيح وجرّب تاني.';
+
+  @override
+  String fileTooBig(int mb) {
+    return 'الملف ده فاضي أو أكبر من $mb ميجابايت.';
+  }
+
+  @override
+  String get autoBackupTitle => 'نسخ احتياطي تلقائي يومي';
+
+  @override
+  String get autoBackupSwitch => 'اعمل نسخة تلقائياً كل يوم';
+
+  @override
+  String get autoBackupIntro =>
+      'مرة كل يوم، والتطبيق مفتوح، ميزان بيحفظ نسخة مشفّرة على الموبايل ده وبيحتفظ بآخر 7 نسخ. بتحميك من الغلطات على نفس الموبايل، لكن مينفعش تتفتح على موبايل تاني: للموبايل الجديد استخدم ملف نسخة أو المزامنة.';
+
+  @override
+  String get autoBackupNow => 'اعمل نسخة دلوقتي';
+
+  @override
+  String get autoBackupDone => 'النسخة اتحفظت على الموبايل.';
+
+  @override
+  String get autoBackupRestore => 'استعادة';
 }

@@ -13,6 +13,7 @@ import '../../data/models.dart';
 import '../../design/spacing.dart';
 import '../../design/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../common/file_limits.dart';
 import '../transactions/transaction_editor_screen.dart';
 
 const voiceCloudKey = 'voice.cloud_ok';
@@ -229,6 +230,8 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
         requestFullMetadata: false,
       );
       if (photo == null) return;
+      await FileLimits.check(photo, photo.name.isEmpty ? photo.path : photo.name,
+          extensions: FileLimits.imageExtensions, maxBytes: FileLimits.imageBytes);
       final result = await recognizer.processImage(
         InputImage.fromFilePath(photo.path),
       );
@@ -236,6 +239,8 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
       if (!mounted) return;
       if (entry == null) return setState(() => _message = l.smartScanFailed);
       _open(entry, 'receipt');
+    } on FileRejected catch (e) {
+      if (mounted) setState(() => _message = fileRejectedText(l, e));
     } catch (e) {
       debugPrint('MIZAN OCR: $e');
       if (mounted) setState(() => _message = l.smartScanFailed);

@@ -1225,7 +1225,7 @@
     }
   },
   "backupNever": "No backup yet.",
-  "backupRemind": "Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.",
+  "backupRemind": "Make a backup file at least once a week and keep it off this phone. The daily automatic backup below stays on this phone only.",
   "syncTitle": "Sync and devices",
   "syncIntro": "Sync keeps your records the same on your phone and tablet. Everything is encrypted on the device before upload: the server stores only data it cannot read.",
   "syncOff": "Sync is off on this device.",
@@ -1368,5 +1368,20 @@
   "zakatSrcSalary": "Monthly salary",
   "zakatSrcDeposits": "Bank deposits",
   "zakatSrcShares": "Shares",
-  "zakatPayDue": "Record this zakat as paid"
+  "zakatPayDue": "Record this zakat as paid",
+  "fileWrongType": "This file type isn't supported. Pick the right file and try again.",
+  "fileTooBig": "This file is empty or larger than {mb} MB.",
+  "@fileTooBig": {
+    "placeholders": {
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "autoBackupTitle": "Daily automatic backup",
+  "autoBackupSwitch": "Back up automatically every day",
+  "autoBackupIntro": "Once a day, while the app is open, MIZAN saves an encrypted copy on this phone and keeps the last 7. They protect you from mistakes on this phone, but they can't be opened on another phone: for a new phone, use a backup file or sync.",
+  "autoBackupNow": "Back up now",
+  "autoBackupDone": "Backup saved on this phone.",
+  "autoBackupRestore": "Restore"
 }

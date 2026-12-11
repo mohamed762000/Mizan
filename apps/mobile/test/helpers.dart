@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mizan/app/app.dart';
 import 'package:mizan/app/providers.dart';
+import 'package:mizan/app/sync_providers.dart';
 import 'package:mizan/app/services.dart';
 import 'package:mizan/data/db/database.dart';
 import 'package:mizan/data/db/key_store.dart';
@@ -88,7 +89,11 @@ Future<void> pumpApp(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [servicesProvider.overrideWithValue(services), ...overrides],
+      overrides: [
+        servicesProvider.overrideWithValue(services),
+        autoBackupProvider.overrideWithValue(Future.value(null)),
+        ...overrides,
+      ],
       child: const MizanApp(),
     ),
   );

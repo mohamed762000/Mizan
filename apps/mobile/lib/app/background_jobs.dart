@@ -7,6 +7,7 @@ import '../design/formats.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'planning_providers.dart';
 import 'providers.dart';
+import 'sync_providers.dart';
 import 'reminders.dart';
 
 const notificationsKey = 'notify.enabled';
@@ -50,6 +51,7 @@ class _BackgroundJobsState extends ConsumerState<BackgroundJobs> {
     if (!_ranRecurring) {
       _ranRecurring = true;
       _runRecurring();
+      _runAutoBackup();
     }
   }
 
@@ -64,6 +66,21 @@ class _BackgroundJobsState extends ConsumerState<BackgroundJobs> {
     if (created > 0 && mounted) {
       ScaffoldMessenger.maybeOf(context)
           ?.showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).recurringCreated(created))));
+    }
+  }
+
+  /// Once a day, a short while after the app opens, so it never slows the
+  /// start. A failure is retried on the next start; the person is not told
+  /// unless they open the backup screen.
+  Future<void> _runAutoBackup() async {
+    try {
+      final auto = await ref.read(autoBackupProvider);
+      if (auto == null) return;
+      await Future<void>.delayed(const Duration(seconds: 10));
+      if (!mounted) return;
+      await auto.runIfDue();
+    } catch (e) {
+      debugPrint('MIZAN auto backup: $e');
     }
   }
 

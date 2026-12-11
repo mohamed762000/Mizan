@@ -326,7 +326,7 @@ class PlanningRepository {
     bool isEmergencyFund = false,
     int? emergencyMonths,
   }) {
-    if (name.trim().isEmpty || target.isNegative) throw const PlanException(PlanError.invalid);
+    if (TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) == null || target.isNegative) throw const PlanException(PlanError.invalid);
     return _db.transaction(() async {
       final existing = id == null ? null : await (_db.select(_db.goals)..where((g) => g.id.equals(id))).getSingleOrNull();
       final s = await _stamp(id);
@@ -336,7 +336,7 @@ class PlanningRepository {
             updatedAt: s.now,
             hlc: s.hlc.toString(),
             deviceId: _journal.deviceId,
-            name: name.trim(),
+            name: TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '',
             targetMinor: target.minor,
             currency: target.currency.code,
             deadline: Value(deadline),
@@ -349,7 +349,7 @@ class PlanningRepository {
         entityId: s.id,
         hlc: s.hlc,
         before: existing == null ? null : {'target_minor': existing.targetMinor, 'name': existing.name},
-        after: {'name': name.trim(), 'target_minor': target.minor, 'emergency': isEmergencyFund},
+        after: {'name': TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '', 'target_minor': target.minor, 'emergency': isEmergencyFund},
       );
       return s.id;
     });
@@ -370,7 +370,7 @@ class PlanningRepository {
             goalId: goalId,
             amountMinor: amount.minor,
             at: s.now,
-            note: Value(note),
+            note: Value(TextSanitizer.note(note)),
           ));
       await _journal.record(
         action: amount.isNegative ? 'withdraw' : 'deposit',
@@ -456,7 +456,8 @@ class PlanningRepository {
     Frequency frequency = Frequency.monthly,
     String? note,
   }) {
-    if (counterparty.trim().isEmpty) throw const PlanException(PlanError.invalid);
+    final party = TextSanitizer.clean(counterparty, maxLength: TextSanitizer.counterpartyMax);
+    if (party == null) throw const PlanException(PlanError.invalid);
     final plan = planInstallments(total: total, count: count, installment: installment, firstDue: firstDue, frequency: frequency);
     return _db.transaction(() async {
       final s = await _stamp();
@@ -467,10 +468,10 @@ class PlanningRepository {
             hlc: s.hlc.toString(),
             deviceId: _journal.deviceId,
             direction: direction.name,
-            counterparty: counterparty.trim(),
+            counterparty: party,
             totalMinor: total.minor,
             currency: total.currency.code,
-            note: Value(note),
+            note: Value(TextSanitizer.note(note)),
           ));
       for (final p in plan) {
         final si = await _stamp();
@@ -493,7 +494,7 @@ class PlanningRepository {
         hlc: s.hlc,
         after: {
           'direction': direction.name,
-          'counterparty': counterparty.trim(),
+          'counterparty': party,
           'total_minor': total.minor,
           'currency': total.currency.code,
           'installments': plan.length,
@@ -621,7 +622,7 @@ class PlanningRepository {
     String? categoryId,
     String? accountId,
   }) {
-    if (name.trim().isEmpty || !amount.isPositive) throw const PlanException(PlanError.invalid);
+    if (TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) == null || !amount.isPositive) throw const PlanException(PlanError.invalid);
     return _db.transaction(() async {
       final existing = id == null ? null : await (_db.select(_db.bills)..where((b) => b.id.equals(id))).getSingleOrNull();
       final s = await _stamp(id);
@@ -631,7 +632,7 @@ class PlanningRepository {
             updatedAt: s.now,
             hlc: s.hlc.toString(),
             deviceId: _journal.deviceId,
-            name: name.trim(),
+            name: TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '',
             type: type,
             amountMinor: amount.minor,
             currency: amount.currency.code,
@@ -653,7 +654,7 @@ class PlanningRepository {
         entityId: s.id,
         hlc: s.hlc,
         before: existing == null ? null : {'amount_minor': existing.amountMinor, 'next_due': existing.nextDue.toIso8601String()},
-        after: {'name': name.trim(), 'amount_minor': amount.minor, 'frequency': frequency.name},
+        after: {'name': TextSanitizer.clean(name, maxLength: TextSanitizer.nameMax) ?? '', 'amount_minor': amount.minor, 'frequency': frequency.name},
       );
       return s.id;
     });
@@ -812,7 +813,7 @@ class PlanningRepository {
             currency: amount.currency.code,
             accountId: accountId,
             categoryId: categoryId,
-            description: Value(description),
+            description: Value(TextSanitizer.description(description)),
             frequency: frequency.name,
             customDays: Value(customDays),
             startDate: start,

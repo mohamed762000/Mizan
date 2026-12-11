@@ -8,11 +8,13 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../app/providers.dart';
 import '../../app/sync_providers.dart';
+import '../../data/backup/auto_backup.dart';
 import '../../data/backup/backup_service.dart';
 import '../../design/formats.dart';
 import '../../design/spacing.dart';
 import '../../design/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
+import '../common/file_limits.dart';
 import '../common/pickers.dart';
 
 const backupLastKey = 'backup.last';
@@ -45,6 +47,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
         BackupException(reason: 'password') => l.backupWrongPassword,
         BackupException(reason: 'newer') => l.backupNewer,
         BackupException() => l.backupBadFile,
+        FileRejected() => fileRejectedText(l, e),
         _ => l.syncErrFailed,
       };
 
@@ -79,13 +82,25 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final picked = await FilePicker.pickFiles(type: FileType.any);
     final file = picked.firstOrNull;
     if (file == null || !mounted) return;
+    // Type and size are checked before the password is asked for.
+    try {
+      await FileLimits.check(file.xFile, file.name,
+          extensions: FileLimits.backupExtensions, maxBytes: FileLimits.backupBytes);
+    } on FileRejected catch (e) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(_error(l, e))));
+      return;
+    }
+    if (!mounted) return;
     final password = await _askPassword(confirm: false);
     if (password == null || !mounted) return;
     if (!await confirm(context, l.backupRestoreWarning, action: l.backupRestoreConfirm) || !mounted) return;
     final messenger = ScaffoldMessenger.of(context);
     setState(() => _busy = true);
     try {
-      await (await _service()).restore(await file.xFile.readAsBytes(), password);
+      await (await _service()).restore(
+          await FileLimits.read(file.xFile, file.name,
+              extensions: FileLimits.backupExtensions, maxBytes: FileLimits.backupBytes),
+          password);
       // Restored records reach other devices on the next sync.
       final engine = ref.read(syncEngineProvider);
       if (await engine.state() != null) await engine.enqueueAll();
@@ -192,8 +207,132 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
                 ],
               ),
             ),
+            const SizedBox(height: Space.md),
+            const _AutoBackupCard(),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Daily automatic backups kept on this device.
+class _AutoBackupCard extends ConsumerStatefulWidget {
+  const _AutoBackupCard();
+
+  @override
+  ConsumerState<_AutoBackupCard> createState() => _AutoBackupCardState();
+}
+
+class _AutoBackupCardState extends ConsumerState<_AutoBackupCard> {
+  AutoBackup? _auto;
+  bool _loaded = false;
+  bool _enabled = true;
+  bool _busy = false;
+  List<File> _files = const [];
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final auto = await ref.read(autoBackupProvider);
+    if (auto == null) {
+      if (mounted) setState(() => _loaded = true);
+      return;
+    }
+    final (enabled, files) = await (auto.enabled(), auto.list()).wait;
+    if (mounted) {
+      setState(() {
+        _auto = auto;
+        _enabled = enabled;
+        _files = files;
+        _loaded = true;
+      });
+    }
+  }
+
+  Future<void> _toggle(bool on) async {
+    await _auto!.setEnabled(on);
+    setState(() => _enabled = on);
+  }
+
+  Future<void> _backupNow() async {
+    final l = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await _auto!.runNow();
+      messenger.showSnackBar(SnackBar(content: Text(l.autoBackupDone)));
+    } catch (e) {
+      debugPrint('MIZAN auto backup: $e');
+      messenger.showSnackBar(SnackBar(content: Text(l.syncErrFailed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+      await _load();
+    }
+  }
+
+  Future<void> _restore(File file) async {
+    final l = AppLocalizations.of(context);
+    if (!await confirm(context, l.backupRestoreWarning, action: l.backupRestoreConfirm) || !mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    setState(() => _busy = true);
+    try {
+      await _auto!.restore(file);
+      final engine = ref.read(syncEngineProvider);
+      if (await engine.state() != null) await engine.enqueueAll();
+      ref.invalidate(settingsProvider);
+      messenger.showSnackBar(SnackBar(content: Text(l.backupRestored)));
+    } catch (e) {
+      debugPrint('MIZAN auto restore: $e');
+      messenger.showSnackBar(SnackBar(content: Text(l.backupBadFile)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_loaded || _auto == null) return const SizedBox.shrink();
+    final l = AppLocalizations.of(context);
+    return SectionCard(
+      icon: Icons.history_rounded,
+      title: l.autoBackupTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SwitchListTile(
+            key: const ValueKey('auto-backup-switch'),
+            contentPadding: EdgeInsets.zero,
+            value: _enabled,
+            onChanged: _busy ? null : _toggle,
+            title: Text(l.autoBackupSwitch),
+          ),
+          EmptyHint(l.autoBackupIntro),
+          const SizedBox(height: Space.sm),
+          OutlinedButton.icon(
+            onPressed: _busy ? null : _backupNow,
+            icon: const Icon(Icons.backup_rounded),
+            label: Text(l.autoBackupNow),
+          ),
+          const SizedBox(height: Space.sm),
+          if (_files.isEmpty)
+            Text(l.backupNever)
+          else
+            for (final f in _files)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.lock_clock_rounded),
+                title: Text(formatDateTime(context, (AutoBackup.createdAt(f) ?? DateTime.now()).toLocal())),
+                trailing: TextButton(
+                  onPressed: _busy ? null : () => _restore(f),
+                  child: Text(l.autoBackupRestore),
+                ),
+              ),
+        ],
       ),
     );
   }
