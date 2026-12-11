@@ -1,0 +1,1 @@
+2026-12-11T22:11:34.328Z | mizan, codemagic release, supabase sync, store release, privacy policy, zakat d13, e2ee, flutter | Build MIZAN: Flutter personal finance app + Supabase backend, built on Codemagic, per docs/MIZAN_PRD_AR.md, all phases t | 2026-12-11/handoff-2026-12-11T22-11-34-328Z.md
