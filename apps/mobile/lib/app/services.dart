@@ -4,6 +4,7 @@ import '../data/db/key_store.dart';
 import '../data/journal.dart';
 import '../data/repositories/accounts_repository.dart';
 import '../data/repositories/activity_repository.dart';
+import '../data/repositories/planning_repository.dart';
 import '../data/repositories/categories_repository.dart';
 import '../data/repositories/rates_repository.dart';
 import '../data/repositories/transactions_repository.dart';
@@ -24,6 +25,7 @@ class AppServices {
     required this.rates,
     required this.activity,
     required this.journal,
+    required this.planning,
     required this.settings,
     required this.dashboard,
     required this.initialSettings,
@@ -40,6 +42,7 @@ class AppServices {
   final RatesRepository rates;
   final ActivityRepository activity;
   final Journal journal;
+  final PlanningRepository planning;
   final SettingsRepository settings;
   final DashboardRepository dashboard;
   final Map<String, String> initialSettings;
@@ -74,6 +77,7 @@ class AppServices {
       transactions: transactions,
       rates: RatesRepository(db, journal),
       activity: ActivityRepository(db),
+      planning: PlanningRepository(db, journal, transactions),
       settings: settings,
       dashboard: DashboardRepository(db),
       initialSettings: await settings.readAll(),
