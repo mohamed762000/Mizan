@@ -1,0 +1,102 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../features/about/about_screen.dart';
+import '../features/accounts/accounts_screen.dart';
+import '../features/common/coming_soon_screen.dart';
+import '../features/dashboard/dashboard_screen.dart';
+import '../features/lock/lock_screen.dart';
+import '../features/more/more_screen.dart';
+import '../features/onboarding/onboarding_screen.dart';
+import '../features/settings/settings_screen.dart';
+import '../features/shell/app_shell.dart';
+import '../features/splash/splash_screen.dart';
+import 'providers.dart';
+
+abstract final class Routes {
+  static const splash = '/splash';
+  static const onboarding = '/onboarding';
+  static const lock = '/lock';
+  static const home = '/home';
+  static const transactions = '/transactions';
+  static const budgets = '/budgets';
+  static const debts = '/debts';
+  static const more = '/more';
+  static const accounts = '/more/accounts';
+  static const settings = '/more/settings';
+  static const about = '/more/about';
+  static String soon(Feature feature) => '/soon/${feature.name}';
+}
+
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(settingsProvider, (_, _) => refresh.value++);
+  ref.listen(lockProvider, (_, _) => refresh.value++);
+  ref.onDispose(refresh.dispose);
+
+  return GoRouter(
+    initialLocation: Routes.splash,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final location = state.matchedLocation;
+      if (location == Routes.splash) return null;
+      if (!ref.read(settingsProvider).onboardingDone) {
+        return location == Routes.onboarding ? null : Routes.onboarding;
+      }
+      if (!ref.read(lockProvider)) {
+        return location == Routes.lock ? null : Routes.lock;
+      }
+      if (location == Routes.onboarding || location == Routes.lock) return Routes.home;
+      return null;
+    },
+    routes: [
+      GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: Routes.lock, builder: (_, _) => const LockScreen()),
+      GoRoute(
+        path: '/soon/:feature',
+        builder: (_, state) => ComingSoonScreen(
+          feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic,
+        ),
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => AppShell(shell: shell),
+        branches: [
+          StatefulShellBranch(routes: [
+            GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen()),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.transactions,
+              builder: (_, _) => const ComingSoonScreen(feature: Feature.transactions, inShell: true),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.budgets,
+              builder: (_, _) => const ComingSoonScreen(feature: Feature.budgets, inShell: true),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.debts,
+              builder: (_, _) => const ComingSoonScreen(feature: Feature.debts, inShell: true),
+            ),
+          ]),
+          StatefulShellBranch(routes: [
+            GoRoute(
+              path: Routes.more,
+              builder: (_, _) => const MoreScreen(),
+              routes: [
+                GoRoute(path: 'accounts', builder: (_, _) => const AccountsScreen()),
+                GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+                GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
+              ],
+            ),
+          ]),
+        ],
+      ),
+    ],
+  );
+});

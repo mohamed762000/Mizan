@@ -1,0 +1,16 @@
+name: mizan_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.3
+
+workspace:
+  - apps/mobile
+  - packages/mizan_core
+
+# Bundle SQLite3MultipleCiphers instead of plain SQLite so the local
+# database is encrypted at rest (see docs/adr/0001-local-database.md).
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc

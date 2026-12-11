@@ -1,0 +1,42 @@
+name: mizan
+description: "MIZAN – ميزان: personal finance, offline-first and private."
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  mizan_core:
+    path: ../../packages/mizan_core
+
+  drift: ^2.36.0
+  sqlite3: ^3.9.3
+  path_provider: ^2.1.6
+  path: ^1.9.0
+  flutter_riverpod: ^3.5.0
+  go_router: ^18.2.0
+  intl: ^0.20.2
+  flutter_secure_storage: ^11.2.0
+  local_auth: ^3.0.3
+  sodium: ^4.1.5
+  decimal: ^3.2.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.36.0
+  build_runner: ^2.17.1
+
+flutter:
+  uses-material-design: true
+  generate: true
+  assets:
+    - assets/brand/

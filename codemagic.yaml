@@ -1,0 +1,78 @@
+# Codemagic CI/CD for MIZAN.
+# Docs: https://docs.codemagic.io/yaml-quick-start/building-a-flutter-app/
+#
+# Workflows:
+#   mizan-checks   – static analysis + all tests (run this on every push)
+#   android-debug  – installable debug APK for testing on a phone
+#   ios-unsigned   – iOS build without code signing (proves it compiles;
+#                    installing on an iPhone needs an Apple Developer account)
+
+definitions:
+  env: &env
+    flutter: stable
+    xcode: latest
+    cocoapods: default
+  scripts:
+    - &flutter_version
+      name: Show Flutter version
+      script: flutter --version
+    - &pub_get
+      name: Get packages (pub workspace)
+      script: |
+        cd "$CM_BUILD_DIR"
+        flutter pub get
+
+workflows:
+  mizan-checks:
+    name: MIZAN – analyze & test
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment: *env
+    triggering:
+      events: [push, pull_request]
+    scripts:
+      - *flutter_version
+      - *pub_get
+      - name: Analyze
+        script: |
+          cd "$CM_BUILD_DIR/packages/mizan_core" && dart analyze --fatal-infos
+          cd "$CM_BUILD_DIR/apps/mobile" && flutter analyze --fatal-infos
+      - name: Core financial tests
+        script: |
+          cd "$CM_BUILD_DIR/packages/mizan_core"
+          dart test
+      - name: App tests
+        script: |
+          cd "$CM_BUILD_DIR/apps/mobile"
+          flutter test
+
+  android-debug:
+    name: MIZAN – Android debug APK
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    working_directory: apps/mobile
+    environment: *env
+    scripts:
+      - *flutter_version
+      - *pub_get
+      - name: Set up local.properties
+        script: echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/apps/mobile/android/local.properties"
+      - name: Build debug APK
+        script: flutter build apk --debug
+    artifacts:
+      - build/app/outputs/flutter-apk/*.apk
+
+  ios-unsigned:
+    name: MIZAN – iOS (unsigned)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    working_directory: apps/mobile
+    environment: *env
+    scripts:
+      - *flutter_version
+      - *pub_get
+      - name: Build iOS without code signing
+        script: flutter build ios --debug --no-codesign
+    artifacts:
+      - build/ios/iphoneos/**/*.app
+      - /tmp/xcodebuild_logs/*.log

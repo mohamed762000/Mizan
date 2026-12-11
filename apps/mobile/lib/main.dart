@@ -1,0 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'app/app.dart';
+import 'app/providers.dart';
+import 'app/services.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final AppServices services;
+  try {
+    services = await bootstrap();
+  } catch (error, stack) {
+    // Never fall back to an unencrypted store; show a safe error instead.
+    debugPrint('MIZAN startup failed: $error\n$stack');
+    runApp(const StartupErrorApp());
+    return;
+  }
+  runApp(
+    ProviderScope(
+      overrides: [servicesProvider.overrideWithValue(services)],
+      child: const MizanApp(),
+    ),
+  );
+}
