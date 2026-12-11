@@ -6,6 +6,10 @@
 #   android-debug  – installable debug APK for testing on a phone
 #   ios-unsigned   – iOS build without code signing (proves it compiles;
 #                    installing on an iPhone needs an Apple Developer account)
+#
+# Supabase: create an environment variable group named "supabase" in Codemagic
+# with SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (public values). NEVER add the
+# service_role / sb_secret_ key: the build fails on purpose if you do.
 
 definitions:
   env: &env
@@ -21,6 +25,18 @@ definitions:
       script: |
         cd "$CM_BUILD_DIR"
         flutter pub get
+    - &check_supabase
+      name: Check Supabase keys (public keys only)
+      script: |
+        if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_PUBLISHABLE_KEY" ]; then
+          echo "Supabase group not set: the app will build in offline-only mode."
+        fi
+        case "$SUPABASE_PUBLISHABLE_KEY" in
+          sb_secret_*) echo "ERROR: a SECRET key was given. Use the publishable key only."; exit 1 ;;
+        esac
+        if echo "$SUPABASE_PUBLISHABLE_KEY" | cut -d. -f2 | base64 -d 2>/dev/null | grep -q service_role; then
+          echo "ERROR: service_role key must never be built into the app."; exit 1
+        fi
 
 workflows:
   mizan-checks:
@@ -51,14 +67,18 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 90
     working_directory: apps/mobile
-    environment: *env
+    environment:
+      <<: *env
+      groups:
+        - supabase
     scripts:
       - *flutter_version
       - *pub_get
+      - *check_supabase
       - name: Set up local.properties
         script: echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/apps/mobile/android/local.properties"
       - name: Build debug APK
-        script: flutter build apk --debug
+        script: flutter build apk --debug --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
 
@@ -67,12 +87,16 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 90
     working_directory: apps/mobile
-    environment: *env
+    environment:
+      <<: *env
+      groups:
+        - supabase
     scripts:
       - *flutter_version
       - *pub_get
+      - *check_supabase
       - name: Build iOS without code signing
-        script: flutter build ios --debug --no-codesign
+        script: flutter build ios --debug --no-codesign --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
     artifacts:
       - build/ios/iphoneos/**/*.app
       - /tmp/xcodebuild_logs/*.log
