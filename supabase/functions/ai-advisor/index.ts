@@ -32,7 +32,12 @@ Deno.serve(async (req) => {
   if (!apiKey) return json(503, { error: "not_configured" });
 
   const auth = req.headers.get("Authorization") ?? "";
-  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, {
+  // Publishable key (the legacy anon key stops working at the end of 2026).
+  const publishable =
+    JSON.parse(Deno.env.get("SUPABASE_PUBLISHABLE_KEYS") ?? "{}")["default"] ??
+    Deno.env.get("SUPABASE_ANON_KEY");
+  if (!publishable) return json(503, { error: "not_configured" });
+  const supabase = createClient(Deno.env.get("SUPABASE_URL")!, publishable, {
     global: { headers: { Authorization: auth } },
   });
   const { data: user } = await supabase.auth.getUser();
