@@ -1921,7 +1921,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get zakatPending =>
-      'حساب الزكاة في انتظار مراجعة جهة شرعية مختصة. لن يحسب ميزان الزكاة حتى يُعتمد منهج موثق ومراجَع.';
+      'الحساب حسب فتاوى دار الإفتاء المصرية المنشورة. ده تقدير مساعد مش فتوى، ولحالتك الخاصة اسأل دار الإفتاء (رقم 107 من داخل مصر، أو موقعها).';
 
   @override
   String get zakatAssetsTitle => 'أموالك المسجلة (للعلم فقط)';
@@ -2258,4 +2258,106 @@ class AppLocalizationsAr extends AppLocalizations {
   String helpVersion(String version) {
     return 'الإصدار $version';
   }
+
+  @override
+  String get zakatCalcTitle => 'حاسبة الزكاة';
+
+  @override
+  String get zakatGoldPrice => 'سعر جرام الذهب عيار 21 النهاردة';
+
+  @override
+  String get zakatGoldPriceHint =>
+      'ميزان مش بيجيب الأسعار من النت. اكتب سعر النهاردة من مصدر بتثق فيه.';
+
+  @override
+  String get zakatCash => 'الكاش والبنك والمحافظ';
+
+  @override
+  String get zakatCashHint =>
+      'متعبّي من حساباتك. بيشمل اللي حوّشته من مرتبك، والمرتب نفسه مفيهوش زكاة.';
+
+  @override
+  String get zakatCertificates => 'الشهادات والودائع (الأصل + الأرباح)';
+
+  @override
+  String get zakatSavingsGold => 'ذهب للادخار أو التجارة (قيمته)';
+
+  @override
+  String get zakatSavingsGoldHint =>
+      'ذهب الزينة اللي بيتلبس مفيهوش زكاة حسب دار الإفتاء.';
+
+  @override
+  String get zakatShares => 'أسهم بغرض التجارة (القيمة السوقية)';
+
+  @override
+  String get zakatSharesHint =>
+      'الأسهم طويلة الأجل في شركات صناعية أو خدمية، زكاتها على أرباحها بس، والأرباح دي داخلة في حساباتك.';
+
+  @override
+  String get zakatDebts => 'ديون عليك لناس';
+
+  @override
+  String get zakatDebtsHint =>
+      'متعبّية من ديونك المفتوحة. الديون بتتخصم قبل المقارنة بالنصاب.';
+
+  @override
+  String get zakatYear => 'عدّت سنة هجرية كاملة وفلوسي فوق النصاب';
+
+  @override
+  String get zakatNisab => 'النصاب (85 جرام ذهب عيار 21)';
+
+  @override
+  String get zakatTotal => 'إجمالي المال اللي عليه زكاة';
+
+  @override
+  String get zakatBase => 'بعد خصم الديون';
+
+  @override
+  String get zakatDue => 'الزكاة المستحقة (2.5%)';
+
+  @override
+  String get zakatBelowNisab =>
+      'فلوسك بعد خصم الديون أقل من النصاب، فمفيش زكاة.';
+
+  @override
+  String get zakatYearNotComplete =>
+      'إنت فوق النصاب. الزكاة بتجب لما تعدّي سنة هجرية كاملة.';
+
+  @override
+  String get zakatEnterPrice => 'اكتب سعر الذهب علشان نحسب.';
+
+  @override
+  String get zakatOtherCurrencies =>
+      'الحسابات بعملات تانية مش داخلة. حوّلها وزوّدها بنفسك.';
+
+  @override
+  String get zakatAskCases =>
+      'اسأل دار الإفتاء في: الفلوس اللي ليك عند الناس، والوديعة اللي بتعيش من عائدها (فيه رأي بإخراج 10% من الأرباح بدل كده)، والتجارة والعقارات، والزراعة.';
+
+  @override
+  String get zakatSources => 'المصادر (فتاوى دار الإفتاء)';
+
+  @override
+  String get zakatSrcNisab => 'النصاب: 85 جرام عيار 21';
+
+  @override
+  String get zakatSrcRate => 'النسبة 2.5% والحول والشهادات';
+
+  @override
+  String get zakatSrcDebts => 'خصم الديون';
+
+  @override
+  String get zakatSrcJewelry => 'ذهب الزينة';
+
+  @override
+  String get zakatSrcSalary => 'المرتب الشهري';
+
+  @override
+  String get zakatSrcDeposits => 'الودائع البنكية';
+
+  @override
+  String get zakatSrcShares => 'الأسهم';
+
+  @override
+  String get zakatPayDue => 'سجّل الزكاة دي كمدفوعة';
 }

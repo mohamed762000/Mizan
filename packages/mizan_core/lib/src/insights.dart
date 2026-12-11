@@ -312,17 +312,19 @@ List<ReviewFinding> smartReview({
   // Unusually large for its category: over 3× the category median (5+ samples).
   final byCat = <String, List<int>>{};
   for (final l in history) {
-    if (l.kind == TxKind.expense && l.categoryId != null)
+    if (l.kind == TxKind.expense && l.categoryId != null) {
       byCat.putIfAbsent(l.categoryId!, () => []).add(l.base.minor);
+    }
   }
   for (final l in recent) {
     if (l.kind != TxKind.expense || l.categoryId == null) continue;
     final samples = byCat[l.categoryId!];
     if (samples == null || samples.length < 5) continue;
-    if (l.base.minor > _median(samples) * 3)
+    if (l.base.minor > _median(samples) * 3) {
       out.add(
         ReviewFinding(kind: 'unusual', lines: [l], categoryId: l.categoryId),
       );
+    }
   }
   final unc = recent
       .where(
@@ -351,8 +353,9 @@ List<(String categoryId, Money now, Money average)> spendingSpikes({
         (previous.fold<int>(0, (a, m) => a + (m[e.key] ?? 0)) / previous.length)
             .round();
     if (avg <= 0 || e.value < minimumMinor) continue;
-    if (e.value * 100 > avg * percent)
+    if (e.value * 100 > avg * percent) {
       out.add((e.key, Money(e.value, base), Money(avg, base)));
+    }
   }
   out.sort((a, b) => b.$2.minor.compareTo(a.$2.minor));
   return out;

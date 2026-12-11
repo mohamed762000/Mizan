@@ -19,7 +19,7 @@
 - Decision: goals/emergency fund as earmarks, not accounts — Reason: simpler (D5)
 - Decision: E2EE sync via libsodium XChaCha20-Poly1305 + X25519 sealed boxes over Supabase anonymous auth, LWW per record group, transaction conflicts resolved by user — Reason: server must never read data; Supabase gives no E2EE itself
 - Decision: AI advisor only via Edge Function ai-advisor, key in function secrets, 20/day quota, payload previewed and confirmed — Reason: no secrets in app; AI never invents numbers or edits data
-- Decision: zakat calculation disabled pending D13 — Reason: PRD forbids inventing a fatwa/method
+- Decision: zakat follows Egypt Dar al-Ifta published fatwas (D13, chosen by owner); every rule cites its fatwa in packages/mizan_core/lib/src/zakat.dart and docs/adr/0003; unsettled cases shown as "ask Dar al-Ifta", never calculated — Reason: PRD forbids inventing a fatwa/method
 - Decision: delete_my_vault deletes vault + all members' anonymous auth users, works without vault — Reason: store data-deletion requirement and privacy policy promise
 - Decision: ITSAppUsesNonExemptEncryption not set in Info.plist — Reason: export compliance is the user's legal decision
 - Decision: only publishable Supabase key in app/Codemagic via dart-define group 'supabase' — Reason: service_role/sb_secret keys bypass RLS

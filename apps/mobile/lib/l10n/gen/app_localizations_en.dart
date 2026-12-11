@@ -1934,7 +1934,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get zakatPending =>
-      'Zakat calculation is waiting for review by a qualified sharia authority. MIZAN will not calculate zakat until a documented, reviewed method is approved.';
+      'Calculated using the published fatwas of Egypt\'s Dar al-Ifta. This is an estimate to help you, not a fatwa: for your own case, ask Dar al-Ifta (phone 107 in Egypt, or its website).';
 
   @override
   String get zakatAssetsTitle => 'Your recorded money (information only)';
@@ -2276,4 +2276,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String helpVersion(String version) {
     return 'Version $version';
   }
+
+  @override
+  String get zakatCalcTitle => 'Zakat calculator';
+
+  @override
+  String get zakatGoldPrice => 'Price of 1 gram of 21-karat gold today';
+
+  @override
+  String get zakatGoldPriceHint =>
+      'MIZAN does not fetch prices. Enter today\'s price from a source you trust.';
+
+  @override
+  String get zakatCash => 'Cash, bank and wallets';
+
+  @override
+  String get zakatCashHint =>
+      'Filled from your accounts. Includes what you saved from your salary; the salary itself has no zakat.';
+
+  @override
+  String get zakatCertificates =>
+      'Bank certificates and deposits (principal + profits)';
+
+  @override
+  String get zakatSavingsGold => 'Gold kept for saving or trade (value)';
+
+  @override
+  String get zakatSavingsGoldHint =>
+      'Gold worn as jewelry has no zakat according to Dar al-Ifta.';
+
+  @override
+  String get zakatShares => 'Shares held for trading (market value)';
+
+  @override
+  String get zakatSharesHint =>
+      'For long-term shares in industrial or service companies, zakat is on their profits only, and those are already in your accounts.';
+
+  @override
+  String get zakatDebts => 'Debts you owe to people';
+
+  @override
+  String get zakatDebtsHint =>
+      'Filled from your open debts. Debts are deducted before comparing with the nisab.';
+
+  @override
+  String get zakatYear =>
+      'A full hijri year has passed with my money at or above the nisab';
+
+  @override
+  String get zakatNisab => 'Nisab (85 g of 21-karat gold)';
+
+  @override
+  String get zakatTotal => 'Total zakatable money';
+
+  @override
+  String get zakatBase => 'After deducting debts';
+
+  @override
+  String get zakatDue => 'Zakat due (2.5%)';
+
+  @override
+  String get zakatBelowNisab =>
+      'Your money after debts is below the nisab, so no zakat is due.';
+
+  @override
+  String get zakatYearNotComplete =>
+      'You are above the nisab. Zakat becomes due when a full hijri year has passed.';
+
+  @override
+  String get zakatEnterPrice => 'Enter the gold price to calculate.';
+
+  @override
+  String get zakatOtherCurrencies =>
+      'Accounts in other currencies are not included. Convert them and add them yourself.';
+
+  @override
+  String get zakatAskCases =>
+      'Ask Dar al-Ifta about: money owed to you, a deposit you live off (some scholars allow 10% of the profits instead), business or property, and agriculture.';
+
+  @override
+  String get zakatSources => 'Sources (Dar al-Ifta fatwas)';
+
+  @override
+  String get zakatSrcNisab => 'Nisab: 85 g of 21-karat gold';
+
+  @override
+  String get zakatSrcRate => 'Rate 2.5%, year, certificates';
+
+  @override
+  String get zakatSrcDebts => 'Deducting debts';
+
+  @override
+  String get zakatSrcJewelry => 'Gold jewelry';
+
+  @override
+  String get zakatSrcSalary => 'Monthly salary';
+
+  @override
+  String get zakatSrcDeposits => 'Bank deposits';
+
+  @override
+  String get zakatSrcShares => 'Shares';
+
+  @override
+  String get zakatPayDue => 'Record this zakat as paid';
 }

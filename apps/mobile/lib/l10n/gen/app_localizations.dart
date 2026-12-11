@@ -3536,7 +3536,7 @@ abstract class AppLocalizations {
   /// No description provided for @zakatPending.
   ///
   /// In en, this message translates to:
-  /// **'Zakat calculation is waiting for review by a qualified sharia authority. MIZAN will not calculate zakat until a documented, reviewed method is approved.'**
+  /// **'Calculated using the published fatwas of Egypt\'s Dar al-Ifta. This is an estimate to help you, not a fatwa: for your own case, ask Dar al-Ifta (phone 107 in Egypt, or its website).'**
   String get zakatPending;
 
   /// No description provided for @zakatAssetsTitle.
@@ -4120,6 +4120,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String helpVersion(String version);
+
+  /// No description provided for @zakatCalcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat calculator'**
+  String get zakatCalcTitle;
+
+  /// No description provided for @zakatGoldPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price of 1 gram of 21-karat gold today'**
+  String get zakatGoldPrice;
+
+  /// No description provided for @zakatGoldPriceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'MIZAN does not fetch prices. Enter today\'s price from a source you trust.'**
+  String get zakatGoldPriceHint;
+
+  /// No description provided for @zakatCash.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash, bank and wallets'**
+  String get zakatCash;
+
+  /// No description provided for @zakatCashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from your accounts. Includes what you saved from your salary; the salary itself has no zakat.'**
+  String get zakatCashHint;
+
+  /// No description provided for @zakatCertificates.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank certificates and deposits (principal + profits)'**
+  String get zakatCertificates;
+
+  /// No description provided for @zakatSavingsGold.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold kept for saving or trade (value)'**
+  String get zakatSavingsGold;
+
+  /// No description provided for @zakatSavingsGoldHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold worn as jewelry has no zakat according to Dar al-Ifta.'**
+  String get zakatSavingsGoldHint;
+
+  /// No description provided for @zakatShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares held for trading (market value)'**
+  String get zakatShares;
+
+  /// No description provided for @zakatSharesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For long-term shares in industrial or service companies, zakat is on their profits only, and those are already in your accounts.'**
+  String get zakatSharesHint;
+
+  /// No description provided for @zakatDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts you owe to people'**
+  String get zakatDebts;
+
+  /// No description provided for @zakatDebtsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Filled from your open debts. Debts are deducted before comparing with the nisab.'**
+  String get zakatDebtsHint;
+
+  /// No description provided for @zakatYear.
+  ///
+  /// In en, this message translates to:
+  /// **'A full hijri year has passed with my money at or above the nisab'**
+  String get zakatYear;
+
+  /// No description provided for @zakatNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab (85 g of 21-karat gold)'**
+  String get zakatNisab;
+
+  /// No description provided for @zakatTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total zakatable money'**
+  String get zakatTotal;
+
+  /// No description provided for @zakatBase.
+  ///
+  /// In en, this message translates to:
+  /// **'After deducting debts'**
+  String get zakatBase;
+
+  /// No description provided for @zakatDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat due (2.5%)'**
+  String get zakatDue;
+
+  /// No description provided for @zakatBelowNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Your money after debts is below the nisab, so no zakat is due.'**
+  String get zakatBelowNisab;
+
+  /// No description provided for @zakatYearNotComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'You are above the nisab. Zakat becomes due when a full hijri year has passed.'**
+  String get zakatYearNotComplete;
+
+  /// No description provided for @zakatEnterPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the gold price to calculate.'**
+  String get zakatEnterPrice;
+
+  /// No description provided for @zakatOtherCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts in other currencies are not included. Convert them and add them yourself.'**
+  String get zakatOtherCurrencies;
+
+  /// No description provided for @zakatAskCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Dar al-Ifta about: money owed to you, a deposit you live off (some scholars allow 10% of the profits instead), business or property, and agriculture.'**
+  String get zakatAskCases;
+
+  /// No description provided for @zakatSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Sources (Dar al-Ifta fatwas)'**
+  String get zakatSources;
+
+  /// No description provided for @zakatSrcNisab.
+  ///
+  /// In en, this message translates to:
+  /// **'Nisab: 85 g of 21-karat gold'**
+  String get zakatSrcNisab;
+
+  /// No description provided for @zakatSrcRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate 2.5%, year, certificates'**
+  String get zakatSrcRate;
+
+  /// No description provided for @zakatSrcDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Deducting debts'**
+  String get zakatSrcDebts;
+
+  /// No description provided for @zakatSrcJewelry.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold jewelry'**
+  String get zakatSrcJewelry;
+
+  /// No description provided for @zakatSrcSalary.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly salary'**
+  String get zakatSrcSalary;
+
+  /// No description provided for @zakatSrcDeposits.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank deposits'**
+  String get zakatSrcDeposits;
+
+  /// No description provided for @zakatSrcShares.
+  ///
+  /// In en, this message translates to:
+  /// **'Shares'**
+  String get zakatSrcShares;
+
+  /// No description provided for @zakatPayDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Record this zakat as paid'**
+  String get zakatPayDue;
 }
 
 class _AppLocalizationsDelegate

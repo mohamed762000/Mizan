@@ -17,3 +17,4 @@ export 'src/csv.dart';
 export 'src/reports.dart';
 export 'src/smart_input.dart';
 export 'src/statement.dart';
+export 'src/zakat.dart';
