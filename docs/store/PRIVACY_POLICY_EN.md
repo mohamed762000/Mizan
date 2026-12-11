@@ -30,7 +30,6 @@ Encrypted backup files (.mizanbak) and exports (PDF, Excel, CSV) are created onl
 ## 5. Deleting your data
 - **On the device:** uninstalling the app deletes all local data.
 - **In the cloud:** Settings → Devices and sync → "Delete my cloud data" permanently deletes your encrypted data, device keys and anonymous account from our server.
-- You can also email us to request deletion.
 
 ## 6. Security
 Encryption protects your data, but no system is perfectly secure. Keep your device locked and keep your recovery key private.
@@ -40,6 +39,3 @@ MIZAN is not directed at children under 13 (or the minimum age in your country).
 
 ## 8. Changes
 If this policy changes, we will update the date above and show a notice in the app for important changes.
-
-## 9. Contact
-[CONTACT_EMAIL]

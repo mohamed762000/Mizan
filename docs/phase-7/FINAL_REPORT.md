@@ -41,7 +41,7 @@
 3. مفتاح `ANTHROPIC_API_KEY` في أسرار Edge Functions (لو عايز المستشار).
 4. حسابات Google Play (~25$) وApple Developer (~99$/سنة).
 5. مفتاح التوقيع لـ Android، ومفتاح App Store Connect API، في Codemagic.
-6. رابط عام لسياسة الخصوصية + إيميل دعم.
+6. رابط عام لسياسة الخصوصية.
 7. مراجعة دالة `rls_auto_enable()`.
 8. خطة Supabase Pro قبل الإطلاق.
 9. الجهة الشرعية للزكاة (D13).
