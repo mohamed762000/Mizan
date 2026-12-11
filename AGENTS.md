@@ -18,6 +18,7 @@
 - Decision: money as integer minor units, postings ledger, balance = opening + sum(delta) — Reason: no float errors, single source of balances
 - Decision: goals/emergency fund as earmarks, not accounts — Reason: simpler (D5)
 - Decision: E2EE sync via libsodium XChaCha20-Poly1305 + X25519 sealed boxes over Supabase anonymous auth, LWW per record group, transaction conflicts resolved by user — Reason: server must never read data; Supabase gives no E2EE itself
+- Decision: AI advisor uses Google Gemini free tier (GEMINI_API_KEY; Anthropic fallback), chosen by owner to avoid cost, training-use disclosed in consent text/privacy policy
 - Decision: AI advisor only via Edge Function ai-advisor, key in function secrets, 20/day quota, payload previewed and confirmed — Reason: no secrets in app; AI never invents numbers or edits data
 - Decision: zakat follows Egypt Dar al-Ifta published fatwas (D13, chosen by owner); every rule cites its fatwa in packages/mizan_core/lib/src/zakat.dart and docs/adr/0003; unsettled cases shown as "ask Dar al-Ifta", never calculated — Reason: PRD forbids inventing a fatwa/method
 - Decision: delete_my_vault deletes vault + all members' anonymous auth users, works without vault — Reason: store data-deletion requirement and privacy policy promise

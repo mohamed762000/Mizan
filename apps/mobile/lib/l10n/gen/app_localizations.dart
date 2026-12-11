@@ -3458,7 +3458,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiPrivacy.
   ///
   /// In en, this message translates to:
-  /// **'When you ask, your question and the summary numbers shown in the preview are sent to MIZAN\'s server and then to the AI provider (Anthropic), which does not use API data to train its models. Account names, card numbers, receipts and messages are never sent.'**
+  /// **'When you ask, your question and the summary numbers shown in the preview are sent to MIZAN\'s server and then to Google Gemini (free tier). Google may use this text to improve its products, including training its models, and people at Google may review it. Account names, card numbers, receipts and messages are never sent. Don\'t type personal details in your question.'**
   String get aiPrivacy;
 
   /// No description provided for @aiQuestionHint.

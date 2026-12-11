@@ -12,7 +12,7 @@
 | `20261211150000_delete_account.sql` | "حذف بياناتي من السحابة" بيمسح كمان الحسابات المجهولة للأجهزة |
 | `20261211160000_lock_rls_auto_enable.sql` | قفل `rls_auto_enable()` عن الـ API (الحماية التلقائية لسه شغالة) |
 
-ودالة `functions/ai-advisor`: مفتاحها `ANTHROPIC_API_KEY` في أسرار Edge Functions بس.
+ودالة `functions/ai-advisor`: مفتاحها `GEMINI_API_KEY` (أو `ANTHROPIC_API_KEY` كبديل) في أسرار Edge Functions بس.
 
 اتطبّقوا على مشروع التطوير بتاريخ 2026-12-11. اختبار RLS عمل محاكاة لجهازين جوه معاملة اترجعت (rollback)، والنتيجة:
 - الجهاز العضو بيشوف عملياته.

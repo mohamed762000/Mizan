@@ -15,7 +15,7 @@
 | النوع في Play | Collected? | Shared? | Optional? | الغرض | ملاحظة |
 |---|---|---|---|---|---|
 | Financial info → Other financial info | Yes | No | Yes | App functionality | بيانات المزامنة مشفّرة من طرف لطرف (Google بتسمح بعدم الإفصاح عن بيانات E2EE، لكن الإفصاح أأمن). |
-| App activity → Other user-generated content | Yes | **Yes** (لمزوّد الذكاء الاصطناعي) | Yes | App functionality | سؤال المستشار والأرقام المجمّعة، بعد ما المستخدم يشوفها ويوافق. |
+| App activity → Other user-generated content | Yes | **Yes** (لـ Google Gemini، وممكن تستخدمه في تحسين منتجاتها) | Yes | App functionality | سؤال المستشار والأرقام المجمّعة، بعد ما المستخدم يشوفها ويوافق. |
 | Device or other IDs | Yes | No | Yes | App functionality, Fraud prevention | معرّف مجهول لكل جهاز + المفتاح العام للجهاز. |
 | Audio | **No** | — | — | — | الصوت بيتحوّل لنص بواسطة خدمة نظام التشغيل، مش بيوصلنا. |
 | Photos | **No** | — | — | — | قراءة الإيصال على الجهاز. |

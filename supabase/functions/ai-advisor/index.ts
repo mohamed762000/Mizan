@@ -1,7 +1,10 @@
 // MIZAN AI advisor (PRD §11, D8, D12).
 //
-// - The provider key lives only in this function's secrets
-//   (ANTHROPIC_API_KEY); the mobile app never holds it.
+// - Provider keys live only in this function's secrets; the mobile app
+//   never holds them. GEMINI_API_KEY (Google, free tier) is used when set;
+//   otherwise ANTHROPIC_API_KEY.
+// - Google may use free-tier Gemini data to improve its products; the app
+//   tells the person this before anything is sent.
 // - The app sends a question plus aggregated numbers the user previewed and
 //   approved. No account names, card numbers, receipts or SMS (PRD §11).
 // - Nothing is stored here except a per-device daily counter.
@@ -9,9 +12,11 @@ import "jsr:@supabase/functions-js/edge-runtime.d.ts";
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODEL = Deno.env.get("AI_MODEL") ?? "claude-haiku-5-5";
+const GEMINI_MODEL = Deno.env.get("GEMINI_MODEL") ?? "gemini-3.1-flash-lite";
+const ANTHROPIC_MODEL = Deno.env.get("AI_MODEL") ?? "claude-haiku-5-5";
 const MAX_QUESTION = 600;
 const MAX_FACTS = 12_000;
+const MAX_OUTPUT = 2000;
 
 const SYSTEM = `You are the financial assistant inside MIZAN, a personal finance app.
 Rules:
@@ -23,13 +28,74 @@ Rules:
 - Do not give investment, legal or tax advice as if it were professional advice.
 - Reply in the user's language (Arabic or English), briefly, with short paragraphs or bullets.`;
 
+type Outcome =
+  | { kind: "answer"; text: string }
+  | { kind: "refused" }
+  | { kind: "busy" }
+  | { kind: "error"; status?: number };
+
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } });
 
+async function askGemini(key: string, prompt: string): Promise<Outcome> {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: SYSTEM }] },
+        contents: [{ role: "user", parts: [{ text: prompt }] }],
+        generationConfig: { maxOutputTokens: MAX_OUTPUT },
+      }),
+    });
+  } catch {
+    return { kind: "error" };
+  }
+  if (res.status === 429 || res.status === 503) return { kind: "busy" };
+  if (!res.ok) return { kind: "error", status: res.status };
+  // deno-lint-ignore no-explicit-any
+  const data: any = await res.json().catch(() => null);
+  if (!data || data.promptFeedback?.blockReason) return { kind: "refused" };
+  const candidate = data.candidates?.[0];
+  const text = (candidate?.content?.parts ?? [])
+    .map((p: { text?: string }) => p.text ?? "")
+    .join("")
+    .trim();
+  if (!text) return candidate?.finishReason === "SAFETY" ? { kind: "refused" } : { kind: "error" };
+  return { kind: "answer", text };
+}
+
+async function askAnthropic(key: string, prompt: string): Promise<Outcome> {
+  const client = new Anthropic({ apiKey: key });
+  try {
+    const response = await client.messages.create({
+      model: ANTHROPIC_MODEL,
+      max_tokens: MAX_OUTPUT,
+      output_config: { effort: "low" },
+      system: SYSTEM,
+      messages: [{ role: "user", content: prompt }],
+    });
+    if (response.stop_reason === "refusal") return { kind: "refused" };
+    const text = response.content
+      .filter((b) => b.type === "text")
+      .map((b) => (b as { text: string }).text)
+      .join("\n")
+      .trim();
+    return { kind: "answer", text };
+  } catch (e) {
+    if (e instanceof Anthropic.RateLimitError) return { kind: "busy" };
+    if (e instanceof Anthropic.APIError) return { kind: "error", status: e.status };
+    return { kind: "error" };
+  }
+}
+
 Deno.serve(async (req) => {
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
-  const apiKey = Deno.env.get("ANTHROPIC_API_KEY");
-  if (!apiKey) return json(503, { error: "not_configured" });
+  const geminiKey = Deno.env.get("GEMINI_API_KEY");
+  const anthropicKey = Deno.env.get("ANTHROPIC_API_KEY");
+  if (!geminiKey && !anthropicKey) return json(503, { error: "not_configured" });
 
   const auth = req.headers.get("Authorization") ?? "";
   // Publishable key (the legacy anon key stops working at the end of 2026).
@@ -59,25 +125,16 @@ Deno.serve(async (req) => {
   if (quotaError) return json(500, { error: "quota_unavailable" });
   if (left < 0) return json(429, { error: "daily_limit" });
 
-  const client = new Anthropic({ apiKey });
-  try {
-    const response = await client.messages.create({
-      model: MODEL,
-      max_tokens: 2000,
-      output_config: { effort: "low" },
-      system: SYSTEM,
-      messages: [{ role: "user", content: `FACTS (JSON):\n${facts}\n\nQUESTION:\n${question}` }],
-    });
-    if (response.stop_reason === "refusal") return json(200, { answer: null, refused: true, left });
-    const answer = response.content
-      .filter((b) => b.type === "text")
-      .map((b) => (b as { text: string }).text)
-      .join("\n")
-      .trim();
-    return json(200, { answer, left });
-  } catch (e) {
-    if (e instanceof Anthropic.RateLimitError) return json(503, { error: "busy" });
-    if (e instanceof Anthropic.APIError) return json(502, { error: "provider_error", status: e.status });
-    return json(502, { error: "provider_error" });
+  const prompt = `FACTS (JSON):\n${facts}\n\nQUESTION:\n${question}`;
+  const outcome = geminiKey ? await askGemini(geminiKey, prompt) : await askAnthropic(anthropicKey!, prompt);
+  switch (outcome.kind) {
+    case "answer":
+      return json(200, { answer: outcome.text, left });
+    case "refused":
+      return json(200, { answer: null, refused: true, left });
+    case "busy":
+      return json(503, { error: "busy" });
+    default:
+      return json(502, { error: "provider_error", status: outcome.status });
   }
 });
