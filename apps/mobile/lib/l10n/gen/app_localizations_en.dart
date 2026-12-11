@@ -1335,4 +1335,390 @@ class AppLocalizationsEn extends AppLocalizations {
   String notifInstallmentDue(String name, String date) {
     return '$name: an installment is due on $date';
   }
+
+  @override
+  String get reportsTitle => 'Reports';
+
+  @override
+  String get rangeDay => 'Day';
+
+  @override
+  String get rangeWeek => 'Week';
+
+  @override
+  String get rangeMonth => 'Month';
+
+  @override
+  String get rangeYear => 'Year';
+
+  @override
+  String get rangeCustom => 'Custom';
+
+  @override
+  String get reportIncome => 'Income';
+
+  @override
+  String get reportExpenses => 'Expenses';
+
+  @override
+  String get reportNet => 'Net';
+
+  @override
+  String reportSavingsRate(int percent) {
+    return 'Savings rate: $percent%';
+  }
+
+  @override
+  String reportVsPrevious(String change) {
+    return '$change% vs previous period';
+  }
+
+  @override
+  String get reportNoPrevious => 'No data for the previous period';
+
+  @override
+  String get reportChart => 'Income and expenses';
+
+  @override
+  String get reportTopCategories => 'Top categories';
+
+  @override
+  String get reportTopPayees => 'Top merchants';
+
+  @override
+  String get reportIncomeSources => 'Income sources';
+
+  @override
+  String get reportBalanceTrend => 'Balance trend';
+
+  @override
+  String get reportBalanceHint => 'Accounts in your base currency only.';
+
+  @override
+  String get reportCommitments => 'Commitments and debts';
+
+  @override
+  String reportOwe(String amount) {
+    return 'I owe: $amount';
+  }
+
+  @override
+  String reportOwed(String amount) {
+    return 'Owed to me: $amount';
+  }
+
+  @override
+  String reportUpcoming(String amount) {
+    return 'Due in 30 days: $amount';
+  }
+
+  @override
+  String get reportEmpty => 'No transactions in this period.';
+
+  @override
+  String get reportFilters => 'Report builder';
+
+  @override
+  String get reportAccounts => 'Accounts';
+
+  @override
+  String get reportCategories => 'Categories';
+
+  @override
+  String get reportKinds => 'Transaction types';
+
+  @override
+  String get reportAll => 'All';
+
+  @override
+  String get reportApply => 'Apply';
+
+  @override
+  String get reportClear => 'Clear filters';
+
+  @override
+  String get reportSaveTemplate => 'Save as template';
+
+  @override
+  String get reportTemplateName => 'Template name';
+
+  @override
+  String get reportTemplates => 'Saved templates';
+
+  @override
+  String get reportFiltered => 'Filters on';
+
+  @override
+  String get exportTitle => 'Export';
+
+  @override
+  String get exportPdf => 'PDF';
+
+  @override
+  String get exportExcel => 'Excel (XLSX)';
+
+  @override
+  String get exportCsv => 'CSV';
+
+  @override
+  String get exportHint =>
+      'The file is created on your device and shared only where you choose.';
+
+  @override
+  String get exportColDate => 'Date';
+
+  @override
+  String get exportColType => 'Type';
+
+  @override
+  String get exportColCategory => 'Category';
+
+  @override
+  String get exportColDescription => 'Description';
+
+  @override
+  String exportColAmount(String currency) {
+    return 'Amount ($currency)';
+  }
+
+  @override
+  String get exportFailed => 'Could not create the file.';
+
+  @override
+  String get searchTitle => 'Search';
+
+  @override
+  String get searchHint => 'Search everything';
+
+  @override
+  String get searchRecent => 'Recent searches';
+
+  @override
+  String get searchClearHistory => 'Clear history';
+
+  @override
+  String get searchNoResults => 'No results.';
+
+  @override
+  String get searchTransactions => 'Transactions';
+
+  @override
+  String get searchAccounts => 'Accounts';
+
+  @override
+  String get searchPeople => 'People';
+
+  @override
+  String get searchDebts => 'Debts';
+
+  @override
+  String get searchBills => 'Bills';
+
+  @override
+  String get searchCategories => 'Categories';
+
+  @override
+  String get searchGoals => 'Goals';
+
+  @override
+  String get searchMinAmount => 'Min amount';
+
+  @override
+  String get searchMaxAmount => 'Max amount';
+
+  @override
+  String get importTitle => 'Import transactions';
+
+  @override
+  String get importPick => 'Choose a file (XLSX or CSV)';
+
+  @override
+  String get importXlsHint =>
+      'Old .xls files: open them and save as .xlsx or .csv first.';
+
+  @override
+  String get importBadFile => 'This file could not be read.';
+
+  @override
+  String get importStepColumns => 'Match the columns';
+
+  @override
+  String get importColDate => 'Date column';
+
+  @override
+  String get importColDescription => 'Description column';
+
+  @override
+  String get importColAmount => 'Amount column (signed)';
+
+  @override
+  String get importColDebit => 'Money out column';
+
+  @override
+  String get importColCredit => 'Money in column';
+
+  @override
+  String get importColNone => 'None';
+
+  @override
+  String get importDayFirst => 'Dates are day/month';
+
+  @override
+  String get importAccount => 'Import into account';
+
+  @override
+  String get importPreview => 'Preview';
+
+  @override
+  String importRows(int count) {
+    return '$count rows ready';
+  }
+
+  @override
+  String importErrors(int count) {
+    return '$count rows could not be read';
+  }
+
+  @override
+  String get importDuplicate => 'Already recorded';
+
+  @override
+  String get importSkipDuplicates => 'Skip rows already recorded';
+
+  @override
+  String importConfirm(int count) {
+    return 'Import $count transactions';
+  }
+
+  @override
+  String importDone(int count) {
+    return '$count transactions were imported.';
+  }
+
+  @override
+  String get importNeedColumns => 'Choose the date and amount columns.';
+
+  @override
+  String get reconcileTitle => 'Reconcile with statement';
+
+  @override
+  String get reconcileBalance => 'Closing balance on the statement';
+
+  @override
+  String get reconcileRun => 'Compare';
+
+  @override
+  String reconcileMatched(int count) {
+    return '$count matched';
+  }
+
+  @override
+  String get reconcileMissing => 'In the statement, not in MIZAN';
+
+  @override
+  String get reconcileExtra => 'In MIZAN, not in the statement';
+
+  @override
+  String get reconcileDuplicates => 'Possible duplicates';
+
+  @override
+  String reconcileDifference(String amount) {
+    return 'Difference: $amount';
+  }
+
+  @override
+  String get reconcileBalanced => 'Balances match.';
+
+  @override
+  String get reconcileAddMissing => 'Add the missing ones';
+
+  @override
+  String reconcileAdjust(String amount) {
+    return 'Record an adjustment of $amount';
+  }
+
+  @override
+  String get reconcileAdjustNote => 'Reconciliation adjustment';
+
+  @override
+  String get reconcileHistory => 'Reconciliation log';
+
+  @override
+  String get reconcileSaved => 'Reconciliation saved.';
+
+  @override
+  String get smartTitle => 'Quick entry';
+
+  @override
+  String get smartHint => 'e.g. lunch 120 yesterday from cash';
+
+  @override
+  String get smartContinue => 'Review and save';
+
+  @override
+  String get smartNothing => 'No amount found. Add a number.';
+
+  @override
+  String get smartVoice => 'Speak';
+
+  @override
+  String get smartListening => 'Listening…';
+
+  @override
+  String get smartVoiceUnavailable =>
+      'Voice input is not available on this device.';
+
+  @override
+  String get smartVoiceHint =>
+      'Speech is recognized on your device when it supports it.';
+
+  @override
+  String get smartSms => 'Paste a bank message';
+
+  @override
+  String get smartSmsHint =>
+      'Copy the bank SMS, then paste it here. MIZAN never reads your messages.';
+
+  @override
+  String get smartPaste => 'Paste';
+
+  @override
+  String get smartSmsSensitive =>
+      'This looks like a code or password. It was ignored.';
+
+  @override
+  String get smartSmsUnknown => 'No transaction found in this message.';
+
+  @override
+  String get smartScan => 'Scan a receipt';
+
+  @override
+  String get smartScanHint =>
+      'Read on your device. The photo is not saved or uploaded. Arabic text may not be recognized; amounts and dates usually are.';
+
+  @override
+  String get smartScanCamera => 'Camera';
+
+  @override
+  String get smartScanGallery => 'Gallery';
+
+  @override
+  String get smartScanFailed => 'Could not read the receipt on this device.';
+
+  @override
+  String smartScanResult(String amount) {
+    return 'Found: $amount';
+  }
+
+  @override
+  String get actionSmart => 'Quick entry';
+
+  @override
+  String get moreImport => 'Import';
+
+  @override
+  String get moreReconcile => 'Reconcile';
+
+  @override
+  String get moreSearch => 'Search';
 }

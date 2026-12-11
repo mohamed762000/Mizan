@@ -2500,6 +2500,708 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name}: an installment is due on {date}'**
   String notifInstallmentDue(String name, String date);
+
+  /// No description provided for @reportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get reportsTitle;
+
+  /// No description provided for @rangeDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get rangeDay;
+
+  /// No description provided for @rangeWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get rangeWeek;
+
+  /// No description provided for @rangeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get rangeMonth;
+
+  /// No description provided for @rangeYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get rangeYear;
+
+  /// No description provided for @rangeCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get rangeCustom;
+
+  /// No description provided for @reportIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get reportIncome;
+
+  /// No description provided for @reportExpenses.
+  ///
+  /// In en, this message translates to:
+  /// **'Expenses'**
+  String get reportExpenses;
+
+  /// No description provided for @reportNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net'**
+  String get reportNet;
+
+  /// No description provided for @reportSavingsRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate: {percent}%'**
+  String reportSavingsRate(int percent);
+
+  /// No description provided for @reportVsPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'{change}% vs previous period'**
+  String reportVsPrevious(String change);
+
+  /// No description provided for @reportNoPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'No data for the previous period'**
+  String get reportNoPrevious;
+
+  /// No description provided for @reportChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Income and expenses'**
+  String get reportChart;
+
+  /// No description provided for @reportTopCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Top categories'**
+  String get reportTopCategories;
+
+  /// No description provided for @reportTopPayees.
+  ///
+  /// In en, this message translates to:
+  /// **'Top merchants'**
+  String get reportTopPayees;
+
+  /// No description provided for @reportIncomeSources.
+  ///
+  /// In en, this message translates to:
+  /// **'Income sources'**
+  String get reportIncomeSources;
+
+  /// No description provided for @reportBalanceTrend.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance trend'**
+  String get reportBalanceTrend;
+
+  /// No description provided for @reportBalanceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts in your base currency only.'**
+  String get reportBalanceHint;
+
+  /// No description provided for @reportCommitments.
+  ///
+  /// In en, this message translates to:
+  /// **'Commitments and debts'**
+  String get reportCommitments;
+
+  /// No description provided for @reportOwe.
+  ///
+  /// In en, this message translates to:
+  /// **'I owe: {amount}'**
+  String reportOwe(String amount);
+
+  /// No description provided for @reportOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'Owed to me: {amount}'**
+  String reportOwed(String amount);
+
+  /// No description provided for @reportUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Due in 30 days: {amount}'**
+  String reportUpcoming(String amount);
+
+  /// No description provided for @reportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions in this period.'**
+  String get reportEmpty;
+
+  /// No description provided for @reportFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Report builder'**
+  String get reportFilters;
+
+  /// No description provided for @reportAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get reportAccounts;
+
+  /// No description provided for @reportCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get reportCategories;
+
+  /// No description provided for @reportKinds.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction types'**
+  String get reportKinds;
+
+  /// No description provided for @reportAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportAll;
+
+  /// No description provided for @reportApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get reportApply;
+
+  /// No description provided for @reportClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get reportClear;
+
+  /// No description provided for @reportSaveTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get reportSaveTemplate;
+
+  /// No description provided for @reportTemplateName.
+  ///
+  /// In en, this message translates to:
+  /// **'Template name'**
+  String get reportTemplateName;
+
+  /// No description provided for @reportTemplates.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved templates'**
+  String get reportTemplates;
+
+  /// No description provided for @reportFiltered.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters on'**
+  String get reportFiltered;
+
+  /// No description provided for @exportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export'**
+  String get exportTitle;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In en, this message translates to:
+  /// **'Excel (XLSX)'**
+  String get exportExcel;
+
+  /// No description provided for @exportCsv.
+  ///
+  /// In en, this message translates to:
+  /// **'CSV'**
+  String get exportCsv;
+
+  /// No description provided for @exportHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is created on your device and shared only where you choose.'**
+  String get exportHint;
+
+  /// No description provided for @exportColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get exportColDate;
+
+  /// No description provided for @exportColType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get exportColType;
+
+  /// No description provided for @exportColCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get exportColCategory;
+
+  /// No description provided for @exportColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get exportColDescription;
+
+  /// No description provided for @exportColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount ({currency})'**
+  String exportColAmount(String currency);
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not create the file.'**
+  String get exportFailed;
+
+  /// No description provided for @searchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get searchTitle;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search everything'**
+  String get searchHint;
+
+  /// No description provided for @searchRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent searches'**
+  String get searchRecent;
+
+  /// No description provided for @searchClearHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get searchClearHistory;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results.'**
+  String get searchNoResults;
+
+  /// No description provided for @searchTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get searchTransactions;
+
+  /// No description provided for @searchAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts'**
+  String get searchAccounts;
+
+  /// No description provided for @searchPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get searchPeople;
+
+  /// No description provided for @searchDebts.
+  ///
+  /// In en, this message translates to:
+  /// **'Debts'**
+  String get searchDebts;
+
+  /// No description provided for @searchBills.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills'**
+  String get searchBills;
+
+  /// No description provided for @searchCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get searchCategories;
+
+  /// No description provided for @searchGoals.
+  ///
+  /// In en, this message translates to:
+  /// **'Goals'**
+  String get searchGoals;
+
+  /// No description provided for @searchMinAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Min amount'**
+  String get searchMinAmount;
+
+  /// No description provided for @searchMaxAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Max amount'**
+  String get searchMaxAmount;
+
+  /// No description provided for @importTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import transactions'**
+  String get importTitle;
+
+  /// No description provided for @importPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file (XLSX or CSV)'**
+  String get importPick;
+
+  /// No description provided for @importXlsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Old .xls files: open them and save as .xlsx or .csv first.'**
+  String get importXlsHint;
+
+  /// No description provided for @importBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file could not be read.'**
+  String get importBadFile;
+
+  /// No description provided for @importStepColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Match the columns'**
+  String get importStepColumns;
+
+  /// No description provided for @importColDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date column'**
+  String get importColDate;
+
+  /// No description provided for @importColDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description column'**
+  String get importColDescription;
+
+  /// No description provided for @importColAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount column (signed)'**
+  String get importColAmount;
+
+  /// No description provided for @importColDebit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money out column'**
+  String get importColDebit;
+
+  /// No description provided for @importColCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Money in column'**
+  String get importColCredit;
+
+  /// No description provided for @importColNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get importColNone;
+
+  /// No description provided for @importDayFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Dates are day/month'**
+  String get importDayFirst;
+
+  /// No description provided for @importAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Import into account'**
+  String get importAccount;
+
+  /// No description provided for @importPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get importPreview;
+
+  /// No description provided for @importRows.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows ready'**
+  String importRows(int count);
+
+  /// No description provided for @importErrors.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} rows could not be read'**
+  String importErrors(int count);
+
+  /// No description provided for @importDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Already recorded'**
+  String get importDuplicate;
+
+  /// No description provided for @importSkipDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip rows already recorded'**
+  String get importSkipDuplicates;
+
+  /// No description provided for @importConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Import {count} transactions'**
+  String importConfirm(int count);
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} transactions were imported.'**
+  String importDone(int count);
+
+  /// No description provided for @importNeedColumns.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the date and amount columns.'**
+  String get importNeedColumns;
+
+  /// No description provided for @reconcileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile with statement'**
+  String get reconcileTitle;
+
+  /// No description provided for @reconcileBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing balance on the statement'**
+  String get reconcileBalance;
+
+  /// No description provided for @reconcileRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare'**
+  String get reconcileRun;
+
+  /// No description provided for @reconcileMatched.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} matched'**
+  String reconcileMatched(int count);
+
+  /// No description provided for @reconcileMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'In the statement, not in MIZAN'**
+  String get reconcileMissing;
+
+  /// No description provided for @reconcileExtra.
+  ///
+  /// In en, this message translates to:
+  /// **'In MIZAN, not in the statement'**
+  String get reconcileExtra;
+
+  /// No description provided for @reconcileDuplicates.
+  ///
+  /// In en, this message translates to:
+  /// **'Possible duplicates'**
+  String get reconcileDuplicates;
+
+  /// No description provided for @reconcileDifference.
+  ///
+  /// In en, this message translates to:
+  /// **'Difference: {amount}'**
+  String reconcileDifference(String amount);
+
+  /// No description provided for @reconcileBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balances match.'**
+  String get reconcileBalanced;
+
+  /// No description provided for @reconcileAddMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the missing ones'**
+  String get reconcileAddMissing;
+
+  /// No description provided for @reconcileAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Record an adjustment of {amount}'**
+  String reconcileAdjust(String amount);
+
+  /// No description provided for @reconcileAdjustNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation adjustment'**
+  String get reconcileAdjustNote;
+
+  /// No description provided for @reconcileHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation log'**
+  String get reconcileHistory;
+
+  /// No description provided for @reconcileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconciliation saved.'**
+  String get reconcileSaved;
+
+  /// No description provided for @smartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick entry'**
+  String get smartTitle;
+
+  /// No description provided for @smartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. lunch 120 yesterday from cash'**
+  String get smartHint;
+
+  /// No description provided for @smartContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and save'**
+  String get smartContinue;
+
+  /// No description provided for @smartNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'No amount found. Add a number.'**
+  String get smartNothing;
+
+  /// No description provided for @smartVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak'**
+  String get smartVoice;
+
+  /// No description provided for @smartListening.
+  ///
+  /// In en, this message translates to:
+  /// **'Listening…'**
+  String get smartListening;
+
+  /// No description provided for @smartVoiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice input is not available on this device.'**
+  String get smartVoiceUnavailable;
+
+  /// No description provided for @smartVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech is recognized on your device when it supports it.'**
+  String get smartVoiceHint;
+
+  /// No description provided for @smartSms.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a bank message'**
+  String get smartSms;
+
+  /// No description provided for @smartSmsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the bank SMS, then paste it here. MIZAN never reads your messages.'**
+  String get smartSmsHint;
+
+  /// No description provided for @smartPaste.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste'**
+  String get smartPaste;
+
+  /// No description provided for @smartSmsSensitive.
+  ///
+  /// In en, this message translates to:
+  /// **'This looks like a code or password. It was ignored.'**
+  String get smartSmsSensitive;
+
+  /// No description provided for @smartSmsUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'No transaction found in this message.'**
+  String get smartSmsUnknown;
+
+  /// No description provided for @smartScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan a receipt'**
+  String get smartScan;
+
+  /// No description provided for @smartScanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Read on your device. The photo is not saved or uploaded. Arabic text may not be recognized; amounts and dates usually are.'**
+  String get smartScanHint;
+
+  /// No description provided for @smartScanCamera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get smartScanCamera;
+
+  /// No description provided for @smartScanGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get smartScanGallery;
+
+  /// No description provided for @smartScanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not read the receipt on this device.'**
+  String get smartScanFailed;
+
+  /// No description provided for @smartScanResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Found: {amount}'**
+  String smartScanResult(String amount);
+
+  /// No description provided for @actionSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Quick entry'**
+  String get actionSmart;
+
+  /// No description provided for @moreImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get moreImport;
+
+  /// No description provided for @moreReconcile.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconcile'**
+  String get moreReconcile;
+
+  /// No description provided for @moreSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get moreSearch;
 }
 
 class _AppLocalizationsDelegate

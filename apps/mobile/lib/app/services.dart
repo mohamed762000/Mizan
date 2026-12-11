@@ -1,3 +1,7 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+
 import '../data/db/connection.dart';
 import '../data/db/database.dart';
 import '../data/db/key_store.dart';
@@ -7,6 +11,7 @@ import '../data/repositories/activity_repository.dart';
 import '../data/repositories/planning_repository.dart';
 import '../data/repositories/categories_repository.dart';
 import '../data/repositories/rates_repository.dart';
+import '../data/repositories/reports_repository.dart';
 import '../data/repositories/transactions_repository.dart';
 import '../data/repositories/dashboard_repository.dart';
 import '../data/repositories/settings_repository.dart';
@@ -26,6 +31,7 @@ class AppServices {
     required this.activity,
     required this.journal,
     required this.planning,
+    required this.reports,
     required this.settings,
     required this.dashboard,
     required this.initialSettings,
@@ -43,6 +49,7 @@ class AppServices {
   final ActivityRepository activity;
   final Journal journal;
   final PlanningRepository planning;
+  final ReportsRepository reports;
   final SettingsRepository settings;
   final DashboardRepository dashboard;
   final Map<String, String> initialSettings;
@@ -66,8 +73,10 @@ class AppServices {
     final settings = SettingsRepository(db);
     final journal = Journal(db, SyncStamp(db, deviceId));
     final transactions = TransactionsRepository(db, journal);
-    // Empty the trash of items older than 30 days (PRD §20).
-    await transactions.purgeExpired();
+    // Empty the trash of items older than 30 days (PRD §20), after startup
+    // so it never delays the first screen.
+    unawaited(transactions.purgeExpired().then((_) {}, onError: (Object e) => debugPrint('MIZAN purge: $e')));
+    final (initialSettings, pinHash) = await (settings.readAll(), keyStore.pinHash()).wait;
     return AppServices(
       db: db,
       keyStore: keyStore,
@@ -78,10 +87,11 @@ class AppServices {
       rates: RatesRepository(db, journal),
       activity: ActivityRepository(db),
       planning: PlanningRepository(db, journal, transactions),
+      reports: ReportsRepository(db),
       settings: settings,
       dashboard: DashboardRepository(db),
-      initialSettings: await settings.readAll(),
-      hasPin: await keyStore.pinHash() != null,
+      initialSettings: initialSettings,
+      hasPin: pinHash != null,
       biometrics: biometrics,
       pinHasherFactory: pinHasherFactory,
     );
@@ -91,8 +101,7 @@ class AppServices {
 /// Opens the encrypted database and loads settings before the first frame.
 Future<AppServices> bootstrap() async {
   final keyStore = KeyStore();
-  final key = await keyStore.databaseKey();
-  final deviceId = await keyStore.deviceId();
+  final (key, deviceId) = await (keyStore.databaseKey(), keyStore.deviceId()).wait;
   final db = MizanDatabase(await openEncryptedDatabase(key));
   return AppServices.fromDatabase(
     db: db,

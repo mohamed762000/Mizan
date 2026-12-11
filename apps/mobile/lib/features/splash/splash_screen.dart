@@ -15,10 +15,11 @@ class SplashScreen extends StatefulWidget {
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderStateMixin {
+class _SplashScreenState extends State<SplashScreen>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 1100),
+    duration: const Duration(milliseconds: 450),
   );
 
   @override
@@ -34,8 +35,12 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
     }
   }
 
+  bool _left = false;
+
   void _continue() {
-    if (mounted) context.go(Routes.home);
+    if (!mounted || _left) return;
+    _left = true;
+    context.go(Routes.home);
   }
 
   @override
@@ -48,33 +53,44 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Scaffold(
-      backgroundColor: MizanColors.navy,
-      body: Center(
-        child: AnimatedBuilder(
-          animation: _controller,
-          builder: (context, _) {
-            final t = Curves.easeOutCubic.transform(_controller.value);
-            final textOpacity = ((_controller.value - 0.5) * 2).clamp(0.0, 1.0);
-            return Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Transform.scale(scale: 0.85 + 0.15 * t, child: MizanLogo(size: 112, progress: t, onDark: true)),
-                const SizedBox(height: Space.xl),
-                Opacity(
-                  opacity: textOpacity,
-                  child: Text(
-                    l.appName,
-                    style: theme.textTheme.headlineMedium?.copyWith(
-                      color: MizanColors.white,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: 1.5,
+    // Tapping skips the short animation.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _continue,
+      child: Scaffold(
+        backgroundColor: MizanColors.navy,
+        body: Center(
+          child: AnimatedBuilder(
+            animation: _controller,
+            builder: (context, _) {
+              final t = Curves.easeOutCubic.transform(_controller.value);
+              final textOpacity = ((_controller.value - 0.5) * 2).clamp(
+                0.0,
+                1.0,
+              );
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Transform.scale(
+                    scale: 0.85 + 0.15 * t,
+                    child: MizanLogo(size: 112, progress: t, onDark: true),
+                  ),
+                  const SizedBox(height: Space.xl),
+                  Opacity(
+                    opacity: textOpacity,
+                    child: Text(
+                      l.appName,
+                      style: theme.textTheme.headlineMedium?.copyWith(
+                        color: MizanColors.white,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: 1.5,
+                      ),
                     ),
                   ),
-                ),
-              ],
-            );
-          },
+                ],
+              );
+            },
+          ),
         ),
       ),
     );

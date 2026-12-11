@@ -35,6 +35,12 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         title: Text(l.moreAccounts),
         actions: [
           IconButton(
+            key: const ValueKey('account-add-top'),
+            tooltip: l.accountAdd,
+            icon: const Icon(Icons.add_circle_outline_rounded),
+            onPressed: () => showAccountEditor(context, ref),
+          ),
+          IconButton(
             tooltip: l.commonShowArchived,
             icon: Icon(_showArchived ? Icons.inventory_2_rounded : Icons.inventory_2_outlined),
             onPressed: () => setState(() => _showArchived = !_showArchived),
@@ -54,7 +60,22 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
         error: (_, _) => Center(child: EmptyHint(l.commonError)),
         data: (all) {
           final items = all.where((a) => _showArchived || !a.archived).toList();
-          if (items.isEmpty) return Center(child: EmptyHint(l.cardAccountsCount(0)));
+          if (items.isEmpty) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  EmptyHint(l.cardAccountsCount(0)),
+                  const SizedBox(height: Space.md),
+                  FilledButton.icon(
+                    onPressed: () => showAccountEditor(context, ref),
+                    icon: const Icon(Icons.add_rounded),
+                    label: Text(l.accountAdd),
+                  ),
+                ],
+              ),
+            );
+          }
           return ListView.separated(
             padding: const EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.lg, 96),
             itemCount: items.length,

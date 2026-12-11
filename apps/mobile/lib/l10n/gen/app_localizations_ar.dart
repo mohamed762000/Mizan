@@ -1328,4 +1328,386 @@ class AppLocalizationsAr extends AppLocalizations {
   String notifInstallmentDue(String name, String date) {
     return '$name: قسط مستحق في $date';
   }
+
+  @override
+  String get reportsTitle => 'التقارير';
+
+  @override
+  String get rangeDay => 'يوم';
+
+  @override
+  String get rangeWeek => 'أسبوع';
+
+  @override
+  String get rangeMonth => 'شهر';
+
+  @override
+  String get rangeYear => 'سنة';
+
+  @override
+  String get rangeCustom => 'مخصص';
+
+  @override
+  String get reportIncome => 'الدخل';
+
+  @override
+  String get reportExpenses => 'المصروفات';
+
+  @override
+  String get reportNet => 'الصافي';
+
+  @override
+  String reportSavingsRate(int percent) {
+    return 'نسبة الادخار: $percent%';
+  }
+
+  @override
+  String reportVsPrevious(String change) {
+    return '$change% مقارنة بالفترة السابقة';
+  }
+
+  @override
+  String get reportNoPrevious => 'لا توجد بيانات للفترة السابقة';
+
+  @override
+  String get reportChart => 'الدخل والمصروفات';
+
+  @override
+  String get reportTopCategories => 'أعلى التصنيفات';
+
+  @override
+  String get reportTopPayees => 'أعلى المتاجر';
+
+  @override
+  String get reportIncomeSources => 'مصادر الدخل';
+
+  @override
+  String get reportBalanceTrend => 'تطور الرصيد';
+
+  @override
+  String get reportBalanceHint => 'الحسابات بالعملة الأساسية فقط.';
+
+  @override
+  String get reportCommitments => 'الالتزامات والديون';
+
+  @override
+  String reportOwe(String amount) {
+    return 'عليّ: $amount';
+  }
+
+  @override
+  String reportOwed(String amount) {
+    return 'ليّ: $amount';
+  }
+
+  @override
+  String reportUpcoming(String amount) {
+    return 'مستحق خلال 30 يوماً: $amount';
+  }
+
+  @override
+  String get reportEmpty => 'لا توجد عمليات في هذه الفترة.';
+
+  @override
+  String get reportFilters => 'منشئ التقارير';
+
+  @override
+  String get reportAccounts => 'الحسابات';
+
+  @override
+  String get reportCategories => 'التصنيفات';
+
+  @override
+  String get reportKinds => 'أنواع العمليات';
+
+  @override
+  String get reportAll => 'الكل';
+
+  @override
+  String get reportApply => 'تطبيق';
+
+  @override
+  String get reportClear => 'مسح الفلاتر';
+
+  @override
+  String get reportSaveTemplate => 'حفظ كقالب';
+
+  @override
+  String get reportTemplateName => 'اسم القالب';
+
+  @override
+  String get reportTemplates => 'القوالب المحفوظة';
+
+  @override
+  String get reportFiltered => 'الفلاتر مفعّلة';
+
+  @override
+  String get exportTitle => 'تصدير';
+
+  @override
+  String get exportPdf => 'PDF';
+
+  @override
+  String get exportExcel => 'Excel (XLSX)';
+
+  @override
+  String get exportCsv => 'CSV';
+
+  @override
+  String get exportHint => 'يُنشأ الملف على جهازك ويُشارك فقط حيث تختار.';
+
+  @override
+  String get exportColDate => 'التاريخ';
+
+  @override
+  String get exportColType => 'النوع';
+
+  @override
+  String get exportColCategory => 'التصنيف';
+
+  @override
+  String get exportColDescription => 'الوصف';
+
+  @override
+  String exportColAmount(String currency) {
+    return 'المبلغ ($currency)';
+  }
+
+  @override
+  String get exportFailed => 'تعذر إنشاء الملف.';
+
+  @override
+  String get searchTitle => 'البحث';
+
+  @override
+  String get searchHint => 'ابحث في كل شيء';
+
+  @override
+  String get searchRecent => 'عمليات البحث الأخيرة';
+
+  @override
+  String get searchClearHistory => 'مسح السجل';
+
+  @override
+  String get searchNoResults => 'لا توجد نتائج.';
+
+  @override
+  String get searchTransactions => 'العمليات';
+
+  @override
+  String get searchAccounts => 'الحسابات';
+
+  @override
+  String get searchPeople => 'الأشخاص';
+
+  @override
+  String get searchDebts => 'الديون';
+
+  @override
+  String get searchBills => 'الفواتير';
+
+  @override
+  String get searchCategories => 'التصنيفات';
+
+  @override
+  String get searchGoals => 'الأهداف';
+
+  @override
+  String get searchMinAmount => 'أقل مبلغ';
+
+  @override
+  String get searchMaxAmount => 'أعلى مبلغ';
+
+  @override
+  String get importTitle => 'استيراد العمليات';
+
+  @override
+  String get importPick => 'اختر ملفاً (XLSX أو CSV)';
+
+  @override
+  String get importXlsHint =>
+      'ملفات xls القديمة: افتحها واحفظها بصيغة xlsx أو csv أولاً.';
+
+  @override
+  String get importBadFile => 'تعذرت قراءة هذا الملف.';
+
+  @override
+  String get importStepColumns => 'مطابقة الأعمدة';
+
+  @override
+  String get importColDate => 'عمود التاريخ';
+
+  @override
+  String get importColDescription => 'عمود الوصف';
+
+  @override
+  String get importColAmount => 'عمود المبلغ (موجب/سالب)';
+
+  @override
+  String get importColDebit => 'عمود المبالغ الخارجة';
+
+  @override
+  String get importColCredit => 'عمود المبالغ الداخلة';
+
+  @override
+  String get importColNone => 'لا يوجد';
+
+  @override
+  String get importDayFirst => 'التواريخ بصيغة يوم/شهر';
+
+  @override
+  String get importAccount => 'الاستيراد إلى حساب';
+
+  @override
+  String get importPreview => 'معاينة';
+
+  @override
+  String importRows(int count) {
+    return '$count صفوف جاهزة';
+  }
+
+  @override
+  String importErrors(int count) {
+    return '$count صفوف تعذرت قراءتها';
+  }
+
+  @override
+  String get importDuplicate => 'مسجلة من قبل';
+
+  @override
+  String get importSkipDuplicates => 'تخطي الصفوف المسجلة من قبل';
+
+  @override
+  String importConfirm(int count) {
+    return 'استيراد $count عمليات';
+  }
+
+  @override
+  String importDone(int count) {
+    return 'تم استيراد $count عمليات.';
+  }
+
+  @override
+  String get importNeedColumns => 'اختر عمودي التاريخ والمبلغ.';
+
+  @override
+  String get reconcileTitle => 'المطابقة مع كشف الحساب';
+
+  @override
+  String get reconcileBalance => 'الرصيد الختامي في الكشف';
+
+  @override
+  String get reconcileRun => 'مقارنة';
+
+  @override
+  String reconcileMatched(int count) {
+    return '$count متطابقة';
+  }
+
+  @override
+  String get reconcileMissing => 'في الكشف وغير مسجلة في ميزان';
+
+  @override
+  String get reconcileExtra => 'في ميزان وغير موجودة في الكشف';
+
+  @override
+  String get reconcileDuplicates => 'تكرار محتمل';
+
+  @override
+  String reconcileDifference(String amount) {
+    return 'الفرق: $amount';
+  }
+
+  @override
+  String get reconcileBalanced => 'الأرصدة متطابقة.';
+
+  @override
+  String get reconcileAddMissing => 'إضافة الناقص';
+
+  @override
+  String reconcileAdjust(String amount) {
+    return 'تسجيل تسوية بمبلغ $amount';
+  }
+
+  @override
+  String get reconcileAdjustNote => 'تسوية مطابقة';
+
+  @override
+  String get reconcileHistory => 'سجل المطابقة';
+
+  @override
+  String get reconcileSaved => 'تم حفظ المطابقة.';
+
+  @override
+  String get smartTitle => 'إدخال سريع';
+
+  @override
+  String get smartHint => 'مثال: غدا 120 امبارح من الكاش';
+
+  @override
+  String get smartContinue => 'مراجعة وحفظ';
+
+  @override
+  String get smartNothing => 'لم يتم العثور على مبلغ. أضف رقماً.';
+
+  @override
+  String get smartVoice => 'تحدث';
+
+  @override
+  String get smartListening => 'جارِ الاستماع…';
+
+  @override
+  String get smartVoiceUnavailable => 'الإدخال الصوتي غير متاح على هذا الجهاز.';
+
+  @override
+  String get smartVoiceHint => 'يتم التعرف على الصوت على جهازك عندما يدعم ذلك.';
+
+  @override
+  String get smartSms => 'لصق رسالة بنكية';
+
+  @override
+  String get smartSmsHint =>
+      'انسخ رسالة البنك ثم الصقها هنا. ميزان لا يقرأ رسائلك أبداً.';
+
+  @override
+  String get smartPaste => 'لصق';
+
+  @override
+  String get smartSmsSensitive => 'تبدو هذه رسالة رمز أو كلمة سر، وتم تجاهلها.';
+
+  @override
+  String get smartSmsUnknown => 'لم يتم العثور على عملية في هذه الرسالة.';
+
+  @override
+  String get smartScan => 'مسح فاتورة';
+
+  @override
+  String get smartScanHint =>
+      'تُقرأ على جهازك. لا تُحفظ الصورة ولا تُرفع. قد لا يُقرأ النص العربي، لكن المبالغ والتواريخ تُقرأ غالباً.';
+
+  @override
+  String get smartScanCamera => 'الكاميرا';
+
+  @override
+  String get smartScanGallery => 'المعرض';
+
+  @override
+  String get smartScanFailed => 'تعذرت قراءة الفاتورة على هذا الجهاز.';
+
+  @override
+  String smartScanResult(String amount) {
+    return 'تم العثور على: $amount';
+  }
+
+  @override
+  String get actionSmart => 'إدخال سريع';
+
+  @override
+  String get moreImport => 'استيراد';
+
+  @override
+  String get moreReconcile => 'المطابقة';
+
+  @override
+  String get moreSearch => 'البحث';
 }

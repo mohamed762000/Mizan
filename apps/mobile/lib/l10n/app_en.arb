@@ -768,5 +768,220 @@
         "type": "String"
       }
     }
-  }
+  },
+  "reportsTitle": "Reports",
+  "rangeDay": "Day",
+  "rangeWeek": "Week",
+  "rangeMonth": "Month",
+  "rangeYear": "Year",
+  "rangeCustom": "Custom",
+  "reportIncome": "Income",
+  "reportExpenses": "Expenses",
+  "reportNet": "Net",
+  "reportSavingsRate": "Savings rate: {percent}%",
+  "@reportSavingsRate": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "reportVsPrevious": "{change}% vs previous period",
+  "@reportVsPrevious": {
+    "placeholders": {
+      "change": {
+        "type": "String"
+      }
+    }
+  },
+  "reportNoPrevious": "No data for the previous period",
+  "reportChart": "Income and expenses",
+  "reportTopCategories": "Top categories",
+  "reportTopPayees": "Top merchants",
+  "reportIncomeSources": "Income sources",
+  "reportBalanceTrend": "Balance trend",
+  "reportBalanceHint": "Accounts in your base currency only.",
+  "reportCommitments": "Commitments and debts",
+  "reportOwe": "I owe: {amount}",
+  "@reportOwe": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportOwed": "Owed to me: {amount}",
+  "@reportOwed": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportUpcoming": "Due in 30 days: {amount}",
+  "@reportUpcoming": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reportEmpty": "No transactions in this period.",
+  "reportFilters": "Report builder",
+  "reportAccounts": "Accounts",
+  "reportCategories": "Categories",
+  "reportKinds": "Transaction types",
+  "reportAll": "All",
+  "reportApply": "Apply",
+  "reportClear": "Clear filters",
+  "reportSaveTemplate": "Save as template",
+  "reportTemplateName": "Template name",
+  "reportTemplates": "Saved templates",
+  "reportFiltered": "Filters on",
+  "exportTitle": "Export",
+  "exportPdf": "PDF",
+  "exportExcel": "Excel (XLSX)",
+  "exportCsv": "CSV",
+  "exportHint": "The file is created on your device and shared only where you choose.",
+  "exportColDate": "Date",
+  "exportColType": "Type",
+  "exportColCategory": "Category",
+  "exportColDescription": "Description",
+  "exportColAmount": "Amount ({currency})",
+  "@exportColAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFailed": "Could not create the file.",
+  "searchTitle": "Search",
+  "searchHint": "Search everything",
+  "searchRecent": "Recent searches",
+  "searchClearHistory": "Clear history",
+  "searchNoResults": "No results.",
+  "searchTransactions": "Transactions",
+  "searchAccounts": "Accounts",
+  "searchPeople": "People",
+  "searchDebts": "Debts",
+  "searchBills": "Bills",
+  "searchCategories": "Categories",
+  "searchGoals": "Goals",
+  "searchMinAmount": "Min amount",
+  "searchMaxAmount": "Max amount",
+  "importTitle": "Import transactions",
+  "importPick": "Choose a file (XLSX or CSV)",
+  "importXlsHint": "Old .xls files: open them and save as .xlsx or .csv first.",
+  "importBadFile": "This file could not be read.",
+  "importStepColumns": "Match the columns",
+  "importColDate": "Date column",
+  "importColDescription": "Description column",
+  "importColAmount": "Amount column (signed)",
+  "importColDebit": "Money out column",
+  "importColCredit": "Money in column",
+  "importColNone": "None",
+  "importDayFirst": "Dates are day/month",
+  "importAccount": "Import into account",
+  "importPreview": "Preview",
+  "importRows": "{count} rows ready",
+  "@importRows": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importErrors": "{count} rows could not be read",
+  "@importErrors": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDuplicate": "Already recorded",
+  "importSkipDuplicates": "Skip rows already recorded",
+  "importConfirm": "Import {count} transactions",
+  "@importConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importDone": "{count} transactions were imported.",
+  "@importDone": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "importNeedColumns": "Choose the date and amount columns.",
+  "reconcileTitle": "Reconcile with statement",
+  "reconcileBalance": "Closing balance on the statement",
+  "reconcileRun": "Compare",
+  "reconcileMatched": "{count} matched",
+  "@reconcileMatched": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reconcileMissing": "In the statement, not in MIZAN",
+  "reconcileExtra": "In MIZAN, not in the statement",
+  "reconcileDuplicates": "Possible duplicates",
+  "reconcileDifference": "Difference: {amount}",
+  "@reconcileDifference": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reconcileBalanced": "Balances match.",
+  "reconcileAddMissing": "Add the missing ones",
+  "reconcileAdjust": "Record an adjustment of {amount}",
+  "@reconcileAdjust": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "reconcileAdjustNote": "Reconciliation adjustment",
+  "reconcileHistory": "Reconciliation log",
+  "reconcileSaved": "Reconciliation saved.",
+  "smartTitle": "Quick entry",
+  "smartHint": "e.g. lunch 120 yesterday from cash",
+  "smartContinue": "Review and save",
+  "smartNothing": "No amount found. Add a number.",
+  "smartVoice": "Speak",
+  "smartListening": "Listening…",
+  "smartVoiceUnavailable": "Voice input is not available on this device.",
+  "smartVoiceHint": "Speech is recognized on your device when it supports it.",
+  "smartSms": "Paste a bank message",
+  "smartSmsHint": "Copy the bank SMS, then paste it here. MIZAN never reads your messages.",
+  "smartPaste": "Paste",
+  "smartSmsSensitive": "This looks like a code or password. It was ignored.",
+  "smartSmsUnknown": "No transaction found in this message.",
+  "smartScan": "Scan a receipt",
+  "smartScanHint": "Read on your device. The photo is not saved or uploaded. Arabic text may not be recognized; amounts and dates usually are.",
+  "smartScanCamera": "Camera",
+  "smartScanGallery": "Gallery",
+  "smartScanFailed": "Could not read the receipt on this device.",
+  "smartScanResult": "Found: {amount}",
+  "@smartScanResult": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "actionSmart": "Quick entry",
+  "moreImport": "Import",
+  "moreReconcile": "Reconcile",
+  "moreSearch": "Search"
 }

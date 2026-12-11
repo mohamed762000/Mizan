@@ -1,0 +1,3 @@
+Noto Sans Arabic — Copyright 2022 The Noto Project Authors (github.com/notofonts/arabic).
+Licensed under the SIL Open Font License, Version 1.1 (https://openfontlicense.org).
+Used only to render Arabic text in exported PDF reports.
