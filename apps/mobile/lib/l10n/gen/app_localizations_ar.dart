@@ -373,4 +373,378 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get balanceHidden => 'مخفي';
+
+  @override
+  String get txTitle => 'العمليات';
+
+  @override
+  String get txSearchHint => 'ابحث في الوصف أو الملاحظات';
+
+  @override
+  String get txEmpty => 'لا توجد عمليات بعد. اضغط + لإضافة عملية.';
+
+  @override
+  String get txNoResults => 'لا توجد عمليات تطابق التصفية.';
+
+  @override
+  String get txAll => 'الكل';
+
+  @override
+  String get txKindExpense => 'مصروف';
+
+  @override
+  String get txKindIncome => 'دخل';
+
+  @override
+  String get txKindTransfer => 'تحويل';
+
+  @override
+  String get txKindRefund => 'استرداد';
+
+  @override
+  String get txKindAdjustment => 'تعديل رصيد';
+
+  @override
+  String get txTip => 'إكرامية';
+
+  @override
+  String get txNewExpense => 'مصروف جديد';
+
+  @override
+  String get txNewIncome => 'دخل جديد';
+
+  @override
+  String get txNewTransfer => 'تحويل جديد';
+
+  @override
+  String get txEdit => 'تعديل العملية';
+
+  @override
+  String get txDetails => 'تفاصيل العملية';
+
+  @override
+  String get txAmount => 'المبلغ';
+
+  @override
+  String get txCurrency => 'العملة';
+
+  @override
+  String get txAccount => 'الحساب';
+
+  @override
+  String get txFromAccount => 'من حساب';
+
+  @override
+  String get txToAccount => 'إلى حساب';
+
+  @override
+  String get txCategory => 'التصنيف';
+
+  @override
+  String get txSplitCategories => 'تقسيم على عدة تصنيفات';
+
+  @override
+  String get txSplitAccounts => 'الدفع من عدة حسابات';
+
+  @override
+  String get txAddLine => 'إضافة بند';
+
+  @override
+  String txRemaining(String amount) {
+    return 'المتبقي للتوزيع: $amount';
+  }
+
+  @override
+  String get txDate => 'التاريخ';
+
+  @override
+  String get txTime => 'الوقت';
+
+  @override
+  String get txDescription => 'الوصف (اختياري)';
+
+  @override
+  String get txNote => 'ملاحظات';
+
+  @override
+  String get txNecessity => 'تقييم المصروف';
+
+  @override
+  String get necessityEssential => 'ضروري';
+
+  @override
+  String get necessityImportant => 'مهم';
+
+  @override
+  String get necessityLuxury => 'كمالي';
+
+  @override
+  String get txTipAmount => 'إكرامية (اختياري)';
+
+  @override
+  String txRate(String from, String to) {
+    return 'سعر الصرف: 1 $from = ؟ $to';
+  }
+
+  @override
+  String get txRateHint => 'يُحفظ مع العملية ولا يتغير لاحقاً.';
+
+  @override
+  String txAccountAmount(String currency) {
+    return 'المبلغ المخصوم من الحساب ($currency)';
+  }
+
+  @override
+  String txReceivedAmount(String currency) {
+    return 'المبلغ المستلم ($currency)';
+  }
+
+  @override
+  String get txSaved => 'تم الحفظ';
+
+  @override
+  String get txDelete => 'نقل إلى سلة المحذوفات';
+
+  @override
+  String get txDeleteConfirm =>
+      'نقل العملية إلى سلة المحذوفات؟ يمكنك استرجاعها خلال 30 يوماً.';
+
+  @override
+  String get txDeleted => 'تم النقل إلى سلة المحذوفات';
+
+  @override
+  String get txUndo => 'تراجع';
+
+  @override
+  String get txRefund => 'تسجيل استرداد';
+
+  @override
+  String txRefundable(String amount) {
+    return 'القابل للاسترداد: $amount';
+  }
+
+  @override
+  String get txRefunds => 'الاستردادات والإكراميات';
+
+  @override
+  String txRateInfo(String rate, String source, String date) {
+    return 'السعر $rate ($source، $date)';
+  }
+
+  @override
+  String txInBase(String amount) {
+    return 'بالعملة الأساسية: $amount';
+  }
+
+  @override
+  String get txNoAccounts => 'أضف حساباً أولاً.';
+
+  @override
+  String get txLinkedHint => 'أنشأتها فاتورة أو دين. ألغها من هناك.';
+
+  @override
+  String get periodThisMonth => 'هذا الشهر';
+
+  @override
+  String get periodLastMonth => 'الشهر الماضي';
+
+  @override
+  String get periodAll => 'كل الفترات';
+
+  @override
+  String get errNonPositiveAmount => 'أدخل مبلغاً أكبر من صفر.';
+
+  @override
+  String get errZeroAdjustment => 'لا يمكن أن يكون التعديل صفراً.';
+
+  @override
+  String get errNoAccount => 'اختر حساباً.';
+
+  @override
+  String get errAllocationMismatch =>
+      'يجب أن يساوي مجموع مبالغ الحسابات الإجمالي.';
+
+  @override
+  String get errSplitMismatch => 'يجب أن يساوي مجموع بنود التصنيفات الإجمالي.';
+
+  @override
+  String get errSplitRequired => 'اختر تصنيفاً.';
+
+  @override
+  String get errSameAccountTransfer => 'اختر حسابين مختلفين.';
+
+  @override
+  String get errMissingRate => 'أدخل سعر الصرف والمبلغ بعملة الحساب.';
+
+  @override
+  String get errRefundExceeds =>
+      'لا يمكن أن تتجاوز الاستردادات قيمة المصروف الأصلي.';
+
+  @override
+  String get errNegativePart => 'يجب أن يكون كل جزء أكبر من صفر.';
+
+  @override
+  String get errAccountArchived => 'هذا الحساب مؤرشف.';
+
+  @override
+  String get errPeriodClosed => 'هذا التاريخ ضمن فترة مغلقة. أعد فتحها أولاً.';
+
+  @override
+  String get errParentMissing => 'المصروف الأصلي غير موجود أو في السلة.';
+
+  @override
+  String get errCategoryInUse =>
+      'هذا التصنيف مستخدم. قم بأرشفته بدلاً من حذفه.';
+
+  @override
+  String get categoriesTitle => 'التصنيفات';
+
+  @override
+  String get categoryAdd => 'إضافة تصنيف';
+
+  @override
+  String get categoryName => 'اسم التصنيف';
+
+  @override
+  String get categoryParent => 'التصنيف الرئيسي (اختياري)';
+
+  @override
+  String get categoryNone => 'بدون';
+
+  @override
+  String get categoryRename => 'إعادة تسمية';
+
+  @override
+  String get categoryArchive => 'أرشفة';
+
+  @override
+  String get categoryUnarchive => 'إلغاء الأرشفة';
+
+  @override
+  String get commonDelete => 'حذف';
+
+  @override
+  String get commonEdit => 'تعديل';
+
+  @override
+  String get commonAdd => 'إضافة';
+
+  @override
+  String get commonConfirm => 'تأكيد';
+
+  @override
+  String get commonArchived => 'مؤرشف';
+
+  @override
+  String get commonShowArchived => 'عرض المؤرشف';
+
+  @override
+  String get accountAdd => 'إضافة حساب';
+
+  @override
+  String get accountEdit => 'تعديل الحساب';
+
+  @override
+  String get accountBalance => 'الرصيد الحالي';
+
+  @override
+  String get accountArchive => 'أرشفة الحساب';
+
+  @override
+  String get accountUnarchive => 'إلغاء أرشفة الحساب';
+
+  @override
+  String get accountArchiveHint => 'الحسابات المؤرشفة تحتفظ بسجلها ورصيدها.';
+
+  @override
+  String get accountAdjust => 'تعديل الرصيد';
+
+  @override
+  String get accountAdjustHint =>
+      'أدخل الرصيد الفعلي. يُسجل الفرق كتعديل في سجل النشاط.';
+
+  @override
+  String get accountActualBalance => 'الرصيد الفعلي';
+
+  @override
+  String get accountTransactions => 'العمليات';
+
+  @override
+  String get trashTitle => 'سلة المحذوفات';
+
+  @override
+  String get trashEmpty => 'سلة المحذوفات فارغة.';
+
+  @override
+  String get trashHint => 'تُحذف العناصر نهائياً بعد 30 يوماً.';
+
+  @override
+  String get trashRestore => 'استرجاع';
+
+  @override
+  String get trashPurge => 'حذف نهائي';
+
+  @override
+  String get trashPurgeConfirm => 'حذف نهائي؟ لا يمكن التراجع عن ذلك.';
+
+  @override
+  String trashDaysLeft(int days) {
+    return 'متبقي $days يوم';
+  }
+
+  @override
+  String get activityTitle => 'سجل النشاط';
+
+  @override
+  String get activityEmpty => 'لا يوجد نشاط بعد.';
+
+  @override
+  String get activityBefore => 'قبل';
+
+  @override
+  String get activityAfter => 'بعد';
+
+  @override
+  String get ratesTitle => 'أسعار الصرف';
+
+  @override
+  String get ratesEmpty => 'لا توجد أسعار بعد. أضف سعراً يدوياً.';
+
+  @override
+  String get ratesAdd => 'إضافة سعر';
+
+  @override
+  String get ratesFrom => 'من';
+
+  @override
+  String get ratesTo => 'إلى';
+
+  @override
+  String get ratesValue => 'السعر';
+
+  @override
+  String get ratesManual => 'يدوي';
+
+  @override
+  String get ratesHint => 'تحديث السعر لا يغير العمليات السابقة.';
+
+  @override
+  String get moreCategories => 'التصنيفات';
+
+  @override
+  String get moreTrash => 'سلة المحذوفات';
+
+  @override
+  String get moreActivity => 'سجل النشاط';
+
+  @override
+  String get moreRates => 'أسعار الصرف';
+
+  @override
+  String cardNet(String amount) {
+    return 'الصافي: $amount';
+  }
+
+  @override
+  String get cardOtherCurrencies => 'عملات أخرى (بدون سعر صرف):';
 }

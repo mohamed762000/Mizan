@@ -778,6 +778,708 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hidden'**
   String get balanceHidden;
+
+  /// No description provided for @txTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get txTitle;
+
+  /// No description provided for @txSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search description or note'**
+  String get txSearchHint;
+
+  /// No description provided for @txEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions yet. Tap + to add one.'**
+  String get txEmpty;
+
+  /// No description provided for @txNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No transactions match these filters.'**
+  String get txNoResults;
+
+  /// No description provided for @txAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get txAll;
+
+  /// No description provided for @txKindExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'Expense'**
+  String get txKindExpense;
+
+  /// No description provided for @txKindIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Income'**
+  String get txKindIncome;
+
+  /// No description provided for @txKindTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer'**
+  String get txKindTransfer;
+
+  /// No description provided for @txKindRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund'**
+  String get txKindRefund;
+
+  /// No description provided for @txKindAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance adjustment'**
+  String get txKindAdjustment;
+
+  /// No description provided for @txTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip'**
+  String get txTip;
+
+  /// No description provided for @txNewExpense.
+  ///
+  /// In en, this message translates to:
+  /// **'New expense'**
+  String get txNewExpense;
+
+  /// No description provided for @txNewIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'New income'**
+  String get txNewIncome;
+
+  /// No description provided for @txNewTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'New transfer'**
+  String get txNewTransfer;
+
+  /// No description provided for @txEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit transaction'**
+  String get txEdit;
+
+  /// No description provided for @txDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction details'**
+  String get txDetails;
+
+  /// No description provided for @txAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get txAmount;
+
+  /// No description provided for @txCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get txCurrency;
+
+  /// No description provided for @txAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get txAccount;
+
+  /// No description provided for @txFromAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'From account'**
+  String get txFromAccount;
+
+  /// No description provided for @txToAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'To account'**
+  String get txToAccount;
+
+  /// No description provided for @txCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get txCategory;
+
+  /// No description provided for @txSplitCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Split across categories'**
+  String get txSplitCategories;
+
+  /// No description provided for @txSplitAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from several accounts'**
+  String get txSplitAccounts;
+
+  /// No description provided for @txAddLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Add line'**
+  String get txAddLine;
+
+  /// No description provided for @txRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining to assign: {amount}'**
+  String txRemaining(String amount);
+
+  /// No description provided for @txDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get txDate;
+
+  /// No description provided for @txTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get txTime;
+
+  /// No description provided for @txDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Description (optional)'**
+  String get txDescription;
+
+  /// No description provided for @txNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get txNote;
+
+  /// No description provided for @txNecessity.
+  ///
+  /// In en, this message translates to:
+  /// **'How necessary?'**
+  String get txNecessity;
+
+  /// No description provided for @necessityEssential.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential'**
+  String get necessityEssential;
+
+  /// No description provided for @necessityImportant.
+  ///
+  /// In en, this message translates to:
+  /// **'Important'**
+  String get necessityImportant;
+
+  /// No description provided for @necessityLuxury.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxury'**
+  String get necessityLuxury;
+
+  /// No description provided for @txTipAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip (optional)'**
+  String get txTipAmount;
+
+  /// No description provided for @txRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rate: 1 {from} = ? {to}'**
+  String txRate(String from, String to);
+
+  /// No description provided for @txRateHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved with this transaction and never changed later.'**
+  String get txRateHint;
+
+  /// No description provided for @txAccountAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount charged to the account ({currency})'**
+  String txAccountAmount(String currency);
+
+  /// No description provided for @txReceivedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount received ({currency})'**
+  String txReceivedAmount(String currency);
+
+  /// No description provided for @txSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get txSaved;
+
+  /// No description provided for @txDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to trash'**
+  String get txDelete;
+
+  /// No description provided for @txDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Move this transaction to the trash? You can restore it within 30 days.'**
+  String get txDeleteConfirm;
+
+  /// No description provided for @txDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to trash'**
+  String get txDeleted;
+
+  /// No description provided for @txUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get txUndo;
+
+  /// No description provided for @txRefund.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a refund'**
+  String get txRefund;
+
+  /// No description provided for @txRefundable.
+  ///
+  /// In en, this message translates to:
+  /// **'Refundable: {amount}'**
+  String txRefundable(String amount);
+
+  /// No description provided for @txRefunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds and tips'**
+  String get txRefunds;
+
+  /// No description provided for @txRateInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {rate} ({source}, {date})'**
+  String txRateInfo(String rate, String source, String date);
+
+  /// No description provided for @txInBase.
+  ///
+  /// In en, this message translates to:
+  /// **'In base currency: {amount}'**
+  String txInBase(String amount);
+
+  /// No description provided for @txNoAccounts.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an account first.'**
+  String get txNoAccounts;
+
+  /// No description provided for @txLinkedHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Created by a bill or debt. Undo it from there.'**
+  String get txLinkedHint;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month'**
+  String get periodLastMonth;
+
+  /// No description provided for @periodAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All time'**
+  String get periodAll;
+
+  /// No description provided for @errNonPositiveAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount greater than zero.'**
+  String get errNonPositiveAmount;
+
+  /// No description provided for @errZeroAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'The adjustment cannot be zero.'**
+  String get errZeroAdjustment;
+
+  /// No description provided for @errNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account.'**
+  String get errNoAccount;
+
+  /// No description provided for @errAllocationMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Account amounts must add up to the total.'**
+  String get errAllocationMismatch;
+
+  /// No description provided for @errSplitMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Category amounts must add up to the total.'**
+  String get errSplitMismatch;
+
+  /// No description provided for @errSplitRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a category.'**
+  String get errSplitRequired;
+
+  /// No description provided for @errSameAccountTransfer.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different accounts.'**
+  String get errSameAccountTransfer;
+
+  /// No description provided for @errMissingRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the exchange rate and the account amount.'**
+  String get errMissingRate;
+
+  /// No description provided for @errRefundExceeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds cannot exceed the original expense.'**
+  String get errRefundExceeds;
+
+  /// No description provided for @errNegativePart.
+  ///
+  /// In en, this message translates to:
+  /// **'Each part must be greater than zero.'**
+  String get errNegativePart;
+
+  /// No description provided for @errAccountArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is archived.'**
+  String get errAccountArchived;
+
+  /// No description provided for @errPeriodClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This date is in a closed period. Reopen it first.'**
+  String get errPeriodClosed;
+
+  /// No description provided for @errParentMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'The original expense is missing or in the trash.'**
+  String get errParentMissing;
+
+  /// No description provided for @errCategoryInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This category is used. Archive it instead.'**
+  String get errCategoryInUse;
+
+  /// No description provided for @categoriesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categoriesTitle;
+
+  /// No description provided for @categoryAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add category'**
+  String get categoryAdd;
+
+  /// No description provided for @categoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'Category name'**
+  String get categoryName;
+
+  /// No description provided for @categoryParent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent category (optional)'**
+  String get categoryParent;
+
+  /// No description provided for @categoryNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get categoryNone;
+
+  /// No description provided for @categoryRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get categoryRename;
+
+  /// No description provided for @categoryArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive'**
+  String get categoryArchive;
+
+  /// No description provided for @categoryUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive'**
+  String get categoryUnarchive;
+
+  /// No description provided for @commonDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get commonDelete;
+
+  /// No description provided for @commonEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get commonEdit;
+
+  /// No description provided for @commonAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get commonAdd;
+
+  /// No description provided for @commonConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get commonConfirm;
+
+  /// No description provided for @commonArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived'**
+  String get commonArchived;
+
+  /// No description provided for @commonShowArchived.
+  ///
+  /// In en, this message translates to:
+  /// **'Show archived'**
+  String get commonShowArchived;
+
+  /// No description provided for @accountAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get accountAdd;
+
+  /// No description provided for @accountEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit account'**
+  String get accountEdit;
+
+  /// No description provided for @accountBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get accountBalance;
+
+  /// No description provided for @accountArchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Archive account'**
+  String get accountArchive;
+
+  /// No description provided for @accountUnarchive.
+  ///
+  /// In en, this message translates to:
+  /// **'Unarchive account'**
+  String get accountUnarchive;
+
+  /// No description provided for @accountArchiveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Archived accounts keep their history and balance.'**
+  String get accountArchiveHint;
+
+  /// No description provided for @accountAdjust.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust balance'**
+  String get accountAdjust;
+
+  /// No description provided for @accountAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the real balance. The difference is saved as a logged adjustment.'**
+  String get accountAdjustHint;
+
+  /// No description provided for @accountActualBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Actual balance'**
+  String get accountActualBalance;
+
+  /// No description provided for @accountTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Transactions'**
+  String get accountTransactions;
+
+  /// No description provided for @trashTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get trashTitle;
+
+  /// No description provided for @trashEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'The trash is empty.'**
+  String get trashEmpty;
+
+  /// No description provided for @trashHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Items are deleted for good after 30 days.'**
+  String get trashHint;
+
+  /// No description provided for @trashRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get trashRestore;
+
+  /// No description provided for @trashPurge.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good'**
+  String get trashPurge;
+
+  /// No description provided for @trashPurgeConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete for good? This cannot be undone.'**
+  String get trashPurgeConfirm;
+
+  /// No description provided for @trashDaysLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{days} days left'**
+  String trashDaysLeft(int days);
+
+  /// No description provided for @activityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get activityTitle;
+
+  /// No description provided for @activityEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No activity yet.'**
+  String get activityEmpty;
+
+  /// No description provided for @activityBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'Before'**
+  String get activityBefore;
+
+  /// No description provided for @activityAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'After'**
+  String get activityAfter;
+
+  /// No description provided for @ratesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get ratesTitle;
+
+  /// No description provided for @ratesEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No rates yet. Add one manually.'**
+  String get ratesEmpty;
+
+  /// No description provided for @ratesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add rate'**
+  String get ratesAdd;
+
+  /// No description provided for @ratesFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get ratesFrom;
+
+  /// No description provided for @ratesTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get ratesTo;
+
+  /// No description provided for @ratesValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate'**
+  String get ratesValue;
+
+  /// No description provided for @ratesManual.
+  ///
+  /// In en, this message translates to:
+  /// **'Manual'**
+  String get ratesManual;
+
+  /// No description provided for @ratesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating a rate never changes past transactions.'**
+  String get ratesHint;
+
+  /// No description provided for @moreCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get moreCategories;
+
+  /// No description provided for @moreTrash.
+  ///
+  /// In en, this message translates to:
+  /// **'Trash'**
+  String get moreTrash;
+
+  /// No description provided for @moreActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity log'**
+  String get moreActivity;
+
+  /// No description provided for @moreRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Exchange rates'**
+  String get moreRates;
+
+  /// No description provided for @cardNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Net: {amount}'**
+  String cardNet(String amount);
+
+  /// No description provided for @cardOtherCurrencies.
+  ///
+  /// In en, this message translates to:
+  /// **'Other currencies (no rate yet):'**
+  String get cardOtherCurrencies;
 }
 
 class _AppLocalizationsDelegate

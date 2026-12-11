@@ -134,5 +134,194 @@
   },
   "aboutDeveloper": "Developer",
   "aboutPrivacy": "No ads. No tracking. Your financial data is never sold.",
-  "balanceHidden": "Hidden"
+  "balanceHidden": "Hidden",
+  "txTitle": "Transactions",
+  "txSearchHint": "Search description or note",
+  "txEmpty": "No transactions yet. Tap + to add one.",
+  "txNoResults": "No transactions match these filters.",
+  "txAll": "All",
+  "txKindExpense": "Expense",
+  "txKindIncome": "Income",
+  "txKindTransfer": "Transfer",
+  "txKindRefund": "Refund",
+  "txKindAdjustment": "Balance adjustment",
+  "txTip": "Tip",
+  "txNewExpense": "New expense",
+  "txNewIncome": "New income",
+  "txNewTransfer": "New transfer",
+  "txEdit": "Edit transaction",
+  "txDetails": "Transaction details",
+  "txAmount": "Amount",
+  "txCurrency": "Currency",
+  "txAccount": "Account",
+  "txFromAccount": "From account",
+  "txToAccount": "To account",
+  "txCategory": "Category",
+  "txSplitCategories": "Split across categories",
+  "txSplitAccounts": "Pay from several accounts",
+  "txAddLine": "Add line",
+  "txRemaining": "Remaining to assign: {amount}",
+  "@txRemaining": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txDate": "Date",
+  "txTime": "Time",
+  "txDescription": "Description (optional)",
+  "txNote": "Notes",
+  "txNecessity": "How necessary?",
+  "necessityEssential": "Essential",
+  "necessityImportant": "Important",
+  "necessityLuxury": "Luxury",
+  "txTipAmount": "Tip (optional)",
+  "txRate": "Exchange rate: 1 {from} = ? {to}",
+  "@txRate": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "txRateHint": "Saved with this transaction and never changed later.",
+  "txAccountAmount": "Amount charged to the account ({currency})",
+  "@txAccountAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "txReceivedAmount": "Amount received ({currency})",
+  "@txReceivedAmount": {
+    "placeholders": {
+      "currency": {
+        "type": "String"
+      }
+    }
+  },
+  "txSaved": "Saved",
+  "txDelete": "Move to trash",
+  "txDeleteConfirm": "Move this transaction to the trash? You can restore it within 30 days.",
+  "txDeleted": "Moved to trash",
+  "txUndo": "Undo",
+  "txRefund": "Record a refund",
+  "txRefundable": "Refundable: {amount}",
+  "@txRefundable": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txRefunds": "Refunds and tips",
+  "txRateInfo": "Rate {rate} ({source}, {date})",
+  "@txRateInfo": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "txInBase": "In base currency: {amount}",
+  "@txInBase": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "txNoAccounts": "Add an account first.",
+  "txLinkedHint": "Created by a bill or debt. Undo it from there.",
+  "periodThisMonth": "This month",
+  "periodLastMonth": "Last month",
+  "periodAll": "All time",
+  "errNonPositiveAmount": "Enter an amount greater than zero.",
+  "errZeroAdjustment": "The adjustment cannot be zero.",
+  "errNoAccount": "Choose an account.",
+  "errAllocationMismatch": "Account amounts must add up to the total.",
+  "errSplitMismatch": "Category amounts must add up to the total.",
+  "errSplitRequired": "Choose a category.",
+  "errSameAccountTransfer": "Choose two different accounts.",
+  "errMissingRate": "Enter the exchange rate and the account amount.",
+  "errRefundExceeds": "Refunds cannot exceed the original expense.",
+  "errNegativePart": "Each part must be greater than zero.",
+  "errAccountArchived": "This account is archived.",
+  "errPeriodClosed": "This date is in a closed period. Reopen it first.",
+  "errParentMissing": "The original expense is missing or in the trash.",
+  "errCategoryInUse": "This category is used. Archive it instead.",
+  "categoriesTitle": "Categories",
+  "categoryAdd": "Add category",
+  "categoryName": "Category name",
+  "categoryParent": "Parent category (optional)",
+  "categoryNone": "None",
+  "categoryRename": "Rename",
+  "categoryArchive": "Archive",
+  "categoryUnarchive": "Unarchive",
+  "commonDelete": "Delete",
+  "commonEdit": "Edit",
+  "commonAdd": "Add",
+  "commonConfirm": "Confirm",
+  "commonArchived": "Archived",
+  "commonShowArchived": "Show archived",
+  "accountAdd": "Add account",
+  "accountEdit": "Edit account",
+  "accountBalance": "Current balance",
+  "accountArchive": "Archive account",
+  "accountUnarchive": "Unarchive account",
+  "accountArchiveHint": "Archived accounts keep their history and balance.",
+  "accountAdjust": "Adjust balance",
+  "accountAdjustHint": "Enter the real balance. The difference is saved as a logged adjustment.",
+  "accountActualBalance": "Actual balance",
+  "accountTransactions": "Transactions",
+  "trashTitle": "Trash",
+  "trashEmpty": "The trash is empty.",
+  "trashHint": "Items are deleted for good after 30 days.",
+  "trashRestore": "Restore",
+  "trashPurge": "Delete for good",
+  "trashPurgeConfirm": "Delete for good? This cannot be undone.",
+  "trashDaysLeft": "{days} days left",
+  "@trashDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "activityTitle": "Activity log",
+  "activityEmpty": "No activity yet.",
+  "activityBefore": "Before",
+  "activityAfter": "After",
+  "ratesTitle": "Exchange rates",
+  "ratesEmpty": "No rates yet. Add one manually.",
+  "ratesAdd": "Add rate",
+  "ratesFrom": "From",
+  "ratesTo": "To",
+  "ratesValue": "Rate",
+  "ratesManual": "Manual",
+  "ratesHint": "Updating a rate never changes past transactions.",
+  "moreCategories": "Categories",
+  "moreTrash": "Trash",
+  "moreActivity": "Activity log",
+  "moreRates": "Exchange rates",
+  "cardNet": "Net: {amount}",
+  "@cardNet": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "cardOtherCurrencies": "Other currencies (no rate yet):"
 }

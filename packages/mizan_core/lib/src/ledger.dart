@@ -395,4 +395,10 @@ final class FinancialPeriod {
   }
 
   FinancialPeriod next() => FinancialPeriod(end, DateTime(end.year, end.month + 1, end.day));
+
+  @override
+  bool operator ==(Object other) => other is FinancialPeriod && other.start == start && other.end == end;
+
+  @override
+  int get hashCode => Object.hash(start, end);
 }

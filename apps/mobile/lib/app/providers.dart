@@ -18,6 +18,7 @@ class AppSettingsState {
     required this.hideBalances,
     required this.lockEnabled,
     required this.biometricsEnabled,
+    this.monthStartDay = 1,
   });
 
   final String languageCode;
@@ -27,6 +28,9 @@ class AppSettingsState {
   final bool hideBalances;
   final bool lockEnabled;
   final bool biometricsEnabled;
+
+  /// First day of the financial month, 1..28 (PRD §10).
+  final int monthStartDay;
 
   Locale get locale => Locale(languageCode);
 
@@ -38,6 +42,7 @@ class AppSettingsState {
     bool? hideBalances,
     bool? lockEnabled,
     bool? biometricsEnabled,
+    int? monthStartDay,
   }) =>
       AppSettingsState(
         languageCode: languageCode ?? this.languageCode,
@@ -47,6 +52,7 @@ class AppSettingsState {
         hideBalances: hideBalances ?? this.hideBalances,
         lockEnabled: lockEnabled ?? this.lockEnabled,
         biometricsEnabled: biometricsEnabled ?? this.biometricsEnabled,
+        monthStartDay: monthStartDay ?? this.monthStartDay,
       );
 }
 
@@ -57,6 +63,7 @@ abstract final class SettingKeys {
   static const onboardingDone = 'app.onboarding_done';
   static const hideBalances = 'app.hide_balances';
   static const biometrics = 'security.biometrics';
+  static const monthStartDay = 'budget.month_start_day';
 }
 
 class SettingsController extends Notifier<AppSettingsState> {
@@ -78,6 +85,7 @@ class SettingsController extends Notifier<AppSettingsState> {
       hideBalances: s[SettingKeys.hideBalances] == 'true',
       lockEnabled: services.hasPin,
       biometricsEnabled: s[SettingKeys.biometrics] == 'true',
+      monthStartDay: (int.tryParse(s[SettingKeys.monthStartDay] ?? '') ?? 1).clamp(1, 28),
     );
   }
 
@@ -94,6 +102,13 @@ class SettingsController extends Notifier<AppSettingsState> {
   Future<void> setBaseCurrency(Currency currency) async {
     state = state.copyWith(baseCurrency: currency);
     await _services.settings.write(SettingKeys.baseCurrency, currency.code);
+  }
+
+  /// Only changes how future periods are drawn; no stored record changes.
+  Future<void> setMonthStartDay(int day) async {
+    final value = day.clamp(1, 28);
+    state = state.copyWith(monthStartDay: value);
+    await _services.settings.write(SettingKeys.monthStartDay, '$value');
   }
 
   Future<void> toggleHideBalances() async {
@@ -137,3 +152,77 @@ final accountsProvider = StreamProvider<List<Account>>(
 final dashboardPrefsProvider = StreamProvider<List<DashboardCardPref>>(
   (ref) => ref.watch(servicesProvider).dashboard.watch(),
 );
+
+final categoriesProvider = StreamProvider<List<Category>>(
+  (ref) => ref.watch(servicesProvider).categories.watchAll(includeArchived: true),
+);
+
+final allAccountsProvider = StreamProvider<List<Account>>(
+  (ref) => ref.watch(servicesProvider).accounts.watchAll(includeArchived: true),
+);
+
+final _postingTotalsProvider = StreamProvider<Map<String, int>>(
+  (ref) => ref.watch(servicesProvider).transactions.watchPostingTotals(),
+);
+
+/// Current balance of every account (PRD §26.1).
+final balancesProvider = Provider<Map<String, Money>>((ref) {
+  final accounts = ref.watch(allAccountsProvider).value ?? const <Account>[];
+  final totals = ref.watch(_postingTotalsProvider).value ?? const <String, int>{};
+  return {
+    for (final a in accounts) a.id: a.openingBalance + Money(totals[a.id] ?? 0, a.currency),
+  };
+});
+
+/// The financial month that contains today.
+final currentPeriodProvider = Provider<FinancialPeriod>((ref) {
+  final startDay = ref.watch(settingsProvider.select((s) => s.monthStartDay));
+  return FinancialPeriod.containing(DateTime.now(), startDay);
+});
+
+final periodTotalsProvider = StreamProvider.family<PeriodTotals, FinancialPeriod>((ref, period) {
+  final base = ref.watch(settingsProvider.select((s) => s.baseCurrency));
+  return ref.watch(servicesProvider).transactions.watchTotals(period.start, period.end, base);
+});
+
+class TxFilterController extends Notifier<TxFilter> {
+  @override
+  TxFilter build() {
+    final p = ref.read(currentPeriodProvider);
+    return TxFilter(from: p.start, to: p.end);
+  }
+
+  void set(TxFilter filter) => state = filter;
+}
+
+final txFilterProvider = NotifierProvider<TxFilterController, TxFilter>(TxFilterController.new);
+
+final txListProvider = StreamProvider<List<Tx>>(
+  (ref) => ref.watch(servicesProvider).transactions.watch(ref.watch(txFilterProvider)),
+);
+
+final txByIdProvider = StreamProvider.family<Tx?, String>(
+  (ref, id) => ref.watch(servicesProvider).transactions.watchById(id),
+);
+
+final txChildrenProvider = StreamProvider.family<List<Tx>, String>(
+  (ref, id) => ref.watch(servicesProvider).transactions.watchChildren(id),
+);
+
+final accountTxProvider = StreamProvider.family<List<Tx>, String>(
+  (ref, accountId) => ref.watch(servicesProvider).transactions.watch(TxFilter(accountId: accountId), limit: 200),
+);
+
+final trashProvider = StreamProvider<List<Tx>>((ref) => ref.watch(servicesProvider).transactions.watchTrash());
+
+final activityProvider = StreamProvider<List<ActivityEntry>>((ref) => ref.watch(servicesProvider).activity.watch());
+
+final ratesProvider = StreamProvider<List<ExchangeRate>>((ref) => ref.watch(servicesProvider).rates.watchAll());
+
+/// Looks up a category by id from the loaded list.
+Category? findCategory(List<Category> all, String id) {
+  for (final c in all) {
+    if (c.id == id) return c;
+  }
+  return null;
+}

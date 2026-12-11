@@ -15,10 +15,14 @@ class MoreScreen extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final items = [
       (Icons.account_balance_wallet_rounded, l.moreAccounts, Routes.accounts),
+      (Icons.category_rounded, l.moreCategories, Routes.categories),
+      (Icons.currency_exchange_rounded, l.moreRates, Routes.rates),
       (Icons.volunteer_activism_rounded, l.moreZakat, Routes.soon(Feature.zakat)),
       (Icons.bar_chart_rounded, l.moreReports, Routes.soon(Feature.reports)),
       (Icons.auto_awesome_rounded, l.moreAiAdvisor, Routes.soon(Feature.aiAdvisor)),
       (Icons.settings_rounded, l.moreSettings, Routes.settings),
+      (Icons.history_rounded, l.moreActivity, Routes.activity),
+      (Icons.delete_outline_rounded, l.moreTrash, Routes.trash),
       (Icons.help_rounded, l.moreHelp, Routes.soon(Feature.help)),
       (Icons.backup_rounded, l.moreBackup, Routes.soon(Feature.backup)),
       (Icons.devices_rounded, l.moreDevices, Routes.soon(Feature.devices)),

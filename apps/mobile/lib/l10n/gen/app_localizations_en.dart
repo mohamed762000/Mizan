@@ -372,4 +372,381 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get balanceHidden => 'Hidden';
+
+  @override
+  String get txTitle => 'Transactions';
+
+  @override
+  String get txSearchHint => 'Search description or note';
+
+  @override
+  String get txEmpty => 'No transactions yet. Tap + to add one.';
+
+  @override
+  String get txNoResults => 'No transactions match these filters.';
+
+  @override
+  String get txAll => 'All';
+
+  @override
+  String get txKindExpense => 'Expense';
+
+  @override
+  String get txKindIncome => 'Income';
+
+  @override
+  String get txKindTransfer => 'Transfer';
+
+  @override
+  String get txKindRefund => 'Refund';
+
+  @override
+  String get txKindAdjustment => 'Balance adjustment';
+
+  @override
+  String get txTip => 'Tip';
+
+  @override
+  String get txNewExpense => 'New expense';
+
+  @override
+  String get txNewIncome => 'New income';
+
+  @override
+  String get txNewTransfer => 'New transfer';
+
+  @override
+  String get txEdit => 'Edit transaction';
+
+  @override
+  String get txDetails => 'Transaction details';
+
+  @override
+  String get txAmount => 'Amount';
+
+  @override
+  String get txCurrency => 'Currency';
+
+  @override
+  String get txAccount => 'Account';
+
+  @override
+  String get txFromAccount => 'From account';
+
+  @override
+  String get txToAccount => 'To account';
+
+  @override
+  String get txCategory => 'Category';
+
+  @override
+  String get txSplitCategories => 'Split across categories';
+
+  @override
+  String get txSplitAccounts => 'Pay from several accounts';
+
+  @override
+  String get txAddLine => 'Add line';
+
+  @override
+  String txRemaining(String amount) {
+    return 'Remaining to assign: $amount';
+  }
+
+  @override
+  String get txDate => 'Date';
+
+  @override
+  String get txTime => 'Time';
+
+  @override
+  String get txDescription => 'Description (optional)';
+
+  @override
+  String get txNote => 'Notes';
+
+  @override
+  String get txNecessity => 'How necessary?';
+
+  @override
+  String get necessityEssential => 'Essential';
+
+  @override
+  String get necessityImportant => 'Important';
+
+  @override
+  String get necessityLuxury => 'Luxury';
+
+  @override
+  String get txTipAmount => 'Tip (optional)';
+
+  @override
+  String txRate(String from, String to) {
+    return 'Exchange rate: 1 $from = ? $to';
+  }
+
+  @override
+  String get txRateHint =>
+      'Saved with this transaction and never changed later.';
+
+  @override
+  String txAccountAmount(String currency) {
+    return 'Amount charged to the account ($currency)';
+  }
+
+  @override
+  String txReceivedAmount(String currency) {
+    return 'Amount received ($currency)';
+  }
+
+  @override
+  String get txSaved => 'Saved';
+
+  @override
+  String get txDelete => 'Move to trash';
+
+  @override
+  String get txDeleteConfirm =>
+      'Move this transaction to the trash? You can restore it within 30 days.';
+
+  @override
+  String get txDeleted => 'Moved to trash';
+
+  @override
+  String get txUndo => 'Undo';
+
+  @override
+  String get txRefund => 'Record a refund';
+
+  @override
+  String txRefundable(String amount) {
+    return 'Refundable: $amount';
+  }
+
+  @override
+  String get txRefunds => 'Refunds and tips';
+
+  @override
+  String txRateInfo(String rate, String source, String date) {
+    return 'Rate $rate ($source, $date)';
+  }
+
+  @override
+  String txInBase(String amount) {
+    return 'In base currency: $amount';
+  }
+
+  @override
+  String get txNoAccounts => 'Add an account first.';
+
+  @override
+  String get txLinkedHint => 'Created by a bill or debt. Undo it from there.';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String get periodAll => 'All time';
+
+  @override
+  String get errNonPositiveAmount => 'Enter an amount greater than zero.';
+
+  @override
+  String get errZeroAdjustment => 'The adjustment cannot be zero.';
+
+  @override
+  String get errNoAccount => 'Choose an account.';
+
+  @override
+  String get errAllocationMismatch =>
+      'Account amounts must add up to the total.';
+
+  @override
+  String get errSplitMismatch => 'Category amounts must add up to the total.';
+
+  @override
+  String get errSplitRequired => 'Choose a category.';
+
+  @override
+  String get errSameAccountTransfer => 'Choose two different accounts.';
+
+  @override
+  String get errMissingRate =>
+      'Enter the exchange rate and the account amount.';
+
+  @override
+  String get errRefundExceeds => 'Refunds cannot exceed the original expense.';
+
+  @override
+  String get errNegativePart => 'Each part must be greater than zero.';
+
+  @override
+  String get errAccountArchived => 'This account is archived.';
+
+  @override
+  String get errPeriodClosed =>
+      'This date is in a closed period. Reopen it first.';
+
+  @override
+  String get errParentMissing =>
+      'The original expense is missing or in the trash.';
+
+  @override
+  String get errCategoryInUse => 'This category is used. Archive it instead.';
+
+  @override
+  String get categoriesTitle => 'Categories';
+
+  @override
+  String get categoryAdd => 'Add category';
+
+  @override
+  String get categoryName => 'Category name';
+
+  @override
+  String get categoryParent => 'Parent category (optional)';
+
+  @override
+  String get categoryNone => 'None';
+
+  @override
+  String get categoryRename => 'Rename';
+
+  @override
+  String get categoryArchive => 'Archive';
+
+  @override
+  String get categoryUnarchive => 'Unarchive';
+
+  @override
+  String get commonDelete => 'Delete';
+
+  @override
+  String get commonEdit => 'Edit';
+
+  @override
+  String get commonAdd => 'Add';
+
+  @override
+  String get commonConfirm => 'Confirm';
+
+  @override
+  String get commonArchived => 'Archived';
+
+  @override
+  String get commonShowArchived => 'Show archived';
+
+  @override
+  String get accountAdd => 'Add account';
+
+  @override
+  String get accountEdit => 'Edit account';
+
+  @override
+  String get accountBalance => 'Current balance';
+
+  @override
+  String get accountArchive => 'Archive account';
+
+  @override
+  String get accountUnarchive => 'Unarchive account';
+
+  @override
+  String get accountArchiveHint =>
+      'Archived accounts keep their history and balance.';
+
+  @override
+  String get accountAdjust => 'Adjust balance';
+
+  @override
+  String get accountAdjustHint =>
+      'Enter the real balance. The difference is saved as a logged adjustment.';
+
+  @override
+  String get accountActualBalance => 'Actual balance';
+
+  @override
+  String get accountTransactions => 'Transactions';
+
+  @override
+  String get trashTitle => 'Trash';
+
+  @override
+  String get trashEmpty => 'The trash is empty.';
+
+  @override
+  String get trashHint => 'Items are deleted for good after 30 days.';
+
+  @override
+  String get trashRestore => 'Restore';
+
+  @override
+  String get trashPurge => 'Delete for good';
+
+  @override
+  String get trashPurgeConfirm => 'Delete for good? This cannot be undone.';
+
+  @override
+  String trashDaysLeft(int days) {
+    return '$days days left';
+  }
+
+  @override
+  String get activityTitle => 'Activity log';
+
+  @override
+  String get activityEmpty => 'No activity yet.';
+
+  @override
+  String get activityBefore => 'Before';
+
+  @override
+  String get activityAfter => 'After';
+
+  @override
+  String get ratesTitle => 'Exchange rates';
+
+  @override
+  String get ratesEmpty => 'No rates yet. Add one manually.';
+
+  @override
+  String get ratesAdd => 'Add rate';
+
+  @override
+  String get ratesFrom => 'From';
+
+  @override
+  String get ratesTo => 'To';
+
+  @override
+  String get ratesValue => 'Rate';
+
+  @override
+  String get ratesManual => 'Manual';
+
+  @override
+  String get ratesHint => 'Updating a rate never changes past transactions.';
+
+  @override
+  String get moreCategories => 'Categories';
+
+  @override
+  String get moreTrash => 'Trash';
+
+  @override
+  String get moreActivity => 'Activity log';
+
+  @override
+  String get moreRates => 'Exchange rates';
+
+  @override
+  String cardNet(String amount) {
+    return 'Net: $amount';
+  }
+
+  @override
+  String get cardOtherCurrencies => 'Other currencies (no rate yet):';
 }

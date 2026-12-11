@@ -3,7 +3,18 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../features/about/about_screen.dart';
+import '../features/accounts/account_details_screen.dart';
 import '../features/accounts/accounts_screen.dart';
+import '../features/activity/activity_screen.dart';
+import '../features/categories/categories_screen.dart';
+import '../features/rates/rates_screen.dart';
+import '../features/transactions/transaction_details_screen.dart';
+import '../features/transactions/transaction_editor_screen.dart';
+import '../features/transactions/transactions_screen.dart';
+import '../features/trash/trash_screen.dart';
+
+import 'package:mizan_core/mizan_core.dart';
+
 import '../features/common/coming_soon_screen.dart';
 import '../features/dashboard/dashboard_screen.dart';
 import '../features/lock/lock_screen.dart';
@@ -26,6 +37,11 @@ abstract final class Routes {
   static const accounts = '/more/accounts';
   static const settings = '/more/settings';
   static const about = '/more/about';
+  static const categories = '/more/categories';
+  static const trash = '/more/trash';
+  static const activity = '/more/activity';
+  static const rates = '/more/rates';
+  static String newTx(TxKind kind) => '/tx/new/${kind.name}';
   static String soon(Feature feature) => '/soon/${feature.name}';
 }
 
@@ -56,45 +72,75 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.lock, builder: (_, _) => const LockScreen()),
       GoRoute(
         path: '/soon/:feature',
-        builder: (_, state) => ComingSoonScreen(
-          feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic,
-        ),
+        builder: (_, state) =>
+            ComingSoonScreen(feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic),
+      ),
+      GoRoute(
+        path: '/tx/new/:kind',
+        builder: (_, state) =>
+            TransactionEditorScreen(kind: TxKind.values.asNameMap()[state.pathParameters['kind']] ?? TxKind.expense),
+      ),
+      GoRoute(
+        path: '/tx/:id',
+        builder: (_, state) => TransactionDetailsScreen(id: state.pathParameters['id']!),
+        routes: [
+          GoRoute(
+            path: 'edit',
+            builder: (_, state) => TransactionEditorScreen(editId: state.pathParameters['id']),
+          ),
+        ],
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, shell) => AppShell(shell: shell),
         branches: [
-          StatefulShellBranch(routes: [
-            GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen()),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.transactions,
-              builder: (_, _) => const ComingSoonScreen(feature: Feature.transactions, inShell: true),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.budgets,
-              builder: (_, _) => const ComingSoonScreen(feature: Feature.budgets, inShell: true),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.debts,
-              builder: (_, _) => const ComingSoonScreen(feature: Feature.debts, inShell: true),
-            ),
-          ]),
-          StatefulShellBranch(routes: [
-            GoRoute(
-              path: Routes.more,
-              builder: (_, _) => const MoreScreen(),
-              routes: [
-                GoRoute(path: 'accounts', builder: (_, _) => const AccountsScreen()),
-                GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
-                GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
-              ],
-            ),
-          ]),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [GoRoute(path: Routes.transactions, builder: (_, _) => const TransactionsScreen())],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.budgets,
+                builder: (_, _) => const ComingSoonScreen(feature: Feature.budgets, inShell: true),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.debts,
+                builder: (_, _) => const ComingSoonScreen(feature: Feature.debts, inShell: true),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.more,
+                builder: (_, _) => const MoreScreen(),
+                routes: [
+                  GoRoute(
+                    path: 'accounts',
+                    builder: (_, _) => const AccountsScreen(),
+                    routes: [
+                      GoRoute(
+                        path: ':id',
+                        builder: (_, state) => AccountDetailsScreen(id: state.pathParameters['id']!),
+                      ),
+                    ],
+                  ),
+                  GoRoute(path: 'categories', builder: (_, _) => const CategoriesScreen()),
+                  GoRoute(path: 'trash', builder: (_, _) => const TrashScreen()),
+                  GoRoute(path: 'activity', builder: (_, _) => const ActivityScreen()),
+                  GoRoute(path: 'rates', builder: (_, _) => const RatesScreen()),
+                  GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+                  GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
+                ],
+              ),
+            ],
+          ),
         ],
       ),
     ],

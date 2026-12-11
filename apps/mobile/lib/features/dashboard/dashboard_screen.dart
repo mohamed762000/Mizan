@@ -83,6 +83,9 @@ class _DashboardCardView extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final (icon, title, empty) = cardInfo(card, l);
     if (card == DashboardCard.totalBalance) return const _TotalBalanceCard();
+    if (card == DashboardCard.monthlyIncome || card == DashboardCard.monthlyExpenses) {
+      return _MonthTotalCard(income: card == DashboardCard.monthlyIncome);
+    }
     return SectionCard(icon: icon, title: title, child: EmptyHint(empty));
   }
 }
@@ -102,8 +105,7 @@ class _DashboardCardView extends ConsumerWidget {
     };
 
 /// Sum of account balances per currency. Accounts in other currencies are
-/// listed separately until exchange rates arrive in Phase 2, rather than
-/// being converted with a guessed rate.
+/// listed separately rather than converted with a guessed rate.
 class _TotalBalanceCard extends ConsumerWidget {
   const _TotalBalanceCard();
 
@@ -113,11 +115,11 @@ class _TotalBalanceCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final settings = ref.watch(settingsProvider);
     final accounts = ref.watch(accountsProvider).value ?? const <Account>[];
+    final balances = ref.watch(balancesProvider);
 
     final totals = <Currency, Money>{};
     for (final account in accounts) {
-      // Phase 1 has no transactions yet, so the balance is the opening balance.
-      final balance = account.openingBalance;
+      final balance = balances[account.id] ?? account.openingBalance;
       totals[account.currency] = (totals[account.currency] ?? Money.zero(account.currency)) + balance;
     }
     final base = totals.remove(settings.baseCurrency) ?? Money.zero(settings.baseCurrency);
@@ -156,6 +158,42 @@ class _TotalBalanceCard extends ConsumerWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Income or expenses of the current financial month, in the base currency.
+class _MonthTotalCard extends ConsumerWidget {
+  const _MonthTotalCard({required this.income});
+
+  final bool income;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final hidden = ref.watch(settingsProvider.select((s) => s.hideBalances));
+    final period = ref.watch(currentPeriodProvider);
+    final totals = ref.watch(periodTotalsProvider(period)).value;
+    final card = income ? DashboardCard.monthlyIncome : DashboardCard.monthlyExpenses;
+    final (icon, title, _) = cardInfo(card, l);
+    final value = totals == null ? null : (income ? totals.income : totals.expenses);
+    return SectionCard(
+      icon: icon,
+      title: title,
+      child: value == null
+          ? const LinearProgressIndicator()
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MoneyText(value, hidden: hidden, style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+                if (!income)
+                  Text(
+                    l.cardNet(hidden ? '••••' : formatMoney(totals!.net, arabic: Localizations.localeOf(context).languageCode == 'ar')),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+              ],
+            ),
     );
   }
 }

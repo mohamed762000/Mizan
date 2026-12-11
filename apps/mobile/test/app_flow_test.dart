@@ -84,7 +84,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('toggle-balances')));
     await tester.pumpAndSettle();
     expect(find.text('EGP 1,500.50'), findsNothing);
-    expect(find.text('••••••'), findsOneWidget);
+    expect(find.text('••••••'), findsNWidgets(3), reason: 'balance, monthly income and expenses are masked');
 
     await disposeApp(tester, services);
   }, timeout: timeout);
@@ -129,6 +129,7 @@ void main() {
 
     await tester.tap(find.text('المزيد'));
     await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(find.text('عن التطبيق'), 200, scrollable: find.byType(Scrollable).last);
     await tester.tap(find.text('عن التطبيق'));
     await tester.pumpAndSettle();
 

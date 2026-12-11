@@ -1,0 +1,202 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:mizan_core/mizan_core.dart';
+
+import '../../app/providers.dart';
+import '../../data/models.dart';
+import '../../design/formats.dart';
+import '../../design/money_text.dart';
+import '../../design/spacing.dart';
+import '../../design/widgets.dart';
+import '../../l10n/gen/app_localizations.dart';
+import 'tx_ui.dart';
+
+enum _PeriodChoice { thisMonth, lastMonth, all }
+
+/// Transactions tab (PRD screen 9): search, filters and a day-grouped list.
+class TransactionsScreen extends ConsumerStatefulWidget {
+  const TransactionsScreen({super.key});
+
+  @override
+  ConsumerState<TransactionsScreen> createState() => _TransactionsScreenState();
+}
+
+class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
+  final _search = TextEditingController();
+  _PeriodChoice _period = _PeriodChoice.thisMonth;
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
+  }
+
+  void _setPeriod(_PeriodChoice choice) {
+    final current = ref.read(currentPeriodProvider);
+    final filter = ref.read(txFilterProvider);
+    final range = switch (choice) {
+      _PeriodChoice.thisMonth => (current.start, current.end),
+      _PeriodChoice.lastMonth => (current.previous().start, current.start),
+      _PeriodChoice.all => (null, null),
+    };
+    setState(() => _period = choice);
+    ref.read(txFilterProvider.notifier).set(TxFilter(
+          from: range.$1,
+          to: range.$2,
+          accountId: filter.accountId,
+          categoryId: filter.categoryId,
+          kinds: filter.kinds,
+          query: filter.query,
+        ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final filter = ref.watch(txFilterProvider);
+    final list = ref.watch(txListProvider);
+    final accounts = ref.watch(allAccountsProvider).value ?? const <Account>[];
+    final kind = filter.kinds?.length == 1 ? filter.kinds!.single : null;
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.txTitle)),
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 0),
+            child: TextField(
+              key: const ValueKey('tx-search'),
+              controller: _search,
+              decoration: InputDecoration(
+                hintText: l.txSearchHint,
+                prefixIcon: const Icon(Icons.search_rounded),
+                suffixIcon: _search.text.isEmpty
+                    ? null
+                    : IconButton(
+                        icon: const Icon(Icons.close_rounded),
+                        onPressed: () {
+                          _search.clear();
+                          ref.read(txFilterProvider.notifier).set(filter.copyWith(query: ''));
+                          setState(() {});
+                        },
+                      ),
+              ),
+              onChanged: (text) {
+                ref.read(txFilterProvider.notifier).set(filter.copyWith(query: text));
+                setState(() {});
+              },
+            ),
+          ),
+          SizedBox(
+            height: 56,
+            child: ListView(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+              children: [
+                for (final (choice, label) in [
+                  (_PeriodChoice.thisMonth, l.periodThisMonth),
+                  (_PeriodChoice.lastMonth, l.periodLastMonth),
+                  (_PeriodChoice.all, l.periodAll),
+                ])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: Space.xs),
+                    child: ChoiceChip(
+                      label: Text(label),
+                      selected: _period == choice,
+                      onSelected: (_) => _setPeriod(choice),
+                    ),
+                  ),
+                const SizedBox(width: Space.sm),
+                for (final k in [null, TxKind.expense, TxKind.income, TxKind.transfer])
+                  Padding(
+                    padding: const EdgeInsetsDirectional.only(end: Space.xs),
+                    child: FilterChip(
+                      label: Text(k == null ? l.txAll : k.label(l)),
+                      selected: kind == k,
+                      onSelected: (_) => ref.read(txFilterProvider.notifier).set(k == null
+                          ? filter.copyWith(clearKinds: true)
+                          : filter.copyWith(kinds: k == TxKind.expense ? {TxKind.expense, TxKind.refund} : {k})),
+                    ),
+                  ),
+                const SizedBox(width: Space.sm),
+                if (accounts.length > 1)
+                  PopupMenuButton<String?>(
+                    tooltip: l.txAccount,
+                    onSelected: (id) => ref
+                        .read(txFilterProvider.notifier)
+                        .set(id == null ? filter.copyWith(clearAccount: true) : filter.copyWith(accountId: id)),
+                    itemBuilder: (_) => [
+                      PopupMenuItem(value: null, child: Text(l.txAll)),
+                      for (final a in accounts) PopupMenuItem(value: a.id, child: Text(a.name)),
+                    ],
+                    child: Chip(
+                      avatar: const Icon(Icons.account_balance_wallet_outlined, size: 18),
+                      label: Text(accounts.where((a) => a.id == filter.accountId).firstOrNull?.name ?? l.txAccount),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: list.when(
+              loading: () => const Center(child: CircularProgressIndicator()),
+              error: (_, _) => Center(child: EmptyHint(l.commonError)),
+              data: (items) {
+                if (items.isEmpty) {
+                  final filtered = (filter.query ?? '').isNotEmpty || filter.kinds != null || filter.accountId != null;
+                  return Center(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.xl),
+                      child: EmptyHint(filtered ? l.txNoResults : l.txEmpty),
+                    ),
+                  );
+                }
+                return _GroupedList(items);
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _GroupedList extends ConsumerWidget {
+  const _GroupedList(this.items);
+  final List<Tx> items;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final base = ref.watch(settingsProvider.select((s) => s.baseCurrency));
+    final hidden = ref.watch(settingsProvider.select((s) => s.hideBalances));
+    final rows = <Widget>[];
+    DateTime? day;
+    for (final tx in items) {
+      final local = tx.occurredAt.toLocal();
+      final d = DateTime(local.year, local.month, local.day);
+      if (d != day) {
+        day = d;
+        final sameDay = items.where((t) {
+          final x = t.occurredAt.toLocal();
+          return x.year == d.year && x.month == d.month && x.day == d.day;
+        });
+        final net = PeriodTotals.of(
+          [for (final t in sameDay) ReportEntry(kind: t.kind, baseAmount: t.baseAmount, date: d)],
+          base,
+        ).net;
+        rows.add(Padding(
+          padding: const EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.lg, Space.xs),
+          child: Row(
+            children: [
+              Expanded(child: Text(formatDayHeader(context, d), style: theme.textTheme.labelLarge)),
+              MoneyText(net, hidden: hidden, style: theme.textTheme.labelLarge),
+            ],
+          ),
+        ));
+      }
+      rows.add(TxTile(tx));
+    }
+    return ListView(padding: const EdgeInsets.only(bottom: 96), children: rows);
+  }
+}

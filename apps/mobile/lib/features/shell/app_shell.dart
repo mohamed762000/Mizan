@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mizan_core/mizan_core.dart';
 
 import '../../app/router.dart';
 import '../../design/spacing.dart';
@@ -94,6 +95,13 @@ class AppShell extends StatelessWidget {
         ),
       ),
     );
-    if (picked != null && context.mounted) context.push(Routes.soon(picked));
+    if (picked == null || !context.mounted) return;
+    final route = switch (picked) {
+      Feature.expense => Routes.newTx(TxKind.expense),
+      Feature.income => Routes.newTx(TxKind.income),
+      Feature.transfer => Routes.newTx(TxKind.transfer),
+      _ => Routes.soon(picked),
+    };
+    context.push(route);
   }
 }
