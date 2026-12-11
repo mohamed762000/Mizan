@@ -4,6 +4,9 @@
 # Workflows:
 #   mizan-checks   – static analysis + all tests (run this on every push)
 #   android-debug  – installable debug APK for testing on a phone
+#   android-release-test – fast release-mode APK for testing (not for stores)
+#   android-release – signed AAB for Google Play
+#   ios-release    – signed IPA uploaded to TestFlight
 #   ios-unsigned   – iOS build without code signing (proves it compiles;
 #                    installing on an iPhone needs an Apple Developer account)
 #
@@ -120,3 +123,74 @@ workflows:
     artifacts:
       - build/ios/iphoneos/**/*.app
       - /tmp/xcodebuild_logs/*.log
+
+  # ---- Store releases (need the accounts and keys described in
+  # docs/phase-7/RELEASE_GUIDE.md before they can run) ----------------------
+
+  android-release:
+    name: MIZAN – Android release (Google Play AAB)
+    instance_type: mac_mini_m2
+    max_build_duration: 90
+    working_directory: apps/mobile
+    environment:
+      <<: *env
+      groups:
+        - supabase
+      android_signing:
+        - mizan_upload_key # Upload keystore added in Codemagic: Team settings > Code signing identities
+    scripts:
+      - *flutter_version
+      - *pub_get
+      - *check_supabase
+      - name: Set up local.properties
+        script: echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/apps/mobile/android/local.properties"
+      - name: Write signing config from the Codemagic keystore
+        script: |
+          cat > "$CM_BUILD_DIR/apps/mobile/android/key.properties" <<PROPS
+          storeFile=$CM_KEYSTORE_PATH
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyAlias=$CM_KEY_ALIAS
+          keyPassword=$CM_KEY_PASSWORD
+          PROPS
+      - name: Run all tests before releasing
+        script: |
+          cd "$CM_BUILD_DIR/packages/mizan_core" && dart test
+          cd "$CM_BUILD_DIR/apps/mobile" && flutter test
+      - name: Build app bundle
+        script: flutter build appbundle --release --build-number=$BUILD_NUMBER --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+    artifacts:
+      - build/app/outputs/bundle/release/*.aab
+      - build/app/outputs/mapping/release/mapping.txt
+
+  ios-release:
+    name: MIZAN – iOS release (TestFlight)
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+    working_directory: apps/mobile
+    integrations:
+      app_store_connect: mizan_asc # App Store Connect API key added in Codemagic: Team settings > Integrations
+    environment:
+      <<: *env
+      groups:
+        - supabase
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.mizanapp.mizan
+    scripts:
+      - *flutter_version
+      - *pub_get
+      - *check_supabase
+      - name: Use the signing profiles fetched by Codemagic
+        script: xcode-project use-profiles
+      - name: Run all tests before releasing
+        script: |
+          cd "$CM_BUILD_DIR/packages/mizan_core" && dart test
+          cd "$CM_BUILD_DIR/apps/mobile" && flutter test
+      - name: Build IPA
+        script: flutter build ipa --release --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true

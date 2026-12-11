@@ -78,7 +78,7 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Your words are turned into a transaction draft that you review before saving.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>MIZAN uses the camera only to read a receipt you photograph. The photo is not saved or uploaded.</string>
+	<string>MIZAN uses the camera only to read a receipt you photograph or to scan the pairing code of your other device. Nothing is saved or uploaded.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Choose a receipt photo to read its total. The photo is not saved or uploaded.</string>
 </dict>

@@ -213,5 +213,10 @@ class SupabaseTransport implements SyncTransport {
   @override
   Future<void> deleteVault() => _run((c) async {
         await c.rpc('delete_my_vault');
+        // The server also deleted this anonymous identity; drop the local
+        // session so a later cloud feature starts with a fresh one.
+        try {
+          await c.auth.signOut(scope: SignOutScope.local);
+        } catch (_) {}
       });
 }
