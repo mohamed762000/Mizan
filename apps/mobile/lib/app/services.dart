@@ -1,7 +1,12 @@
 import '../data/db/connection.dart';
 import '../data/db/database.dart';
 import '../data/db/key_store.dart';
+import '../data/journal.dart';
 import '../data/repositories/accounts_repository.dart';
+import '../data/repositories/activity_repository.dart';
+import '../data/repositories/categories_repository.dart';
+import '../data/repositories/rates_repository.dart';
+import '../data/repositories/transactions_repository.dart';
 import '../data/repositories/dashboard_repository.dart';
 import '../data/repositories/settings_repository.dart';
 import '../data/sync_stamp.dart';
@@ -14,6 +19,11 @@ class AppServices {
     required this.db,
     required this.keyStore,
     required this.accounts,
+    required this.categories,
+    required this.transactions,
+    required this.rates,
+    required this.activity,
+    required this.journal,
     required this.settings,
     required this.dashboard,
     required this.initialSettings,
@@ -25,6 +35,11 @@ class AppServices {
   final MizanDatabase db;
   final KeyStore keyStore;
   final AccountsRepository accounts;
+  final CategoriesRepository categories;
+  final TransactionsRepository transactions;
+  final RatesRepository rates;
+  final ActivityRepository activity;
+  final Journal journal;
   final SettingsRepository settings;
   final DashboardRepository dashboard;
   final Map<String, String> initialSettings;
@@ -46,10 +61,19 @@ class AppServices {
     required Future<PinHasher> Function() pinHasherFactory,
   }) async {
     final settings = SettingsRepository(db);
+    final journal = Journal(db, SyncStamp(db, deviceId));
+    final transactions = TransactionsRepository(db, journal);
+    // Empty the trash of items older than 30 days (PRD §20).
+    await transactions.purgeExpired();
     return AppServices(
       db: db,
       keyStore: keyStore,
-      accounts: AccountsRepository(db, SyncStamp(db, deviceId)),
+      journal: journal,
+      accounts: AccountsRepository(db, journal),
+      categories: CategoriesRepository(db, journal),
+      transactions: transactions,
+      rates: RatesRepository(db, journal),
+      activity: ActivityRepository(db),
       settings: settings,
       dashboard: DashboardRepository(db),
       initialSettings: await settings.readAll(),

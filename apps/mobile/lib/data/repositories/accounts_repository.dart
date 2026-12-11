@@ -3,13 +3,13 @@ import 'package:mizan_core/mizan_core.dart';
 
 import '../db/database.dart';
 import '../models.dart';
-import '../sync_stamp.dart';
+import '../journal.dart';
 
 class AccountsRepository {
-  AccountsRepository(this._db, this._stamp);
+  AccountsRepository(this._db, this._journal);
 
   final MizanDatabase _db;
-  final SyncStamp _stamp;
+  final Journal _journal;
 
   Stream<List<Account>> watchAll({bool includeArchived = false}) {
     final query = _db.select(_db.accounts)
@@ -39,8 +39,8 @@ class AccountsRepository {
     }
     return _db.transaction(() async {
       final id = newId();
-      final now = DateTime.now().toUtc();
-      final hlc = await _stamp.next();
+      final now = _journal.now();
+      final hlc = await _journal.nextHlc();
       final order = await countActive();
       await _db.into(_db.accounts).insert(
             AccountsCompanion.insert(
@@ -48,7 +48,7 @@ class AccountsRepository {
               createdAt: now,
               updatedAt: now,
               hlc: hlc.toString(),
-              deviceId: _stamp.deviceId,
+              deviceId: _journal.deviceId,
               name: trimmed,
               type: type.name,
               currency: openingBalance.currency.code,
@@ -56,12 +56,12 @@ class AccountsRepository {
               sortOrder: Value(order),
             ),
           );
-      await _stamp.record(
+      await _journal.record(
+        action: 'create',
         entity: 'account',
         entityId: id,
         hlc: hlc,
-        payload: {
-          'id': id,
+        after: {
           'name': trimmed,
           'type': type.name,
           'currency': openingBalance.currency.code,
@@ -72,6 +72,52 @@ class AccountsRepository {
         },
       );
       return Account(id: id, name: trimmed, type: type, openingBalance: openingBalance, archived: false);
+    });
+  }
+
+  /// Renames an account or changes its type. The balance only changes
+  /// through transactions and logged adjustments (PRD §26.9).
+  Future<void> update(String id, {required String name, required AccountType type}) {
+    final trimmed = name.trim();
+    if (trimmed.isEmpty) throw ArgumentError.value(name, 'name', 'must not be empty');
+    return _db.transaction(() async {
+      final row = await (_db.select(_db.accounts)..where((a) => a.id.equals(id))).getSingle();
+      final hlc = await _journal.nextHlc();
+      await (_db.update(_db.accounts)..where((a) => a.id.equals(id))).write(AccountsCompanion(
+        name: Value(trimmed),
+        type: Value(type.name),
+        updatedAt: Value(_journal.now()),
+        hlc: Value(hlc.toString()),
+        version: Value(row.version + 1),
+      ));
+      await _journal.record(
+        action: 'update',
+        entity: 'account',
+        entityId: id,
+        hlc: hlc,
+        before: {'name': row.name, 'type': row.type},
+        after: {'name': trimmed, 'type': type.name},
+      );
+    });
+  }
+
+  /// Archiving hides an account from pickers but keeps its history and
+  /// balance (PRD §30: accounts with transactions are never deleted).
+  Future<void> setArchived(String id, bool archived) {
+    return _db.transaction(() async {
+      final hlc = await _journal.nextHlc();
+      await (_db.update(_db.accounts)..where((a) => a.id.equals(id))).write(AccountsCompanion(
+        archived: Value(archived),
+        updatedAt: Value(_journal.now()),
+        hlc: Value(hlc.toString()),
+      ));
+      await _journal.record(
+        action: archived ? 'archive' : 'unarchive',
+        entity: 'account',
+        entityId: id,
+        hlc: hlc,
+        after: {'archived': archived},
+      );
     });
   }
 

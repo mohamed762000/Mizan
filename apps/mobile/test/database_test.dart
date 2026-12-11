@@ -6,6 +6,7 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/data/db/connection.dart';
 import 'package:mizan/data/db/database.dart';
+import 'package:mizan/data/journal.dart';
 import 'package:mizan/data/models.dart';
 import 'package:mizan/data/repositories/accounts_repository.dart';
 import 'package:mizan/data/repositories/dashboard_repository.dart';
@@ -30,7 +31,7 @@ void main() {
       const secretName = 'SECRET-ACCOUNT-NAME-12345';
 
       final db = MizanDatabase(NativeDatabase(file, setup: (raw) => applyEncryptionKey(raw, testDbKey)));
-      await AccountsRepository(db, SyncStamp(db, 'dev')).create(
+      await AccountsRepository(db, Journal(db, SyncStamp(db, 'dev'))).create(
         name: secretName,
         type: AccountType.bank,
         openingBalance: const Money(123456, Currencies.egp),
@@ -60,7 +61,7 @@ void main() {
 
     setUp(() {
       db = memoryDatabase();
-      repo = AccountsRepository(db, SyncStamp(db, 'dev-a'));
+      repo = AccountsRepository(db, Journal(db, SyncStamp(db, 'dev-a')));
     });
     tearDown(() => db.close());
 

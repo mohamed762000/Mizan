@@ -9,4 +9,5 @@ export 'src/currency.dart';
 export 'src/exchange_rate.dart';
 export 'src/hlc.dart';
 export 'src/ids.dart';
+export 'src/ledger.dart';
 export 'src/money.dart';
