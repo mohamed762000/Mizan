@@ -33,6 +33,12 @@ class DashboardScreen extends ConsumerWidget {
         title: Text(l.dashboardTitle),
         actions: [
           IconButton(
+            key: const ValueKey('open-search'),
+            tooltip: l.searchTitle,
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () => context.push(Routes.search),
+          ),
+          IconButton(
             key: const ValueKey('open-notifications'),
             tooltip: l.notificationsTitle,
             icon: Badge(

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mizan_core/mizan_core.dart';
 
 import '../../app/router.dart';
+import '../capture/smart_entry.dart';
 import '../../design/spacing.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../data/repositories/planning_repository.dart';
@@ -74,6 +75,7 @@ class AppShell extends ConsumerWidget {
   Future<void> _showQuickAdd(BuildContext context, WidgetRef ref) async {
     final l = AppLocalizations.of(context);
     final actions = [
+      (Feature.smart, Icons.auto_fix_high_rounded, l.actionSmart),
       (Feature.expense, Icons.arrow_upward_rounded, l.actionExpense),
       (Feature.income, Icons.arrow_downward_rounded, l.actionIncome),
       (Feature.transfer, Icons.swap_horiz_rounded, l.actionTransfer),
@@ -99,6 +101,7 @@ class AppShell extends ConsumerWidget {
       ),
     );
     if (picked == null || !context.mounted) return;
+    if (picked == Feature.smart) return showSmartEntry(context);
     if (picked == Feature.payInstallment || picked == Feature.collectDebt) {
       await pickDebtAndPay(context, ref, picked == Feature.payInstallment ? DebtDirection.payable : DebtDirection.receivable);
       return;

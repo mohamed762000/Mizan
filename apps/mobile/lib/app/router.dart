@@ -28,6 +28,10 @@ import '../features/onboarding/onboarding_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/splash/splash_screen.dart';
+import '../features/import/import_screen.dart';
+import '../features/import/reconcile_screen.dart';
+import '../features/reports/reports_screen.dart';
+import '../features/search/search_screen.dart';
 import 'background_jobs.dart';
 import 'providers.dart';
 
@@ -48,6 +52,10 @@ abstract final class Routes {
   static const activity = '/more/activity';
   static const rates = '/more/rates';
   static const notifications = '/notifications';
+  static const search = '/search';
+  static const reports = '/more/reports';
+  static const import = '/more/import';
+  static const reconcile = '/more/reconcile';
   static String newTx(TxKind kind) => '/tx/new/${kind.name}';
   static String soon(Feature feature) => '/soon/${feature.name}';
 }
@@ -83,10 +91,14 @@ final routerProvider = Provider<GoRouter>((ref) {
             ComingSoonScreen(feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic),
       ),
       GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
+      GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
       GoRoute(
         path: '/tx/new/:kind',
         builder: (_, state) =>
-            TransactionEditorScreen(kind: TxKind.values.asNameMap()[state.pathParameters['kind']] ?? TxKind.expense),
+            TransactionEditorScreen(
+          kind: TxKind.values.asNameMap()[state.pathParameters['kind']] ?? TxKind.expense,
+          prefill: state.extra is TxPrefill ? state.extra! as TxPrefill : null,
+        ),
       ),
       GoRoute(
         path: '/tx/:id',
@@ -165,6 +177,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(path: 'rates', builder: (_, _) => const RatesScreen()),
                   GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
                   GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
+                  GoRoute(path: 'reports', builder: (_, _) => const ReportsScreen()),
+                  GoRoute(path: 'import', builder: (_, _) => const ImportScreen()),
+                  GoRoute(path: 'reconcile', builder: (_, _) => const ReconcileScreen()),
                 ],
               ),
             ],

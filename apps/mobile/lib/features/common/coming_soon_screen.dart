@@ -19,6 +19,7 @@ enum Feature {
   help,
   backup,
   devices,
+  smart,
   generic;
 
   String title(AppLocalizations l) => switch (this) {
@@ -36,6 +37,7 @@ enum Feature {
         help => l.moreHelp,
         backup => l.moreBackup,
         devices => l.moreDevices,
+        smart => l.actionSmart,
         generic => l.comingSoonTitle,
       };
 }

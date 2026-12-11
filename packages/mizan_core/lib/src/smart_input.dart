@@ -262,3 +262,64 @@ SmsResult parseBankSms(String message, {required DateTime now}) {
     cardLast4: card?.group(1),
   );
 }
+
+final _totalWords = ['grand total', 'total', 'amount due', 'net', 'الإجمالي', 'الاجمالي', 'إجمالي', 'اجمالي', 'المجموع', 'الصافي', 'المطلوب'];
+final _receiptAmountRe = RegExp(r'(\d{1,3}(?:,\d{3})+|\d+)[.,](\d{2})\b|(\d{1,3}(?:,\d{3})+|\d+)');
+
+/// Reads a receipt's text (from on-device OCR). Prefers the amount on a
+/// "total" line; otherwise the largest amount with decimals. Never guesses
+/// from phone numbers or long codes (more than 7 integer digits).
+ParsedEntry? parseReceiptText(String raw, {required DateTime now}) {
+  final lines = normalizeNumerals(raw).split(RegExp(r'[\r\n]+'));
+  String? best;
+  BigInt? bestValue;
+  String? fromTotal;
+  String? amountIn(String line, {required bool needDecimals}) {
+    String? found;
+    BigInt? foundValue;
+    for (final m in _receiptAmountRe.allMatches(line)) {
+      final whole = (m.group(1) ?? m.group(3))!.replaceAll(',', '');
+      final frac = m.group(2);
+      if (needDecimals && frac == null) continue;
+      if (whole.length > 7) continue;
+      final text = frac == null ? whole : '$whole.$frac';
+      final value = BigInt.parse(whole) * BigInt.from(100) + BigInt.parse(frac ?? '0');
+      if (foundValue == null || value > foundValue) {
+        found = text;
+        foundValue = value;
+      }
+    }
+    return found;
+  }
+
+  for (final line in lines) {
+    final lower = line.toLowerCase();
+    if (fromTotal == null && _totalWords.any(lower.contains) && !lower.contains('subtotal') && !lower.contains('sub total')) {
+      fromTotal = amountIn(line, needDecimals: false);
+    }
+    final a = amountIn(line, needDecimals: true);
+    if (a != null) {
+      final parts = a.split('.');
+      final v = BigInt.parse(parts[0]) * BigInt.from(100) + BigInt.parse(parts[1]);
+      if (bestValue == null || v > bestValue) {
+        best = a;
+        bestValue = v;
+      }
+    }
+  }
+  final amount = fromTotal ?? best;
+  if (amount == null) return null;
+  DateTime? date;
+  for (final dm in _dateRe.allMatches(lines.join(' '))) {
+    if (dm.group(3) == null) continue; // "40.00" is an amount, not a date.
+    final y = int.parse(dm.group(3)!.length == 2 ? '20${dm.group(3)}' : dm.group(3)!);
+    final d = int.parse(dm.group(1)!), m = int.parse(dm.group(2)!);
+    if (m < 1 || m > 12 || d < 1 || d > 31) continue;
+    final candidate = DateTime(y, m, d);
+    if (candidate.month == m && !candidate.isAfter(now)) {
+      date = candidate;
+      break;
+    }
+  }
+  return ParsedEntry(kind: TxKind.expense, amount: amount, date: date);
+}

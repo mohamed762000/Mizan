@@ -27,12 +27,26 @@ class _Line {
   }
 }
 
+/// Values suggested by quick entry, a bank message or a receipt (PRD §15).
+/// The user always reviews them before anything is saved.
+class TxPrefill {
+  const TxPrefill({this.amount, this.currencyCode, this.date, this.categoryId, this.accountId, this.description, this.origin});
+  final String? amount;
+  final String? currencyCode;
+  final DateTime? date;
+  final String? categoryId;
+  final String? accountId;
+  final String? description;
+  final String? origin;
+}
+
 /// Add or edit an expense, income or transfer (PRD screens 10–12, 14).
 class TransactionEditorScreen extends ConsumerStatefulWidget {
-  const TransactionEditorScreen({super.key, this.kind = TxKind.expense, this.editId});
+  const TransactionEditorScreen({super.key, this.kind = TxKind.expense, this.editId, this.prefill});
 
   final TxKind kind;
   final String? editId;
+  final TxPrefill? prefill;
 
   @override
   ConsumerState<TransactionEditorScreen> createState() => _TransactionEditorScreenState();
@@ -69,6 +83,18 @@ class _TransactionEditorScreenState extends ConsumerState<TransactionEditorScree
     if (_editing) {
       _loading = true;
       _load();
+    } else if (widget.prefill case final p?) {
+      _amount.text = p.amount ?? '';
+      _description.text = p.description ?? '';
+      if (p.date != null) _date = p.date!;
+      _origin = p.origin;
+      if (p.accountId != null) _accounts.first.id = p.accountId;
+      if (p.categoryId != null) _categories.first.id = p.categoryId;
+      if (p.currencyCode != null) {
+        try {
+          _currency = Currencies.byCode(p.currencyCode!);
+        } catch (_) {}
+      }
     }
   }
 

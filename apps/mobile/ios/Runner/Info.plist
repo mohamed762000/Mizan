@@ -73,5 +73,13 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>MIZAN uses the microphone only when you tap it, to type a transaction by voice.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Your words are turned into a transaction draft that you review before saving.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>MIZAN uses the camera only to read a receipt you photograph. The photo is not saved or uploaded.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose a receipt photo to read its total. The photo is not saved or uploaded.</string>
 </dict>
 </plist>

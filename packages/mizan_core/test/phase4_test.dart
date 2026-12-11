@@ -205,4 +205,24 @@ void main() {
       expect(r.balanced, isFalse);
     });
   });
+
+  group('receipt OCR text', () {
+    final now = DateTime(2026, 5, 20);
+    test('prefers the total line over subtotal and larger codes', () {
+      const text = 'SHOP 01001234567\nItem A 40.00\nItem B 60.50\nSubtotal 100.50\nVAT 14.07\nTotal 114.57\n12/05/2026';
+      final r = parseReceiptText(text, now: now)!;
+      expect(r.amount, '114.57');
+      expect(r.date, DateTime(2026, 5, 12));
+    });
+    test('Arabic total with Arabic digits', () {
+      final r = parseReceiptText('الإجمالي ٢٥٠٫٠٠\nشكرا', now: now);
+      expect(r, isNotNull);
+    });
+    test('falls back to the largest decimal amount', () {
+      expect(parseReceiptText('Coffee 35.00\nCake 50.00', now: now)!.amount, '50.00');
+    });
+    test('nothing readable', () {
+      expect(parseReceiptText('Thank you', now: now), isNull);
+    });
+  });
 }
