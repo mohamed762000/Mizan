@@ -19,6 +19,9 @@ definitions:
     flutter: stable
     xcode: latest
     cocoapods: default
+    # Android Lint in the current Android Gradle Plugin needs Java 21
+    # (Codemagic's default is 17; builds failed in lintVitalAnalyzeRelease).
+    java: 21
   scripts:
     - &flutter_version
       name: Show Flutter version

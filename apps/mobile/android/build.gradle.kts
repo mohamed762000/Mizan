@@ -18,6 +18,14 @@ subprojects {
 subprojects {
     project.evaluationDependsOn(":app")
 }
+// Release builds run Android Lint on every plugin too. A Lint crash inside a
+// third-party plugin (seen in image_picker_android) must not block our build;
+// Lint still runs on MIZAN's own code (:app).
+subprojects {
+    if (name != "app") {
+        tasks.matching { it.name.startsWith("lintVital") }.configureEach { enabled = false }
+    }
+}
 
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
