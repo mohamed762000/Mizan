@@ -3202,6 +3202,390 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search'**
   String get moreSearch;
+
+  /// No description provided for @advisorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial advisor'**
+  String get advisorTitle;
+
+  /// No description provided for @advisorLocalNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this page is calculated on your device from your own records.'**
+  String get advisorLocalNote;
+
+  /// No description provided for @advisorNeedData.
+  ///
+  /// In en, this message translates to:
+  /// **'Add at least {months} full months of transactions to see forecasts and the health score.'**
+  String advisorNeedData(int months);
+
+  /// No description provided for @healthTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial health score'**
+  String get healthTitle;
+
+  /// No description provided for @healthOutOf.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} / 100'**
+  String healthOutOf(int score);
+
+  /// No description provided for @healthFactorSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate: {value}%'**
+  String healthFactorSavings(int value);
+
+  /// No description provided for @healthFactorEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency cover: {value} months'**
+  String healthFactorEmergency(String value);
+
+  /// No description provided for @healthFactorDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'Debt payments: {value}% of income'**
+  String healthFactorDebt(int value);
+
+  /// No description provided for @healthFactorBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Months within budget: {value}%'**
+  String healthFactorBudget(int value);
+
+  /// No description provided for @healthPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} of {max} points'**
+  String healthPoints(int points, int max);
+
+  /// No description provided for @healthFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'How it is calculated'**
+  String get healthFormula;
+
+  /// No description provided for @healthFormulaText.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings rate (35 points): full at 20% or more. Emergency cover (30): liquid balances divided by an average essential month, full at 6 months. Debt payments (20): full at 10% of income or less, zero at 50%. Budget (15): share of months within the monthly budget, counted only when a budget exists. Based on the last full months.'**
+  String get healthFormulaText;
+
+  /// No description provided for @healthTipSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve: set a monthly budget and move a fixed amount to a goal on payday.'**
+  String get healthTipSavings;
+
+  /// No description provided for @healthTipEmergency.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve: build the emergency fund toward 3–6 months of essential spending.'**
+  String get healthTipEmergency;
+
+  /// No description provided for @healthTipDebt.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve: pay down the most expensive debt first and avoid new installments.'**
+  String get healthTipDebt;
+
+  /// No description provided for @healthTipBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'To improve: review the categories that went over budget last month.'**
+  String get healthTipBudget;
+
+  /// No description provided for @healthVsLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last month: {score}'**
+  String healthVsLast(int score);
+
+  /// No description provided for @forecastMonthEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected spending by period end'**
+  String get forecastMonthEnd;
+
+  /// No description provided for @forecastSoFar.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent so far: {amount}'**
+  String forecastSoFar(String amount);
+
+  /// No description provided for @forecastBasisHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate: spending so far plus your typical daily spending of past months for the remaining days.'**
+  String get forecastBasisHistory;
+
+  /// No description provided for @forecastBasisPace.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate based on this period\'s pace only, so it is less reliable.'**
+  String get forecastBasisPace;
+
+  /// No description provided for @forecastScenarios.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance outlook (estimates, not guaranteed)'**
+  String get forecastScenarios;
+
+  /// No description provided for @forecastMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} months'**
+  String forecastMonths(int months);
+
+  /// No description provided for @forecastOptimistic.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimistic'**
+  String get forecastOptimistic;
+
+  /// No description provided for @forecastMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Middle'**
+  String get forecastMiddle;
+
+  /// No description provided for @forecastConservative.
+  ///
+  /// In en, this message translates to:
+  /// **'Conservative'**
+  String get forecastConservative;
+
+  /// No description provided for @forecastAssumptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Assumptions: base-currency accounts only; each future month saves like your past {count} months (middle = median, optimistic and conservative = better and worse quarters). No interest, inflation, or new debts. Uncertainty grows with time.'**
+  String forecastAssumptions(int count);
+
+  /// No description provided for @forecastMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly net: {amount}'**
+  String forecastMonthly(String amount);
+
+  /// No description provided for @depletionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts running low'**
+  String get depletionTitle;
+
+  /// No description provided for @depletionDays.
+  ///
+  /// In en, this message translates to:
+  /// **'About {days} days at the last 90 days\' pace'**
+  String depletionDays(int days);
+
+  /// No description provided for @depletionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No account is shrinking at its recent pace.'**
+  String get depletionNone;
+
+  /// No description provided for @reviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart review'**
+  String get reviewTitle;
+
+  /// No description provided for @reviewDuplicate.
+  ///
+  /// In en, this message translates to:
+  /// **'Possibly recorded twice'**
+  String get reviewDuplicate;
+
+  /// No description provided for @reviewUnusual.
+  ///
+  /// In en, this message translates to:
+  /// **'Unusually large for its category'**
+  String get reviewUnusual;
+
+  /// No description provided for @reviewUncategorized.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} transactions without a category'**
+  String reviewUncategorized(int count);
+
+  /// No description provided for @reviewNothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review.'**
+  String get reviewNothing;
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions only. Nothing changes unless you edit it.'**
+  String get reviewHint;
+
+  /// No description provided for @spikesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher spending than usual'**
+  String get spikesTitle;
+
+  /// No description provided for @spikesLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{category}: {now} (usual {avg})'**
+  String spikesLine(String category, String now, String avg);
+
+  /// No description provided for @aiTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the AI assistant'**
+  String get aiTitle;
+
+  /// No description provided for @aiOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off. Turn it on to ask questions. Nothing is sent until you approve each question.'**
+  String get aiOff;
+
+  /// No description provided for @aiEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the AI assistant'**
+  String get aiEnable;
+
+  /// No description provided for @aiPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'When you ask, your question and the summary numbers shown in the preview are sent to MIZAN\'s server and then to the AI provider (Anthropic), which does not use API data to train its models. Account names, card numbers, receipts and messages are never sent.'**
+  String get aiPrivacy;
+
+  /// No description provided for @aiQuestionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Why did my spending rise this month?'**
+  String get aiQuestionHint;
+
+  /// No description provided for @aiPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview what will be sent'**
+  String get aiPreview;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiSend;
+
+  /// No description provided for @aiAnswerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'AI answer. It explains your numbers; it does not change anything. Check important decisions yourself.'**
+  String get aiAnswerNote;
+
+  /// No description provided for @aiLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} questions left today'**
+  String aiLeft(int count);
+
+  /// No description provided for @aiNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI assistant is not set up on the server yet.'**
+  String get aiNotConfigured;
+
+  /// No description provided for @aiOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again later.'**
+  String get aiOffline;
+
+  /// No description provided for @aiDailyLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s limit of 20 questions is used up.'**
+  String get aiDailyLimit;
+
+  /// No description provided for @aiBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant is busy. Try again in a minute.'**
+  String get aiBusy;
+
+  /// No description provided for @aiRefused.
+  ///
+  /// In en, this message translates to:
+  /// **'The assistant could not answer this question.'**
+  String get aiRefused;
+
+  /// No description provided for @aiFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get aiFailed;
+
+  /// No description provided for @zakatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get zakatTitle;
+
+  /// No description provided for @zakatPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat calculation is waiting for review by a qualified sharia authority. MIZAN will not calculate zakat until a documented, reviewed method is approved.'**
+  String get zakatPending;
+
+  /// No description provided for @zakatAssetsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recorded money (information only)'**
+  String get zakatAssetsTitle;
+
+  /// No description provided for @zakatAssetsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a total of your account balances, not a zakat amount. Ask a qualified scholar about what is due.'**
+  String get zakatAssetsHint;
+
+  /// No description provided for @zakatRecordPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Record zakat paid'**
+  String get zakatRecordPaid;
+
+  /// No description provided for @zakatPaidHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat paid'**
+  String get zakatPaidHistory;
+
+  /// No description provided for @zakatNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No zakat payments recorded.'**
+  String get zakatNone;
+
+  /// No description provided for @voiceCloudTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use online speech recognition?'**
+  String get voiceCloudTitle;
+
+  /// No description provided for @voiceCloudBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On-device recognition is not available here. Your phone\'s speech service (Google or Apple) may send your voice to its servers to turn it into text. MIZAN does not receive or keep the audio.'**
+  String get voiceCloudBody;
+
+  /// No description provided for @voiceCloudAllow.
+  ///
+  /// In en, this message translates to:
+  /// **'Allow'**
+  String get voiceCloudAllow;
 }
 
 class _AppLocalizationsDelegate

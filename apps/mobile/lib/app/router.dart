@@ -30,6 +30,8 @@ import '../features/shell/app_shell.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/import/import_screen.dart';
 import '../features/import/reconcile_screen.dart';
+import '../features/advisor/advisor_screen.dart';
+import '../features/zakat/zakat_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/search/search_screen.dart';
 import 'background_jobs.dart';
@@ -56,6 +58,8 @@ abstract final class Routes {
   static const reports = '/more/reports';
   static const import = '/more/import';
   static const reconcile = '/more/reconcile';
+  static const advisor = '/more/advisor';
+  static const zakat = '/more/zakat';
   static String newTx(TxKind kind) => '/tx/new/${kind.name}';
   static String soon(Feature feature) => '/soon/${feature.name}';
 }
@@ -78,35 +82,49 @@ final routerProvider = Provider<GoRouter>((ref) {
       if (!ref.read(lockProvider)) {
         return location == Routes.lock ? null : Routes.lock;
       }
-      if (location == Routes.onboarding || location == Routes.lock) return Routes.home;
+      if (location == Routes.onboarding || location == Routes.lock) {
+        return Routes.home;
+      }
       return null;
     },
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
-      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(
+        path: Routes.onboarding,
+        builder: (_, _) => const OnboardingScreen(),
+      ),
       GoRoute(path: Routes.lock, builder: (_, _) => const LockScreen()),
       GoRoute(
         path: '/soon/:feature',
-        builder: (_, state) =>
-            ComingSoonScreen(feature: Feature.values.asNameMap()[state.pathParameters['feature']] ?? Feature.generic),
+        builder: (_, state) => ComingSoonScreen(
+          feature:
+              Feature.values.asNameMap()[state.pathParameters['feature']] ??
+              Feature.generic,
+        ),
       ),
-      GoRoute(path: Routes.notifications, builder: (_, _) => const NotificationsScreen()),
+      GoRoute(
+        path: Routes.notifications,
+        builder: (_, _) => const NotificationsScreen(),
+      ),
       GoRoute(path: Routes.search, builder: (_, _) => const SearchScreen()),
       GoRoute(
         path: '/tx/new/:kind',
-        builder: (_, state) =>
-            TransactionEditorScreen(
-          kind: TxKind.values.asNameMap()[state.pathParameters['kind']] ?? TxKind.expense,
+        builder: (_, state) => TransactionEditorScreen(
+          kind:
+              TxKind.values.asNameMap()[state.pathParameters['kind']] ??
+              TxKind.expense,
           prefill: state.extra is TxPrefill ? state.extra! as TxPrefill : null,
         ),
       ),
       GoRoute(
         path: '/tx/:id',
-        builder: (_, state) => TransactionDetailsScreen(id: state.pathParameters['id']!),
+        builder: (_, state) =>
+            TransactionDetailsScreen(id: state.pathParameters['id']!),
         routes: [
           GoRoute(
             path: 'edit',
-            builder: (_, state) => TransactionEditorScreen(editId: state.pathParameters['id']),
+            builder: (_, state) =>
+                TransactionEditorScreen(editId: state.pathParameters['id']),
           ),
         ],
       ),
@@ -114,10 +132,20 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _, shell) => BackgroundJobs(child: AppShell(shell: shell)),
         branches: [
           StatefulShellBranch(
-            routes: [GoRoute(path: Routes.home, builder: (_, _) => const DashboardScreen())],
+            routes: [
+              GoRoute(
+                path: Routes.home,
+                builder: (_, _) => const DashboardScreen(),
+              ),
+            ],
           ),
           StatefulShellBranch(
-            routes: [GoRoute(path: Routes.transactions, builder: (_, _) => const TransactionsScreen())],
+            routes: [
+              GoRoute(
+                path: Routes.transactions,
+                builder: (_, _) => const TransactionsScreen(),
+              ),
+            ],
           ),
           StatefulShellBranch(
             routes: [
@@ -125,18 +153,37 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: Routes.budgets,
                 builder: (_, _) => const BudgetsScreen(),
                 routes: [
-                  GoRoute(path: 'goals', builder: (_, _) => const GoalsScreen()),
-                  GoRoute(path: 'emergency', builder: (_, _) => const EmergencyFundScreen()),
-                  GoRoute(path: 'can-buy', builder: (_, _) => const CanBuyScreen()),
+                  GoRoute(
+                    path: 'goals',
+                    builder: (_, _) => const GoalsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'emergency',
+                    builder: (_, _) => const EmergencyFundScreen(),
+                  ),
+                  GoRoute(
+                    path: 'can-buy',
+                    builder: (_, _) => const CanBuyScreen(),
+                  ),
                   GoRoute(
                     path: 'bills',
                     builder: (_, _) => const BillsScreen(),
                     routes: [
-                      GoRoute(path: ':id', builder: (_, state) => BillDetailsScreen(id: state.pathParameters['id']!)),
+                      GoRoute(
+                        path: ':id',
+                        builder: (_, state) =>
+                            BillDetailsScreen(id: state.pathParameters['id']!),
+                      ),
                     ],
                   ),
-                  GoRoute(path: 'recurring', builder: (_, _) => const RecurringScreen()),
-                  GoRoute(path: 'close', builder: (_, _) => const PeriodCloseScreen()),
+                  GoRoute(
+                    path: 'recurring',
+                    builder: (_, _) => const RecurringScreen(),
+                  ),
+                  GoRoute(
+                    path: 'close',
+                    builder: (_, _) => const PeriodCloseScreen(),
+                  ),
                 ],
               ),
             ],
@@ -150,7 +197,11 @@ final routerProvider = Provider<GoRouter>((ref) {
                   initialTab: state.uri.queryParameters['tab'] == '1' ? 1 : 0,
                 ),
                 routes: [
-                  GoRoute(path: ':id', builder: (_, state) => DebtDetailsScreen(id: state.pathParameters['id']!)),
+                  GoRoute(
+                    path: ':id',
+                    builder: (_, state) =>
+                        DebtDetailsScreen(id: state.pathParameters['id']!),
+                  ),
                 ],
               ),
             ],
@@ -167,19 +218,56 @@ final routerProvider = Provider<GoRouter>((ref) {
                     routes: [
                       GoRoute(
                         path: ':id',
-                        builder: (_, state) => AccountDetailsScreen(id: state.pathParameters['id']!),
+                        builder: (_, state) => AccountDetailsScreen(
+                          id: state.pathParameters['id']!,
+                        ),
                       ),
                     ],
                   ),
-                  GoRoute(path: 'categories', builder: (_, _) => const CategoriesScreen()),
-                  GoRoute(path: 'trash', builder: (_, _) => const TrashScreen()),
-                  GoRoute(path: 'activity', builder: (_, _) => const ActivityScreen()),
-                  GoRoute(path: 'rates', builder: (_, _) => const RatesScreen()),
-                  GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
-                  GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
-                  GoRoute(path: 'reports', builder: (_, _) => const ReportsScreen()),
-                  GoRoute(path: 'import', builder: (_, _) => const ImportScreen()),
-                  GoRoute(path: 'reconcile', builder: (_, _) => const ReconcileScreen()),
+                  GoRoute(
+                    path: 'categories',
+                    builder: (_, _) => const CategoriesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'trash',
+                    builder: (_, _) => const TrashScreen(),
+                  ),
+                  GoRoute(
+                    path: 'activity',
+                    builder: (_, _) => const ActivityScreen(),
+                  ),
+                  GoRoute(
+                    path: 'rates',
+                    builder: (_, _) => const RatesScreen(),
+                  ),
+                  GoRoute(
+                    path: 'settings',
+                    builder: (_, _) => const SettingsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'about',
+                    builder: (_, _) => const AboutScreen(),
+                  ),
+                  GoRoute(
+                    path: 'reports',
+                    builder: (_, _) => const ReportsScreen(),
+                  ),
+                  GoRoute(
+                    path: 'import',
+                    builder: (_, _) => const ImportScreen(),
+                  ),
+                  GoRoute(
+                    path: 'reconcile',
+                    builder: (_, _) => const ReconcileScreen(),
+                  ),
+                  GoRoute(
+                    path: 'advisor',
+                    builder: (_, _) => const AdvisorScreen(),
+                  ),
+                  GoRoute(
+                    path: 'zakat',
+                    builder: (_, _) => const ZakatScreen(),
+                  ),
                 ],
               ),
             ],

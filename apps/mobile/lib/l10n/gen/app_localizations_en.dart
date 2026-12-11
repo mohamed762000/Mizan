@@ -1721,4 +1721,244 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreSearch => 'Search';
+
+  @override
+  String get advisorTitle => 'Financial advisor';
+
+  @override
+  String get advisorLocalNote =>
+      'Everything on this page is calculated on your device from your own records.';
+
+  @override
+  String advisorNeedData(int months) {
+    return 'Add at least $months full months of transactions to see forecasts and the health score.';
+  }
+
+  @override
+  String get healthTitle => 'Financial health score';
+
+  @override
+  String healthOutOf(int score) {
+    return '$score / 100';
+  }
+
+  @override
+  String healthFactorSavings(int value) {
+    return 'Savings rate: $value%';
+  }
+
+  @override
+  String healthFactorEmergency(String value) {
+    return 'Emergency cover: $value months';
+  }
+
+  @override
+  String healthFactorDebt(int value) {
+    return 'Debt payments: $value% of income';
+  }
+
+  @override
+  String healthFactorBudget(int value) {
+    return 'Months within budget: $value%';
+  }
+
+  @override
+  String healthPoints(int points, int max) {
+    return '$points of $max points';
+  }
+
+  @override
+  String get healthFormula => 'How it is calculated';
+
+  @override
+  String get healthFormulaText =>
+      'Savings rate (35 points): full at 20% or more. Emergency cover (30): liquid balances divided by an average essential month, full at 6 months. Debt payments (20): full at 10% of income or less, zero at 50%. Budget (15): share of months within the monthly budget, counted only when a budget exists. Based on the last full months.';
+
+  @override
+  String get healthTipSavings =>
+      'To improve: set a monthly budget and move a fixed amount to a goal on payday.';
+
+  @override
+  String get healthTipEmergency =>
+      'To improve: build the emergency fund toward 3–6 months of essential spending.';
+
+  @override
+  String get healthTipDebt =>
+      'To improve: pay down the most expensive debt first and avoid new installments.';
+
+  @override
+  String get healthTipBudget =>
+      'To improve: review the categories that went over budget last month.';
+
+  @override
+  String healthVsLast(int score) {
+    return 'Last month: $score';
+  }
+
+  @override
+  String get forecastMonthEnd => 'Expected spending by period end';
+
+  @override
+  String forecastSoFar(String amount) {
+    return 'Spent so far: $amount';
+  }
+
+  @override
+  String get forecastBasisHistory =>
+      'Estimate: spending so far plus your typical daily spending of past months for the remaining days.';
+
+  @override
+  String get forecastBasisPace =>
+      'Estimate based on this period\'s pace only, so it is less reliable.';
+
+  @override
+  String get forecastScenarios => 'Balance outlook (estimates, not guaranteed)';
+
+  @override
+  String forecastMonths(int months) {
+    return '$months months';
+  }
+
+  @override
+  String get forecastOptimistic => 'Optimistic';
+
+  @override
+  String get forecastMiddle => 'Middle';
+
+  @override
+  String get forecastConservative => 'Conservative';
+
+  @override
+  String forecastAssumptions(int count) {
+    return 'Assumptions: base-currency accounts only; each future month saves like your past $count months (middle = median, optimistic and conservative = better and worse quarters). No interest, inflation, or new debts. Uncertainty grows with time.';
+  }
+
+  @override
+  String forecastMonthly(String amount) {
+    return 'Monthly net: $amount';
+  }
+
+  @override
+  String get depletionTitle => 'Accounts running low';
+
+  @override
+  String depletionDays(int days) {
+    return 'About $days days at the last 90 days\' pace';
+  }
+
+  @override
+  String get depletionNone => 'No account is shrinking at its recent pace.';
+
+  @override
+  String get reviewTitle => 'Smart review';
+
+  @override
+  String get reviewDuplicate => 'Possibly recorded twice';
+
+  @override
+  String get reviewUnusual => 'Unusually large for its category';
+
+  @override
+  String reviewUncategorized(int count) {
+    return '$count transactions without a category';
+  }
+
+  @override
+  String get reviewNothing => 'Nothing to review.';
+
+  @override
+  String get reviewHint =>
+      'Suggestions only. Nothing changes unless you edit it.';
+
+  @override
+  String get spikesTitle => 'Higher spending than usual';
+
+  @override
+  String spikesLine(String category, String now, String avg) {
+    return '$category: $now (usual $avg)';
+  }
+
+  @override
+  String get aiTitle => 'Ask the AI assistant';
+
+  @override
+  String get aiOff =>
+      'Off. Turn it on to ask questions. Nothing is sent until you approve each question.';
+
+  @override
+  String get aiEnable => 'Use the AI assistant';
+
+  @override
+  String get aiPrivacy =>
+      'When you ask, your question and the summary numbers shown in the preview are sent to MIZAN\'s server and then to the AI provider (Anthropic), which does not use API data to train its models. Account names, card numbers, receipts and messages are never sent.';
+
+  @override
+  String get aiQuestionHint => 'e.g. Why did my spending rise this month?';
+
+  @override
+  String get aiPreview => 'Preview what will be sent';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiAnswerNote =>
+      'AI answer. It explains your numbers; it does not change anything. Check important decisions yourself.';
+
+  @override
+  String aiLeft(int count) {
+    return '$count questions left today';
+  }
+
+  @override
+  String get aiNotConfigured =>
+      'The AI assistant is not set up on the server yet.';
+
+  @override
+  String get aiOffline => 'No connection. Try again later.';
+
+  @override
+  String get aiDailyLimit => 'Today\'s limit of 20 questions is used up.';
+
+  @override
+  String get aiBusy => 'The assistant is busy. Try again in a minute.';
+
+  @override
+  String get aiRefused => 'The assistant could not answer this question.';
+
+  @override
+  String get aiFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get zakatTitle => 'Zakat';
+
+  @override
+  String get zakatPending =>
+      'Zakat calculation is waiting for review by a qualified sharia authority. MIZAN will not calculate zakat until a documented, reviewed method is approved.';
+
+  @override
+  String get zakatAssetsTitle => 'Your recorded money (information only)';
+
+  @override
+  String get zakatAssetsHint =>
+      'This is a total of your account balances, not a zakat amount. Ask a qualified scholar about what is due.';
+
+  @override
+  String get zakatRecordPaid => 'Record zakat paid';
+
+  @override
+  String get zakatPaidHistory => 'Zakat paid';
+
+  @override
+  String get zakatNone => 'No zakat payments recorded.';
+
+  @override
+  String get voiceCloudTitle => 'Use online speech recognition?';
+
+  @override
+  String get voiceCloudBody =>
+      'On-device recognition is not available here. Your phone\'s speech service (Google or Apple) may send your voice to its servers to turn it into text. MIZAN does not receive or keep the audio.';
+
+  @override
+  String get voiceCloudAllow => 'Allow';
 }

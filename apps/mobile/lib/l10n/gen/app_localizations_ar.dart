@@ -1710,4 +1710,242 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moreSearch => 'البحث';
+
+  @override
+  String get advisorTitle => 'المستشار المالي';
+
+  @override
+  String get advisorLocalNote =>
+      'كل ما في هذه الصفحة محسوب على جهازك من سجلاتك فقط.';
+
+  @override
+  String advisorNeedData(int months) {
+    return 'أضف عمليات $months شهور كاملة على الأقل لعرض التوقعات ومؤشر الصحة المالية.';
+  }
+
+  @override
+  String get healthTitle => 'مؤشر الصحة المالية';
+
+  @override
+  String healthOutOf(int score) {
+    return '$score من 100';
+  }
+
+  @override
+  String healthFactorSavings(int value) {
+    return 'نسبة الادخار: $value%';
+  }
+
+  @override
+  String healthFactorEmergency(String value) {
+    return 'تغطية الطوارئ: $value شهر';
+  }
+
+  @override
+  String healthFactorDebt(int value) {
+    return 'أقساط الديون: $value% من الدخل';
+  }
+
+  @override
+  String healthFactorBudget(int value) {
+    return 'شهور داخل الميزانية: $value%';
+  }
+
+  @override
+  String healthPoints(int points, int max) {
+    return '$points من $max نقطة';
+  }
+
+  @override
+  String get healthFormula => 'طريقة الحساب';
+
+  @override
+  String get healthFormulaText =>
+      'نسبة الادخار (35 نقطة): كاملة عند 20% أو أكثر. تغطية الطوارئ (30): الأرصدة السائلة مقسومة على متوسط شهر من المصروفات الأساسية، كاملة عند 6 شهور. أقساط الديون (20): كاملة عند 10% من الدخل أو أقل، وصفر عند 50%. الميزانية (15): نسبة الشهور داخل الميزانية الشهرية، وتُحسب فقط عند وجود ميزانية. على أساس آخر الشهور الكاملة.';
+
+  @override
+  String get healthTipSavings =>
+      'للتحسين: ضع ميزانية شهرية وحوّل مبلغاً ثابتاً لهدف ادخار يوم القبض.';
+
+  @override
+  String get healthTipEmergency =>
+      'للتحسين: كوّن صندوق الطوارئ حتى يغطي 3 إلى 6 شهور من المصروفات الأساسية.';
+
+  @override
+  String get healthTipDebt =>
+      'للتحسين: سدّد الدين الأعلى تكلفة أولاً وتجنب أقساطاً جديدة.';
+
+  @override
+  String get healthTipBudget =>
+      'للتحسين: راجع التصنيفات التي تجاوزت الميزانية الشهر الماضي.';
+
+  @override
+  String healthVsLast(int score) {
+    return 'الشهر السابق: $score';
+  }
+
+  @override
+  String get forecastMonthEnd => 'المصروفات المتوقعة حتى نهاية الفترة';
+
+  @override
+  String forecastSoFar(String amount) {
+    return 'المصروف حتى الآن: $amount';
+  }
+
+  @override
+  String get forecastBasisHistory =>
+      'تقدير: المصروف حتى الآن مضافاً إليه متوسط إنفاقك اليومي المعتاد في الشهور السابقة للأيام المتبقية.';
+
+  @override
+  String get forecastBasisPace =>
+      'تقدير مبني على وتيرة هذه الفترة فقط، لذا دقته أقل.';
+
+  @override
+  String get forecastScenarios => 'توقع الرصيد (تقديرات وليست أرصدة مؤكدة)';
+
+  @override
+  String forecastMonths(int months) {
+    return '$months شهر';
+  }
+
+  @override
+  String get forecastOptimistic => 'متفائل';
+
+  @override
+  String get forecastMiddle => 'متوسط';
+
+  @override
+  String get forecastConservative => 'متحفظ';
+
+  @override
+  String forecastAssumptions(int count) {
+    return 'الافتراضات: حسابات العملة الأساسية فقط؛ كل شهر قادم يدّخر مثل آخر $count شهور (المتوسط = الوسيط، والمتفائل والمتحفظ = الربع الأفضل والأسوأ). بدون فوائد أو تضخم أو ديون جديدة. عدم اليقين يزيد مع الوقت.';
+  }
+
+  @override
+  String forecastMonthly(String amount) {
+    return 'الصافي الشهري: $amount';
+  }
+
+  @override
+  String get depletionTitle => 'حسابات قد ينفد رصيدها';
+
+  @override
+  String depletionDays(int days) {
+    return 'حوالي $days يوماً بوتيرة آخر 90 يوماً';
+  }
+
+  @override
+  String get depletionNone => 'لا يوجد حساب يتناقص بوتيرته الأخيرة.';
+
+  @override
+  String get reviewTitle => 'المراجعة الذكية';
+
+  @override
+  String get reviewDuplicate => 'ربما مسجلة مرتين';
+
+  @override
+  String get reviewUnusual => 'مبلغ كبير بشكل غير معتاد لتصنيفه';
+
+  @override
+  String reviewUncategorized(int count) {
+    return '$count عمليات بدون تصنيف';
+  }
+
+  @override
+  String get reviewNothing => 'لا يوجد ما يحتاج مراجعة.';
+
+  @override
+  String get reviewHint => 'اقتراحات فقط. لا يتغير شيء إلا إذا عدّلته بنفسك.';
+
+  @override
+  String get spikesTitle => 'إنفاق أعلى من المعتاد';
+
+  @override
+  String spikesLine(String category, String now, String avg) {
+    return '$category: $now (المعتاد $avg)';
+  }
+
+  @override
+  String get aiTitle => 'اسأل المساعد الذكي';
+
+  @override
+  String get aiOff =>
+      'متوقف. فعّله لطرح الأسئلة. لا يُرسل شيء حتى توافق على كل سؤال.';
+
+  @override
+  String get aiEnable => 'استخدام المساعد الذكي';
+
+  @override
+  String get aiPrivacy =>
+      'عند السؤال يُرسل سؤالك والأرقام الإجمالية الظاهرة في المعاينة إلى خادم ميزان ثم إلى مزود الذكاء الاصطناعي (Anthropic) الذي لا يستخدم بيانات الـ API لتدريب نماذجه. لا تُرسل أسماء الحسابات أو أرقام البطاقات أو الفواتير أو الرسائل أبداً.';
+
+  @override
+  String get aiQuestionHint => 'مثال: ليه مصروفي زاد الشهر ده؟';
+
+  @override
+  String get aiPreview => 'معاينة ما سيُرسل';
+
+  @override
+  String get aiSend => 'إرسال';
+
+  @override
+  String get aiAnswerNote =>
+      'إجابة الذكاء الاصطناعي. تشرح أرقامك ولا تغيّر شيئاً. راجع القرارات المهمة بنفسك.';
+
+  @override
+  String aiLeft(int count) {
+    return 'متبقي $count أسئلة اليوم';
+  }
+
+  @override
+  String get aiNotConfigured => 'المساعد الذكي غير مُعد على الخادم بعد.';
+
+  @override
+  String get aiOffline => 'لا يوجد اتصال. حاول لاحقاً.';
+
+  @override
+  String get aiDailyLimit => 'تم استهلاك حد اليوم وهو 20 سؤالاً.';
+
+  @override
+  String get aiBusy => 'المساعد مشغول. حاول بعد دقيقة.';
+
+  @override
+  String get aiRefused => 'لم يتمكن المساعد من الإجابة على هذا السؤال.';
+
+  @override
+  String get aiFailed => 'حدث خطأ. حاول مرة أخرى.';
+
+  @override
+  String get zakatTitle => 'الزكاة';
+
+  @override
+  String get zakatPending =>
+      'حساب الزكاة في انتظار مراجعة جهة شرعية مختصة. لن يحسب ميزان الزكاة حتى يُعتمد منهج موثق ومراجَع.';
+
+  @override
+  String get zakatAssetsTitle => 'أموالك المسجلة (للعلم فقط)';
+
+  @override
+  String get zakatAssetsHint =>
+      'هذا مجموع أرصدة حساباتك وليس مبلغ زكاة. اسأل عالماً مختصاً عما يجب عليك.';
+
+  @override
+  String get zakatRecordPaid => 'تسجيل زكاة مدفوعة';
+
+  @override
+  String get zakatPaidHistory => 'الزكاة المدفوعة';
+
+  @override
+  String get zakatNone => 'لا توجد مدفوعات زكاة مسجلة.';
+
+  @override
+  String get voiceCloudTitle => 'استخدام التعرف على الكلام عبر الإنترنت؟';
+
+  @override
+  String get voiceCloudBody =>
+      'التعرف على الجهاز غير متاح هنا. خدمة الكلام في هاتفك (Google أو Apple) قد ترسل صوتك إلى خوادمها لتحويله إلى نص. ميزان لا يستلم الصوت ولا يحتفظ به.';
+
+  @override
+  String get voiceCloudAllow => 'سماح';
 }

@@ -15,10 +15,18 @@ import '../../design/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../transactions/transaction_editor_screen.dart';
 
+const voiceCloudKey = 'voice.cloud_ok';
+
 /// Turns a parsed entry into editor values. The user reviews them before
 /// anything is saved (PRD §15: no automatic recording).
-TxPrefill prefillFrom(ParsedEntry e, List<Category> categories, {String? origin}) {
-  final cat = e.categoryKey == null ? null : categories.where((c) => c.systemKey == e.categoryKey).firstOrNull;
+TxPrefill prefillFrom(
+  ParsedEntry e,
+  List<Category> categories, {
+  String? origin,
+}) {
+  final cat = e.categoryKey == null
+      ? null
+      : categories.where((c) => c.systemKey == e.categoryKey).firstOrNull;
   return TxPrefill(
     amount: e.amount,
     currencyCode: e.currencyCode,
@@ -31,11 +39,11 @@ TxPrefill prefillFrom(ParsedEntry e, List<Category> categories, {String? origin}
 }
 
 Future<void> showSmartEntry(BuildContext context) => showModalBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      builder: (_) => const SmartEntrySheet(),
-    );
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => const SmartEntrySheet(),
+);
 
 class SmartEntrySheet extends ConsumerStatefulWidget {
   const SmartEntrySheet({super.key});
@@ -48,6 +56,8 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
   final _text = TextEditingController();
   final _speech = SpeechToText();
   bool _listening = false;
+  bool _onDevice = true;
+  bool _heard = false;
   bool _busy = false;
   String? _message;
 
@@ -68,8 +78,15 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
 
   void _continue() {
     final l = AppLocalizations.of(context);
-    final accounts = {for (final a in ref.read(accountsProvider).value ?? const <Account>[]) a.name: a.id};
-    final entry = parseNaturalEntry(_text.text, now: DateTime.now(), accounts: accounts);
+    final accounts = {
+      for (final a in ref.read(accountsProvider).value ?? const <Account>[])
+        a.name: a.id,
+    };
+    final entry = parseNaturalEntry(
+      _text.text,
+      now: DateTime.now(),
+      accounts: accounts,
+    );
     if (entry.amount == null) return setState(() => _message = l.smartNothing);
     _open(entry, 'quick');
   }
@@ -81,28 +98,86 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
       return setState(() => _listening = false);
     }
     try {
-      final ok = await _speech.initialize(onStatus: (s) {
-        if (mounted && (s == 'done' || s == 'notListening')) setState(() => _listening = false);
-      });
+      final ok = await _speech.initialize(
+        onStatus: (s) {
+          if (mounted && (s == 'done' || s == 'notListening')) {
+            setState(() => _listening = false);
+          }
+        },
+        onError: (e) => _speechError(),
+      );
       if (!mounted) return;
       if (!ok) return setState(() => _message = l.smartVoiceUnavailable);
-      final lang = Localizations.localeOf(context).languageCode;
-      setState(() {
-        _listening = true;
-        _message = null;
-      });
-      await _speech.listen(
-        onResult: (r) {
-          if (mounted) setState(() => _text.text = r.recognizedWords);
-        },
-        listenOptions: SpeechListenOptions(
-          onDevice: false,
-          partialResults: true,
-          localeId: lang == 'ar' ? 'ar_EG' : 'en_US',
-          listenFor: const Duration(seconds: 20),
-          pauseFor: const Duration(seconds: 3),
-        ),
-      );
+      await _listen(onDevice: true);
+    } catch (e) {
+      debugPrint('MIZAN voice: $e');
+      await _speechError();
+    }
+  }
+
+  /// D9: recognition runs on the device first. Only if that is not
+  /// available, and only after the person agrees once, MIZAN lets the
+  /// phone's own speech service (which may work online) do it.
+  Future<void> _listen({required bool onDevice}) async {
+    _onDevice = onDevice;
+    _heard = false;
+    final lang = Localizations.localeOf(context).languageCode;
+    setState(() {
+      _listening = true;
+      _message = null;
+    });
+    await _speech.listen(
+      onResult: (r) {
+        _heard = true;
+        if (mounted) setState(() => _text.text = r.recognizedWords);
+      },
+      listenOptions: SpeechListenOptions(
+        onDevice: onDevice,
+        partialResults: true,
+        localeId: lang == 'ar' ? 'ar_EG' : 'en_US',
+        listenFor: const Duration(seconds: 20),
+        pauseFor: const Duration(seconds: 3),
+      ),
+    );
+  }
+
+  Future<void> _speechError() async {
+    if (!mounted) return;
+    final l = AppLocalizations.of(context);
+    setState(() => _listening = false);
+    if (!_onDevice || _heard) {
+      return setState(() => _message = l.smartVoiceUnavailable);
+    }
+    _onDevice = false;
+    final settings = ref.read(servicesProvider).settings;
+    var allowed = (await settings.readAll())[voiceCloudKey] == 'true';
+    if (!mounted) return;
+    if (!allowed) {
+      allowed =
+          await showDialog<bool>(
+            context: context,
+            builder: (d) => AlertDialog(
+              title: Text(l.voiceCloudTitle),
+              content: Text(l.voiceCloudBody),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(d, false),
+                  child: Text(l.commonCancel),
+                ),
+                FilledButton(
+                  onPressed: () => Navigator.pop(d, true),
+                  child: Text(l.voiceCloudAllow),
+                ),
+              ],
+            ),
+          ) ??
+          false;
+      if (!allowed || !mounted) return;
+      await settings.write(voiceCloudKey, 'true');
+      if (!mounted) return;
+    }
+    try {
+      await _listen(onDevice: false);
     } catch (e) {
       debugPrint('MIZAN voice: $e');
       if (mounted) setState(() => _message = l.smartVoiceUnavailable);
@@ -122,7 +197,9 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
       case SmsSuggestion(:final entry, :final cardLast4):
         final accounts = ref.read(accountsProvider).value ?? const <Account>[];
         // Suggest the account whose name mentions the card's last digits.
-        final match = cardLast4 == null ? null : accounts.where((a) => a.name.contains(cardLast4)).firstOrNull;
+        final match = cardLast4 == null
+            ? null
+            : accounts.where((a) => a.name.contains(cardLast4)).firstOrNull;
         _open(
           ParsedEntry(
             kind: entry.kind,
@@ -146,9 +223,15 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
     });
     final recognizer = TextRecognizer();
     try {
-      final photo = await ImagePicker().pickImage(source: source, maxWidth: 2000, requestFullMetadata: false);
+      final photo = await ImagePicker().pickImage(
+        source: source,
+        maxWidth: 2000,
+        requestFullMetadata: false,
+      );
       if (photo == null) return;
-      final result = await recognizer.processImage(InputImage.fromFilePath(photo.path));
+      final result = await recognizer.processImage(
+        InputImage.fromFilePath(photo.path),
+      );
       final entry = parseReceiptText(result.text, now: DateTime.now());
       if (!mounted) return;
       if (entry == null) return setState(() => _message = l.smartScanFailed);
@@ -166,7 +249,12 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     return Padding(
-      padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, MediaQuery.viewInsetsOf(context).bottom + Space.lg),
+      padding: EdgeInsets.fromLTRB(
+        Space.lg,
+        0,
+        Space.lg,
+        MediaQuery.viewInsetsOf(context).bottom + Space.lg,
+      ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -185,19 +273,32 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
               hintText: l.smartHint,
               suffixIcon: IconButton(
                 tooltip: l.smartVoice,
-                icon: Icon(_listening ? Icons.stop_circle_rounded : Icons.mic_rounded),
+                icon: Icon(
+                  _listening ? Icons.stop_circle_rounded : Icons.mic_rounded,
+                ),
                 onPressed: _voice,
               ),
             ),
           ),
-          if (_listening) Padding(padding: const EdgeInsets.only(top: Space.xs), child: Text(l.smartListening)),
+          if (_listening)
+            Padding(
+              padding: const EdgeInsets.only(top: Space.xs),
+              child: Text(l.smartListening),
+            ),
           if (_message != null)
             Padding(
               padding: const EdgeInsets.only(top: Space.xs),
-              child: Text(_message!, style: TextStyle(color: Theme.of(context).colorScheme.error)),
+              child: Text(
+                _message!,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
             ),
           const SizedBox(height: Space.sm),
-          FilledButton(key: const ValueKey('smart-continue'), onPressed: _continue, child: Text(l.smartContinue)),
+          FilledButton(
+            key: const ValueKey('smart-continue'),
+            onPressed: _continue,
+            child: Text(l.smartContinue),
+          ),
           const Divider(height: Space.xl),
           ListTile(
             leading: const Icon(Icons.sms_rounded),
@@ -207,7 +308,11 @@ class _SmartEntrySheetState extends ConsumerState<SmartEntrySheet> {
           ),
           ListTile(
             leading: _busy
-                ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2))
+                ? const SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
                 : const Icon(Icons.receipt_long_rounded),
             title: Text(l.smartScan),
             subtitle: Text(l.smartScanHint),
