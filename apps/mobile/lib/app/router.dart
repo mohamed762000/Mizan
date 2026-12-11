@@ -32,6 +32,9 @@ import '../features/import/import_screen.dart';
 import '../features/import/reconcile_screen.dart';
 import '../features/advisor/advisor_screen.dart';
 import '../features/zakat/zakat_screen.dart';
+import '../features/backup/backup_screen.dart';
+import '../features/help/help_screen.dart';
+import '../features/sync/sync_screen.dart';
 import '../features/reports/reports_screen.dart';
 import '../features/search/search_screen.dart';
 import 'background_jobs.dart';
@@ -60,6 +63,9 @@ abstract final class Routes {
   static const reconcile = '/more/reconcile';
   static const advisor = '/more/advisor';
   static const zakat = '/more/zakat';
+  static const backup = '/more/backup';
+  static const devices = '/more/devices';
+  static const help = '/more/help';
   static String newTx(TxKind kind) => '/tx/new/${kind.name}';
   static String soon(Feature feature) => '/soon/${feature.name}';
 }
@@ -268,6 +274,9 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'zakat',
                     builder: (_, _) => const ZakatScreen(),
                   ),
+                  GoRoute(path: 'backup', builder: (_, _) => const BackupScreen()),
+                  GoRoute(path: 'devices', builder: (_, _) => const SyncScreen()),
+                  GoRoute(path: 'help', builder: (_, _) => const HelpScreen()),
                 ],
               ),
             ],

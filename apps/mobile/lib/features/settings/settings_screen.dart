@@ -1,8 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../app/background_jobs.dart';
 import '../../app/providers.dart';
+import '../../app/router.dart';
 import '../../design/spacing.dart';
 import '../../design/widgets.dart';
 import '../../l10n/gen/app_localizations.dart';
@@ -68,7 +70,61 @@ class SettingsScreen extends ConsumerWidget {
           SectionCard(
             icon: Icons.lock_rounded,
             title: l.settingsSecurity,
-            child: Text(settings.lockEnabled ? l.settingsLockOn : l.settingsLockOff),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(settings.lockEnabled ? l.settingsLockOn : l.settingsLockOff),
+                if (!settings.lockEnabled) EmptyHint(l.lockSetupHint),
+                if (settings.lockEnabled)
+                  Padding(
+                    padding: const EdgeInsets.only(top: Space.sm),
+                    child: DropdownButtonFormField<int>(
+                      key: const ValueKey('lock-timeout'),
+                      initialValue: settings.lockTimeoutSeconds,
+                      decoration: InputDecoration(labelText: l.lockAfter),
+                      items: [
+                        for (final sec in const [0, 30, 60, 300])
+                          DropdownMenuItem(
+                            value: sec,
+                            child: Text(sec == 0 ? l.lockImmediately : sec < 60 ? l.lockSeconds(sec) : l.lockMinutes(sec ~/ 60)),
+                          ),
+                      ],
+                      onChanged: (v) => v == null ? null : controller.setLockTimeout(v),
+                    ),
+                  ),
+                SwitchListTile(
+                  key: const ValueKey('secure-screen'),
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(l.secureScreenTitle),
+                  value: settings.secureScreen,
+                  onChanged: controller.setSecureScreen,
+                ),
+                EmptyHint(l.secureScreenHint),
+              ],
+            ),
+          ),
+          const SizedBox(height: Space.md),
+          SectionCard(
+            icon: Icons.backup_rounded,
+            title: l.settingsDataTitle,
+            child: Column(
+              children: [
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.enhanced_encryption_rounded),
+                  title: Text(l.backupTitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.backup),
+                ),
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.sync_lock_rounded),
+                  title: Text(l.syncTitle),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push(Routes.devices),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: Space.md),
           SectionCard(

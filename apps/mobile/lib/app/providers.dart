@@ -19,6 +19,8 @@ class AppSettingsState {
     required this.lockEnabled,
     required this.biometricsEnabled,
     this.monthStartDay = 1,
+    this.lockTimeoutSeconds = 60,
+    this.secureScreen = true,
   });
 
   final String languageCode;
@@ -32,6 +34,13 @@ class AppSettingsState {
   /// First day of the financial month, 1..28 (PRD §10).
   final int monthStartDay;
 
+  /// How long the app may stay in the background before it asks for the
+  /// PIN again. 0 = immediately.
+  final int lockTimeoutSeconds;
+
+  /// Android: block screenshots and hide previews (FLAG_SECURE).
+  final bool secureScreen;
+
   Locale get locale => Locale(languageCode);
 
   AppSettingsState copyWith({
@@ -43,6 +52,8 @@ class AppSettingsState {
     bool? lockEnabled,
     bool? biometricsEnabled,
     int? monthStartDay,
+    int? lockTimeoutSeconds,
+    bool? secureScreen,
   }) =>
       AppSettingsState(
         languageCode: languageCode ?? this.languageCode,
@@ -53,6 +64,8 @@ class AppSettingsState {
         lockEnabled: lockEnabled ?? this.lockEnabled,
         biometricsEnabled: biometricsEnabled ?? this.biometricsEnabled,
         monthStartDay: monthStartDay ?? this.monthStartDay,
+        lockTimeoutSeconds: lockTimeoutSeconds ?? this.lockTimeoutSeconds,
+        secureScreen: secureScreen ?? this.secureScreen,
       );
 }
 
@@ -64,6 +77,8 @@ abstract final class SettingKeys {
   static const hideBalances = 'app.hide_balances';
   static const biometrics = 'security.biometrics';
   static const monthStartDay = 'budget.month_start_day';
+  static const lockTimeout = 'security.lock_timeout';
+  static const secureScreen = 'security.secure_screen';
 }
 
 class SettingsController extends Notifier<AppSettingsState> {
@@ -86,6 +101,8 @@ class SettingsController extends Notifier<AppSettingsState> {
       lockEnabled: services.hasPin,
       biometricsEnabled: s[SettingKeys.biometrics] == 'true',
       monthStartDay: (int.tryParse(s[SettingKeys.monthStartDay] ?? '') ?? 1).clamp(1, 28),
+      lockTimeoutSeconds: int.tryParse(s[SettingKeys.lockTimeout] ?? '') ?? 60,
+      secureScreen: s[SettingKeys.secureScreen] != 'false',
     );
   }
 
@@ -109,6 +126,16 @@ class SettingsController extends Notifier<AppSettingsState> {
     final value = day.clamp(1, 28);
     state = state.copyWith(monthStartDay: value);
     await _services.settings.write(SettingKeys.monthStartDay, '$value');
+  }
+
+  Future<void> setLockTimeout(int seconds) async {
+    state = state.copyWith(lockTimeoutSeconds: seconds);
+    await _services.settings.write(SettingKeys.lockTimeout, '$seconds');
+  }
+
+  Future<void> setSecureScreen(bool on) async {
+    state = state.copyWith(secureScreen: on);
+    await _services.settings.write(SettingKeys.secureScreen, '$on');
   }
 
   Future<void> toggleHideBalances() async {

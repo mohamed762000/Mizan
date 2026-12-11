@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/router.dart';
 import '../../design/spacing.dart';
 import '../../l10n/gen/app_localizations.dart';
-import '../common/coming_soon_screen.dart';
 
 /// "More" tab (PRD §3).
 class MoreScreen extends StatelessWidget {
@@ -26,9 +25,9 @@ class MoreScreen extends StatelessWidget {
       (Icons.settings_rounded, l.moreSettings, Routes.settings),
       (Icons.history_rounded, l.moreActivity, Routes.activity),
       (Icons.delete_outline_rounded, l.moreTrash, Routes.trash),
-      (Icons.help_rounded, l.moreHelp, Routes.soon(Feature.help)),
-      (Icons.backup_rounded, l.moreBackup, Routes.soon(Feature.backup)),
-      (Icons.devices_rounded, l.moreDevices, Routes.soon(Feature.devices)),
+      (Icons.help_rounded, l.moreHelp, Routes.help),
+      (Icons.backup_rounded, l.moreBackup, Routes.backup),
+      (Icons.devices_rounded, l.moreDevices, Routes.devices),
       (Icons.info_rounded, l.moreAbout, Routes.about),
     ];
     return Scaffold(

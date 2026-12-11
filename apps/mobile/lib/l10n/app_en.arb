@@ -1168,5 +1168,174 @@
   "zakatNone": "No zakat payments recorded.",
   "voiceCloudTitle": "Use online speech recognition?",
   "voiceCloudBody": "On-device recognition is not available here. Your phone's speech service (Google or Apple) may send your voice to its servers to turn it into text. MIZAN does not receive or keep the audio.",
-  "voiceCloudAllow": "Allow"
+  "voiceCloudAllow": "Allow",
+  "lockAfter": "Lock again after",
+  "lockImmediately": "Immediately",
+  "lockSeconds": "{seconds} seconds",
+  "@lockSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "lockMinutes": "{minutes} minutes",
+  "@lockMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "secureScreenTitle": "Block screenshots",
+  "secureScreenHint": "Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.",
+  "lockSetupHint": "Set a PIN from the setup screens to turn on the app lock.",
+  "settingsDataTitle": "Backup and devices",
+  "backupTitle": "Encrypted backup",
+  "backupIntro": "A backup file holds all your records, encrypted with a password you choose. Keep the file anywhere (Drive, email, computer): without the password nobody can read it.",
+  "backupPasswordWarning": "MIZAN cannot recover a forgotten backup password. The recovery key does not open backups.",
+  "backupCreate": "Create backup file",
+  "backupRestore": "Restore from a file",
+  "backupPassword": "Backup password",
+  "backupPasswordAgain": "Repeat the password",
+  "backupPasswordShort": "Use at least {min} characters.",
+  "@backupPasswordShort": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "backupPasswordMismatch": "The passwords do not match.",
+  "backupWorking": "Encrypting…",
+  "backupReady": "Backup created. Choose where to save it.",
+  "backupShareText": "MIZAN encrypted backup",
+  "backupRestoreWarning": "Restoring replaces all records on this device with the ones in the file. This cannot be undone.",
+  "backupRestoreConfirm": "Replace my data",
+  "backupRestored": "Backup restored.",
+  "backupWrongPassword": "Wrong password, or the file was changed.",
+  "backupBadFile": "This is not a MIZAN backup file.",
+  "backupNewer": "This backup was made by a newer version of MIZAN. Update the app first.",
+  "backupLast": "Last backup: {date}",
+  "@backupLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "backupNever": "No backup yet.",
+  "backupRemind": "Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.",
+  "syncTitle": "Sync and devices",
+  "syncIntro": "Sync keeps your records the same on your phone and tablet. Everything is encrypted on the device before upload: the server stores only data it cannot read.",
+  "syncOff": "Sync is off on this device.",
+  "syncOn": "Sync is on.",
+  "syncStart": "Turn on sync on this device",
+  "syncJoin": "Join from another device",
+  "syncRecover": "Use a recovery key",
+  "syncNow": "Sync now",
+  "syncLast": "Last sync: {date}",
+  "@syncLast": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncDone": "Synced: {sent} sent, {received} received.",
+  "@syncDone": {
+    "placeholders": {
+      "sent": {
+        "type": "int"
+      },
+      "received": {
+        "type": "int"
+      }
+    }
+  },
+  "syncSkipped": "{count} changes could not be read and were skipped.",
+  "@syncSkipped": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "syncRecoveryTitle": "Your recovery key",
+  "syncRecoveryBody": "Write this key down and keep it somewhere safe. It is shown only once. If you lose all your devices and this key, your cloud data cannot be recovered: there is no back door.",
+  "syncRecoverySaved": "I wrote it down",
+  "syncRecoveryCopy": "Copy",
+  "syncAddDevice": "Add a device",
+  "syncAddScan": "On the new device open Devices, choose \"Join from another device\", and scan this code. It works for 5 minutes.",
+  "syncWaiting": "Waiting for the other device…",
+  "syncCheckCode": "Check code: {code}",
+  "@syncCheckCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "syncCheckHint": "Make sure the same code shows on both devices. If they differ, cancel.",
+  "syncApprove": "Codes match, add the device",
+  "syncScan": "Scan code",
+  "syncPasteCode": "Or paste the code",
+  "syncJoinWaiting": "Confirm on your other device that it shows this code.",
+  "syncJoined": "This device is now part of your vault.",
+  "syncRecoveryHint": "Enter the recovery key exactly as you wrote it.",
+  "syncDevices": "Devices",
+  "syncThisDevice": "This device",
+  "syncDeviceAdded": "Added {date}",
+  "@syncDeviceAdded": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "syncRemove": "Remove",
+  "syncRemoveConfirm": "Remove this device? It will stop receiving changes and the vault moves to a new key. Data it already downloaded cannot be erased remotely.",
+  "syncConflicts": "Needs your choice",
+  "syncConflictBody": "This transaction was changed on two devices before they synced.",
+  "syncConflictTheirs": "Other device: {text}",
+  "@syncConflictTheirs": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "syncKeepMine": "Keep this device",
+  "syncTakeTheirs": "Use the other device",
+  "syncDelete": "Delete my cloud data",
+  "syncDeleteConfirm": "Delete your encrypted data from the server and stop sync on all devices? Records on this device stay.",
+  "syncDeleted": "Cloud data deleted.",
+  "syncErrNotConfigured": "Sync is not available in this build.",
+  "syncErrOffline": "No connection. Your data is safe on this device; try again later.",
+  "syncErrUnauthorized": "This device is no longer part of the vault.",
+  "syncErrCode": "The code or key is not valid, or it expired.",
+  "syncErrConflict": "This device already belongs to a vault.",
+  "syncErrFailed": "Something went wrong. Try again.",
+  "cameraUnavailable": "The camera is not available. Paste the code instead.",
+  "helpTitle": "Help center",
+  "helpQ1": "Where is my data stored?",
+  "helpA1": "On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.",
+  "helpQ2": "How are balances calculated?",
+  "helpA2": "Opening balance plus every transaction that touches the account. Deleted transactions stop counting; restoring them brings them back.",
+  "helpQ3": "I forgot my PIN",
+  "helpA3": "For your security MIZAN cannot reset the PIN. Reinstall the app and restore your latest backup file, or join your vault again with the recovery key.",
+  "helpQ4": "What is the difference between the backup password and the recovery key?",
+  "helpA4": "The backup password opens backup files only. The recovery key brings back access to sync on a new device. Keep both; one cannot replace the other.",
+  "helpQ5": "Why can't MIZAN read my bank SMS?",
+  "helpA5": "Phones do not let apps read messages freely. Copy the message and use Quick entry → Paste bank SMS; MIZAN fills the form and you confirm.",
+  "helpQ6": "Does the AI assistant see my transactions?",
+  "helpA6": "No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.",
+  "helpVersion": "Version {version}",
+  "@helpVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  }
 }

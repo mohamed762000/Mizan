@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mizan/app/app.dart';
@@ -34,6 +35,15 @@ class MemoryKeyStore extends KeyStore {
 
   @override
   Future<void> setPinHash(String? hash) async => _pin = hash;
+
+  final secrets = <String, String>{};
+
+  @override
+  Future<String?> secret(String name) async => secrets[name];
+
+  @override
+  Future<void> setSecret(String name, String? value) async =>
+      value == null ? secrets.remove(name) : secrets[name] = value;
 }
 
 /// Not secure: only for tests, so they don't need native libsodium.
@@ -67,13 +77,18 @@ Future<AppServices> testServices({MizanDatabase? db, MemoryKeyStore? keyStore}) 
   );
 }
 
-Future<void> pumpApp(WidgetTester tester, AppServices services, {Size size = const Size(400, 860)}) async {
+Future<void> pumpApp(
+  WidgetTester tester,
+  AppServices services, {
+  Size size = const Size(400, 860),
+  List<Override> overrides = const [],
+}) async {
   tester.view.physicalSize = size * 2;
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [servicesProvider.overrideWithValue(services)],
+      overrides: [servicesProvider.overrideWithValue(services), ...overrides],
       child: const MizanApp(),
     ),
   );

@@ -3586,6 +3586,540 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Allow'**
   String get voiceCloudAllow;
+
+  /// No description provided for @lockAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Lock again after'**
+  String get lockAfter;
+
+  /// No description provided for @lockImmediately.
+  ///
+  /// In en, this message translates to:
+  /// **'Immediately'**
+  String get lockImmediately;
+
+  /// No description provided for @lockSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds} seconds'**
+  String lockSeconds(int seconds);
+
+  /// No description provided for @lockMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} minutes'**
+  String lockMinutes(int minutes);
+
+  /// No description provided for @secureScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Block screenshots'**
+  String get secureScreenTitle;
+
+  /// No description provided for @secureScreenHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.'**
+  String get secureScreenHint;
+
+  /// No description provided for @lockSetupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN from the setup screens to turn on the app lock.'**
+  String get lockSetupHint;
+
+  /// No description provided for @settingsDataTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup and devices'**
+  String get settingsDataTitle;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypted backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A backup file holds all your records, encrypted with a password you choose. Keep the file anywhere (Drive, email, computer): without the password nobody can read it.'**
+  String get backupIntro;
+
+  /// No description provided for @backupPasswordWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'MIZAN cannot recover a forgotten backup password. The recovery key does not open backups.'**
+  String get backupPasswordWarning;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create backup file'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a file'**
+  String get backupRestore;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup password'**
+  String get backupPassword;
+
+  /// No description provided for @backupPasswordAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat the password'**
+  String get backupPasswordAgain;
+
+  /// No description provided for @backupPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {min} characters.'**
+  String backupPasswordShort(int min);
+
+  /// No description provided for @backupPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords do not match.'**
+  String get backupPasswordMismatch;
+
+  /// No description provided for @backupWorking.
+  ///
+  /// In en, this message translates to:
+  /// **'Encrypting…'**
+  String get backupWorking;
+
+  /// No description provided for @backupReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup created. Choose where to save it.'**
+  String get backupReady;
+
+  /// No description provided for @backupShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'MIZAN encrypted backup'**
+  String get backupShareText;
+
+  /// No description provided for @backupRestoreWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Restoring replaces all records on this device with the ones in the file. This cannot be undone.'**
+  String get backupRestoreWarning;
+
+  /// No description provided for @backupRestoreConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace my data'**
+  String get backupRestoreConfirm;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup restored.'**
+  String get backupRestored;
+
+  /// No description provided for @backupWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong password, or the file was changed.'**
+  String get backupWrongPassword;
+
+  /// No description provided for @backupBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not a MIZAN backup file.'**
+  String get backupBadFile;
+
+  /// No description provided for @backupNewer.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of MIZAN. Update the app first.'**
+  String get backupNewer;
+
+  /// No description provided for @backupLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last backup: {date}'**
+  String backupLast(String date);
+
+  /// No description provided for @backupNever.
+  ///
+  /// In en, this message translates to:
+  /// **'No backup yet.'**
+  String get backupNever;
+
+  /// No description provided for @backupRemind.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.'**
+  String get backupRemind;
+
+  /// No description provided for @syncTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync and devices'**
+  String get syncTitle;
+
+  /// No description provided for @syncIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync keeps your records the same on your phone and tablet. Everything is encrypted on the device before upload: the server stores only data it cannot read.'**
+  String get syncIntro;
+
+  /// No description provided for @syncOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is off on this device.'**
+  String get syncOff;
+
+  /// No description provided for @syncOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is on.'**
+  String get syncOn;
+
+  /// No description provided for @syncStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn on sync on this device'**
+  String get syncStart;
+
+  /// No description provided for @syncJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join from another device'**
+  String get syncJoin;
+
+  /// No description provided for @syncRecover.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a recovery key'**
+  String get syncRecover;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last sync: {date}'**
+  String syncLast(String date);
+
+  /// No description provided for @syncDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced: {sent} sent, {received} received.'**
+  String syncDone(int sent, int received);
+
+  /// No description provided for @syncSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} changes could not be read and were skipped.'**
+  String syncSkipped(int count);
+
+  /// No description provided for @syncRecoveryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your recovery key'**
+  String get syncRecoveryTitle;
+
+  /// No description provided for @syncRecoveryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write this key down and keep it somewhere safe. It is shown only once. If you lose all your devices and this key, your cloud data cannot be recovered: there is no back door.'**
+  String get syncRecoveryBody;
+
+  /// No description provided for @syncRecoverySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'I wrote it down'**
+  String get syncRecoverySaved;
+
+  /// No description provided for @syncRecoveryCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get syncRecoveryCopy;
+
+  /// No description provided for @syncAddDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a device'**
+  String get syncAddDevice;
+
+  /// No description provided for @syncAddScan.
+  ///
+  /// In en, this message translates to:
+  /// **'On the new device open Devices, choose \"Join from another device\", and scan this code. It works for 5 minutes.'**
+  String get syncAddScan;
+
+  /// No description provided for @syncWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the other device…'**
+  String get syncWaiting;
+
+  /// No description provided for @syncCheckCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Check code: {code}'**
+  String syncCheckCode(String code);
+
+  /// No description provided for @syncCheckHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure the same code shows on both devices. If they differ, cancel.'**
+  String get syncCheckHint;
+
+  /// No description provided for @syncApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes match, add the device'**
+  String get syncApprove;
+
+  /// No description provided for @syncScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get syncScan;
+
+  /// No description provided for @syncPasteCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Or paste the code'**
+  String get syncPasteCode;
+
+  /// No description provided for @syncJoinWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm on your other device that it shows this code.'**
+  String get syncJoinWaiting;
+
+  /// No description provided for @syncJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is now part of your vault.'**
+  String get syncJoined;
+
+  /// No description provided for @syncRecoveryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the recovery key exactly as you wrote it.'**
+  String get syncRecoveryHint;
+
+  /// No description provided for @syncDevices.
+  ///
+  /// In en, this message translates to:
+  /// **'Devices'**
+  String get syncDevices;
+
+  /// No description provided for @syncThisDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This device'**
+  String get syncThisDevice;
+
+  /// No description provided for @syncDeviceAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added {date}'**
+  String syncDeviceAdded(String date);
+
+  /// No description provided for @syncRemove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get syncRemove;
+
+  /// No description provided for @syncRemoveConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this device? It will stop receiving changes and the vault moves to a new key. Data it already downloaded cannot be erased remotely.'**
+  String get syncRemoveConfirm;
+
+  /// No description provided for @syncConflicts.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs your choice'**
+  String get syncConflicts;
+
+  /// No description provided for @syncConflictBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction was changed on two devices before they synced.'**
+  String get syncConflictBody;
+
+  /// No description provided for @syncConflictTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Other device: {text}'**
+  String syncConflictTheirs(String text);
+
+  /// No description provided for @syncKeepMine.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep this device'**
+  String get syncKeepMine;
+
+  /// No description provided for @syncTakeTheirs.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the other device'**
+  String get syncTakeTheirs;
+
+  /// No description provided for @syncDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my cloud data'**
+  String get syncDelete;
+
+  /// No description provided for @syncDeleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your encrypted data from the server and stop sync on all devices? Records on this device stay.'**
+  String get syncDeleteConfirm;
+
+  /// No description provided for @syncDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud data deleted.'**
+  String get syncDeleted;
+
+  /// No description provided for @syncErrNotConfigured.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is not available in this build.'**
+  String get syncErrNotConfigured;
+
+  /// No description provided for @syncErrOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Your data is safe on this device; try again later.'**
+  String get syncErrOffline;
+
+  /// No description provided for @syncErrUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'This device is no longer part of the vault.'**
+  String get syncErrUnauthorized;
+
+  /// No description provided for @syncErrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code or key is not valid, or it expired.'**
+  String get syncErrCode;
+
+  /// No description provided for @syncErrConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This device already belongs to a vault.'**
+  String get syncErrConflict;
+
+  /// No description provided for @syncErrFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get syncErrFailed;
+
+  /// No description provided for @cameraUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'The camera is not available. Paste the code instead.'**
+  String get cameraUnavailable;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help center'**
+  String get helpTitle;
+
+  /// No description provided for @helpQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my data stored?'**
+  String get helpQ1;
+
+  /// No description provided for @helpA1.
+  ///
+  /// In en, this message translates to:
+  /// **'On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.'**
+  String get helpA1;
+
+  /// No description provided for @helpQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How are balances calculated?'**
+  String get helpQ2;
+
+  /// No description provided for @helpA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening balance plus every transaction that touches the account. Deleted transactions stop counting; restoring them brings them back.'**
+  String get helpA2;
+
+  /// No description provided for @helpQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'I forgot my PIN'**
+  String get helpQ3;
+
+  /// No description provided for @helpA3.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security MIZAN cannot reset the PIN. Reinstall the app and restore your latest backup file, or join your vault again with the recovery key.'**
+  String get helpA3;
+
+  /// No description provided for @helpQ4.
+  ///
+  /// In en, this message translates to:
+  /// **'What is the difference between the backup password and the recovery key?'**
+  String get helpQ4;
+
+  /// No description provided for @helpA4.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup password opens backup files only. The recovery key brings back access to sync on a new device. Keep both; one cannot replace the other.'**
+  String get helpA4;
+
+  /// No description provided for @helpQ5.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t MIZAN read my bank SMS?'**
+  String get helpQ5;
+
+  /// No description provided for @helpA5.
+  ///
+  /// In en, this message translates to:
+  /// **'Phones do not let apps read messages freely. Copy the message and use Quick entry → Paste bank SMS; MIZAN fills the form and you confirm.'**
+  String get helpA5;
+
+  /// No description provided for @helpQ6.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the AI assistant see my transactions?'**
+  String get helpQ6;
+
+  /// No description provided for @helpA6.
+  ///
+  /// In en, this message translates to:
+  /// **'No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.'**
+  String get helpA6;
+
+  /// No description provided for @helpVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String helpVersion(String version);
 }
 
 class _AppLocalizationsDelegate

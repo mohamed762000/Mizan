@@ -1,17 +1,88 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design/mizan_logo.dart';
 import '../design/theme.dart';
 import '../l10n/gen/app_localizations.dart';
 import 'providers.dart';
 import 'router.dart';
+import 'sync_providers.dart';
 
-class MizanApp extends ConsumerWidget {
+class MizanApp extends ConsumerStatefulWidget {
   const MizanApp({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MizanApp> createState() => _MizanAppState();
+}
+
+class _MizanAppState extends ConsumerState<MizanApp> with WidgetsBindingObserver {
+  static const _privacy = MethodChannel('mizan/privacy');
+
+  /// True while the app is not in front: a cover hides balances in the app
+  /// switcher (iOS cannot block screenshots; Android also uses FLAG_SECURE).
+  bool _covered = false;
+  DateTime? _leftAt;
+  Timer? _startSync;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _applySecure(ref.read(settingsProvider).secureScreen);
+    // Catch up with other devices shortly after start, without delaying it.
+    _startSync = Timer(const Duration(seconds: 3), () {
+      if (mounted) unawaited(syncQuietly(ref.read(syncEngineProvider)));
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _startSync?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _applySecure(bool on) async {
+    if (defaultTargetPlatform != TargetPlatform.android) return;
+    try {
+      await _privacy.invokeMethod<void>('setSecure', {'on': on});
+    } on MissingPluginException {
+      // Not running on a device (tests).
+    } on PlatformException catch (e) {
+      debugPrint('MIZAN privacy: $e');
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    switch (state) {
+      case AppLifecycleState.resumed:
+        final left = _leftAt;
+        _leftAt = null;
+        final timeout = ref.read(settingsProvider).lockTimeoutSeconds;
+        if (left != null && DateTime.now().difference(left).inSeconds >= timeout) {
+          ref.read(lockProvider.notifier).lock();
+        }
+        setState(() => _covered = false);
+        unawaited(syncQuietly(ref.read(syncEngineProvider)));
+      case AppLifecycleState.inactive:
+        setState(() => _covered = true);
+      case AppLifecycleState.hidden || AppLifecycleState.paused:
+        _leftAt ??= DateTime.now();
+        setState(() => _covered = true);
+      case AppLifecycleState.detached:
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
+    ref.listen(settingsProvider.select((s) => s.secureScreen), (_, on) => _applySecure(on));
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
@@ -22,6 +93,19 @@ class MizanApp extends ConsumerWidget {
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       routerConfig: ref.watch(routerProvider),
+      builder: (context, child) => Stack(
+        children: [
+          ?child,
+          if (_covered)
+            Positioned.fill(
+              child: ColoredBox(
+                key: const ValueKey('privacy-cover'),
+                color: Theme.of(context).colorScheme.surface,
+                child: const Center(child: MizanLogo(size: 72)),
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

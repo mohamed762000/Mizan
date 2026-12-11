@@ -27,6 +27,23 @@ class SyncStamp {
     return next;
   }
 
+  /// Moves this device's clock past a timestamp received during sync, so
+  /// later local changes sort after it.
+  Future<void> observe(Hlc remote) async {
+    final stored = await (_db.select(_db.appSettings)..where((s) => s.key.equals(_hlcKey)))
+        .getSingleOrNull();
+    final last = stored == null ? Hlc.zero(deviceId) : Hlc.parse(stored.value);
+    final Hlc merged;
+    try {
+      merged = Hlc(last.millis, last.counter, deviceId).receive(remote, _now());
+    } on StateError {
+      return; // A clock far in the future is ignored, not trusted.
+    }
+    await _db.into(_db.appSettings).insertOnConflictUpdate(
+          AppSettingsCompanion.insert(key: _hlcKey, value: merged.toString()),
+        );
+  }
+
   Future<void> record({
     required String entity,
     required String entityId,

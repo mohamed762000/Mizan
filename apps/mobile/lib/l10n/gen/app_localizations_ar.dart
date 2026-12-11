@@ -1948,4 +1948,314 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get voiceCloudAllow => 'سماح';
+
+  @override
+  String get lockAfter => 'اقفل التطبيق بعد';
+
+  @override
+  String get lockImmediately => 'فوراً';
+
+  @override
+  String lockSeconds(int seconds) {
+    return '$seconds ثانية';
+  }
+
+  @override
+  String lockMinutes(int minutes) {
+    return '$minutes دقائق';
+  }
+
+  @override
+  String get secureScreenTitle => 'منع لقطات الشاشة';
+
+  @override
+  String get secureScreenHint =>
+      'أندرويد بيمنع لقطات الشاشة ويخفي ميزان في التطبيقات الأخيرة. آيفون مفيهوش منع للقطات الشاشة، فميزان بيغطي شاشته في مبدّل التطبيقات بدل كده.';
+
+  @override
+  String get lockSetupHint =>
+      'لتفعيل قفل التطبيق، حدد رمز PIN من شاشات الإعداد.';
+
+  @override
+  String get settingsDataTitle => 'النسخ الاحتياطي والأجهزة';
+
+  @override
+  String get backupTitle => 'النسخة الاحتياطية المشفّرة';
+
+  @override
+  String get backupIntro =>
+      'ملف النسخة فيه كل سجلاتك، ومشفّر بكلمة سر بتختارها. احفظ الملف في أي مكان (درايف، إيميل، كمبيوتر). من غير كلمة السر محدش يقدر يقراه.';
+
+  @override
+  String get backupPasswordWarning =>
+      'ميزان مايقدرش يرجّع كلمة سر النسخة لو نسيتها. ومفتاح الاسترداد مابيفتحش النسخ.';
+
+  @override
+  String get backupCreate => 'إنشاء ملف نسخة';
+
+  @override
+  String get backupRestore => 'الاستعادة من ملف';
+
+  @override
+  String get backupPassword => 'كلمة سر النسخة';
+
+  @override
+  String get backupPasswordAgain => 'كرر كلمة السر';
+
+  @override
+  String backupPasswordShort(int min) {
+    return 'استخدم $min حروف على الأقل.';
+  }
+
+  @override
+  String get backupPasswordMismatch => 'كلمتا السر مش متطابقتين.';
+
+  @override
+  String get backupWorking => 'جاري التشفير…';
+
+  @override
+  String get backupReady => 'تم إنشاء النسخة. اختار مكان حفظها.';
+
+  @override
+  String get backupShareText => 'نسخة ميزان المشفّرة';
+
+  @override
+  String get backupRestoreWarning =>
+      'الاستعادة بتستبدل كل السجلات اللي على الجهاز ده بسجلات الملف. ومينفعش التراجع عنها.';
+
+  @override
+  String get backupRestoreConfirm => 'استبدل بياناتي';
+
+  @override
+  String get backupRestored => 'تمت الاستعادة.';
+
+  @override
+  String get backupWrongPassword => 'كلمة السر غلط، أو الملف اتعدّل.';
+
+  @override
+  String get backupBadFile => 'ده مش ملف نسخة من ميزان.';
+
+  @override
+  String get backupNewer =>
+      'النسخة دي معمولة بإصدار أحدث من ميزان. حدّث التطبيق الأول.';
+
+  @override
+  String backupLast(String date) {
+    return 'آخر نسخة: $date';
+  }
+
+  @override
+  String get backupNever => 'لسه مفيش نسخة.';
+
+  @override
+  String get backupRemind =>
+      'اعمل نسخة مرة في الأسبوع على الأقل. النسخ التلقائي على Google Drive أو iCloud محتاج إعداد في تحديث جاي.';
+
+  @override
+  String get syncTitle => 'المزامنة والأجهزة';
+
+  @override
+  String get syncIntro =>
+      'المزامنة بتخلي سجلاتك واحدة على الموبايل والتابلت. كل حاجة بتتشفّر على الجهاز قبل الرفع، والخادم بيخزّن بيانات مايقدرش يقراها.';
+
+  @override
+  String get syncOff => 'المزامنة مقفولة على الجهاز ده.';
+
+  @override
+  String get syncOn => 'المزامنة شغالة.';
+
+  @override
+  String get syncStart => 'شغّل المزامنة على الجهاز ده';
+
+  @override
+  String get syncJoin => 'انضم من جهاز تاني';
+
+  @override
+  String get syncRecover => 'استخدم مفتاح الاسترداد';
+
+  @override
+  String get syncNow => 'زامن دلوقتي';
+
+  @override
+  String syncLast(String date) {
+    return 'آخر مزامنة: $date';
+  }
+
+  @override
+  String syncDone(int sent, int received) {
+    return 'تمت المزامنة: اتبعت $sent واستلمنا $received.';
+  }
+
+  @override
+  String syncSkipped(int count) {
+    return '$count تعديلات ماتقرتش واتجاهلت.';
+  }
+
+  @override
+  String get syncRecoveryTitle => 'مفتاح الاسترداد بتاعك';
+
+  @override
+  String get syncRecoveryBody =>
+      'اكتب المفتاح ده واحفظه في مكان آمن. هيظهر مرة واحدة بس. لو ضاعت كل أجهزتك وضاع المفتاح، بياناتك على السحابة مش هترجع، لأن مفيش باب خلفي.';
+
+  @override
+  String get syncRecoverySaved => 'كتبته';
+
+  @override
+  String get syncRecoveryCopy => 'نسخ';
+
+  @override
+  String get syncAddDevice => 'إضافة جهاز';
+
+  @override
+  String get syncAddScan =>
+      'على الجهاز الجديد افتح الأجهزة، واختار \"انضم من جهاز تاني\"، وامسح الكود ده. صالح لمدة 5 دقايق.';
+
+  @override
+  String get syncWaiting => 'في انتظار الجهاز التاني…';
+
+  @override
+  String syncCheckCode(String code) {
+    return 'رمز التحقق: $code';
+  }
+
+  @override
+  String get syncCheckHint =>
+      'اتأكد إن نفس الرمز ظاهر على الجهازين. لو مختلف، ألغِ.';
+
+  @override
+  String get syncApprove => 'الرمزين متطابقين، ضيف الجهاز';
+
+  @override
+  String get syncScan => 'امسح الكود';
+
+  @override
+  String get syncPasteCode => 'أو الصق الكود';
+
+  @override
+  String get syncJoinWaiting => 'أكّد على جهازك التاني إنه بيعرض الرمز ده.';
+
+  @override
+  String get syncJoined => 'الجهاز ده بقى جزء من الخزنة بتاعتك.';
+
+  @override
+  String get syncRecoveryHint => 'اكتب مفتاح الاسترداد زي ما كتبته بالظبط.';
+
+  @override
+  String get syncDevices => 'الأجهزة';
+
+  @override
+  String get syncThisDevice => 'الجهاز ده';
+
+  @override
+  String syncDeviceAdded(String date) {
+    return 'اتضاف $date';
+  }
+
+  @override
+  String get syncRemove => 'إزالة';
+
+  @override
+  String get syncRemoveConfirm =>
+      'تشيل الجهاز ده؟ هيبطّل يستقبل التعديلات والخزنة هتتنقل لمفتاح جديد. البيانات اللي نزّلها قبل كده مينفعش تتمسح عن بُعد.';
+
+  @override
+  String get syncConflicts => 'محتاج اختيارك';
+
+  @override
+  String get syncConflictBody =>
+      'العملية دي اتعدّلت على جهازين قبل ما يتزامنوا.';
+
+  @override
+  String syncConflictTheirs(String text) {
+    return 'الجهاز التاني: $text';
+  }
+
+  @override
+  String get syncKeepMine => 'احتفظ بنسخة الجهاز ده';
+
+  @override
+  String get syncTakeTheirs => 'استخدم نسخة الجهاز التاني';
+
+  @override
+  String get syncDelete => 'احذف بياناتي من السحابة';
+
+  @override
+  String get syncDeleteConfirm =>
+      'تحذف بياناتك المشفّرة من الخادم وتوقف المزامنة على كل الأجهزة؟ السجلات اللي على الجهاز ده هتفضل موجودة.';
+
+  @override
+  String get syncDeleted => 'اتحذفت البيانات من السحابة.';
+
+  @override
+  String get syncErrNotConfigured => 'المزامنة مش متاحة في النسخة دي.';
+
+  @override
+  String get syncErrOffline =>
+      'مفيش اتصال. بياناتك في أمان على الجهاز، جرّب تاني بعدين.';
+
+  @override
+  String get syncErrUnauthorized => 'الجهاز ده مبقاش جزء من الخزنة.';
+
+  @override
+  String get syncErrCode => 'الكود أو المفتاح مش صحيح، أو انتهت صلاحيته.';
+
+  @override
+  String get syncErrConflict => 'الجهاز ده تابع لخزنة بالفعل.';
+
+  @override
+  String get syncErrFailed => 'حصلت مشكلة. جرّب تاني.';
+
+  @override
+  String get cameraUnavailable => 'الكاميرا مش متاحة. الصق الكود بدل كده.';
+
+  @override
+  String get helpTitle => 'مركز المساعدة';
+
+  @override
+  String get helpQ1 => 'بياناتي متخزنة فين؟';
+
+  @override
+  String get helpA1 =>
+      'على الجهاز ده، في قاعدة بيانات مشفّرة. ومفيش حاجة بتخرج منه إلا لو شغّلت المزامنة أو صدّرت ملف أو سألت المساعد الذكي، وكل واحدة فيهم بتعرّفك الأول.';
+
+  @override
+  String get helpQ2 => 'الأرصدة بتتحسب إزاي؟';
+
+  @override
+  String get helpA2 =>
+      'الرصيد الافتتاحي زائد كل العمليات على الحساب. العمليات المحذوفة بتبطّل تتحسب، ولو استرجعتها بترجع تتحسب.';
+
+  @override
+  String get helpQ3 => 'نسيت رمز الـ PIN';
+
+  @override
+  String get helpA3 =>
+      'علشان أمانك، ميزان مايقدرش يعيد تعيين الرمز. ثبّت التطبيق من جديد واسترجع آخر ملف نسخة، أو انضم للخزنة تاني بمفتاح الاسترداد.';
+
+  @override
+  String get helpQ4 => 'إيه الفرق بين كلمة سر النسخة ومفتاح الاسترداد؟';
+
+  @override
+  String get helpA4 =>
+      'كلمة سر النسخة بتفتح ملفات النسخ بس. ومفتاح الاسترداد بيرجّع الوصول للمزامنة على جهاز جديد. احتفظ بالاتنين، لأن واحد مايغنيش عن التاني.';
+
+  @override
+  String get helpQ5 => 'ليه ميزان مابيقراش رسايل البنك؟';
+
+  @override
+  String get helpA5 =>
+      'الموبايلات مابتسمحش للتطبيقات تقرا الرسايل بحرية. انسخ الرسالة واستخدم الإدخال السريع ← لصق رسالة البنك، وميزان هيملا البيانات وإنت تأكّد.';
+
+  @override
+  String get helpQ6 => 'المساعد الذكي بيشوف عملياتي؟';
+
+  @override
+  String get helpA6 =>
+      'لأ. بيستلم بس إجماليات بتشوفها وتوافق عليها، من غير تفاصيل العمليات أو أرقام الحسابات. ومايقدرش يغيّر بياناتك.';
+
+  @override
+  String helpVersion(String version) {
+    return 'الإصدار $version';
+  }
 }

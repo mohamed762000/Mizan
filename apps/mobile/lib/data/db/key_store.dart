@@ -35,6 +35,13 @@ class KeyStore {
       ? _storage.delete(key: _pinHash)
       : _storage.write(key: _pinHash, value: hash);
 
+  /// Other device secrets (sync vault keys). Never synced or backed up.
+  Future<String?> secret(String name) => _storage.read(key: 'mizan.secret.$name');
+
+  Future<void> setSecret(String name, String? value) => value == null
+      ? _storage.delete(key: 'mizan.secret.$name')
+      : _storage.write(key: 'mizan.secret.$name', value: value);
+
   Future<String> _readOrCreate(String key, String Function() create) async {
     final existing = await _storage.read(key: key);
     if (existing != null) return existing;

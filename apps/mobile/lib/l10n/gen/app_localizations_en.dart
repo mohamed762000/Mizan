@@ -1961,4 +1961,319 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get voiceCloudAllow => 'Allow';
+
+  @override
+  String get lockAfter => 'Lock again after';
+
+  @override
+  String get lockImmediately => 'Immediately';
+
+  @override
+  String lockSeconds(int seconds) {
+    return '$seconds seconds';
+  }
+
+  @override
+  String lockMinutes(int minutes) {
+    return '$minutes minutes';
+  }
+
+  @override
+  String get secureScreenTitle => 'Block screenshots';
+
+  @override
+  String get secureScreenHint =>
+      'Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.';
+
+  @override
+  String get lockSetupHint =>
+      'Set a PIN from the setup screens to turn on the app lock.';
+
+  @override
+  String get settingsDataTitle => 'Backup and devices';
+
+  @override
+  String get backupTitle => 'Encrypted backup';
+
+  @override
+  String get backupIntro =>
+      'A backup file holds all your records, encrypted with a password you choose. Keep the file anywhere (Drive, email, computer): without the password nobody can read it.';
+
+  @override
+  String get backupPasswordWarning =>
+      'MIZAN cannot recover a forgotten backup password. The recovery key does not open backups.';
+
+  @override
+  String get backupCreate => 'Create backup file';
+
+  @override
+  String get backupRestore => 'Restore from a file';
+
+  @override
+  String get backupPassword => 'Backup password';
+
+  @override
+  String get backupPasswordAgain => 'Repeat the password';
+
+  @override
+  String backupPasswordShort(int min) {
+    return 'Use at least $min characters.';
+  }
+
+  @override
+  String get backupPasswordMismatch => 'The passwords do not match.';
+
+  @override
+  String get backupWorking => 'Encrypting…';
+
+  @override
+  String get backupReady => 'Backup created. Choose where to save it.';
+
+  @override
+  String get backupShareText => 'MIZAN encrypted backup';
+
+  @override
+  String get backupRestoreWarning =>
+      'Restoring replaces all records on this device with the ones in the file. This cannot be undone.';
+
+  @override
+  String get backupRestoreConfirm => 'Replace my data';
+
+  @override
+  String get backupRestored => 'Backup restored.';
+
+  @override
+  String get backupWrongPassword => 'Wrong password, or the file was changed.';
+
+  @override
+  String get backupBadFile => 'This is not a MIZAN backup file.';
+
+  @override
+  String get backupNewer =>
+      'This backup was made by a newer version of MIZAN. Update the app first.';
+
+  @override
+  String backupLast(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get backupNever => 'No backup yet.';
+
+  @override
+  String get backupRemind =>
+      'Make a backup at least once a week. Automatic cloud backups need Google Drive or iCloud set up in a later update.';
+
+  @override
+  String get syncTitle => 'Sync and devices';
+
+  @override
+  String get syncIntro =>
+      'Sync keeps your records the same on your phone and tablet. Everything is encrypted on the device before upload: the server stores only data it cannot read.';
+
+  @override
+  String get syncOff => 'Sync is off on this device.';
+
+  @override
+  String get syncOn => 'Sync is on.';
+
+  @override
+  String get syncStart => 'Turn on sync on this device';
+
+  @override
+  String get syncJoin => 'Join from another device';
+
+  @override
+  String get syncRecover => 'Use a recovery key';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String syncLast(String date) {
+    return 'Last sync: $date';
+  }
+
+  @override
+  String syncDone(int sent, int received) {
+    return 'Synced: $sent sent, $received received.';
+  }
+
+  @override
+  String syncSkipped(int count) {
+    return '$count changes could not be read and were skipped.';
+  }
+
+  @override
+  String get syncRecoveryTitle => 'Your recovery key';
+
+  @override
+  String get syncRecoveryBody =>
+      'Write this key down and keep it somewhere safe. It is shown only once. If you lose all your devices and this key, your cloud data cannot be recovered: there is no back door.';
+
+  @override
+  String get syncRecoverySaved => 'I wrote it down';
+
+  @override
+  String get syncRecoveryCopy => 'Copy';
+
+  @override
+  String get syncAddDevice => 'Add a device';
+
+  @override
+  String get syncAddScan =>
+      'On the new device open Devices, choose \"Join from another device\", and scan this code. It works for 5 minutes.';
+
+  @override
+  String get syncWaiting => 'Waiting for the other device…';
+
+  @override
+  String syncCheckCode(String code) {
+    return 'Check code: $code';
+  }
+
+  @override
+  String get syncCheckHint =>
+      'Make sure the same code shows on both devices. If they differ, cancel.';
+
+  @override
+  String get syncApprove => 'Codes match, add the device';
+
+  @override
+  String get syncScan => 'Scan code';
+
+  @override
+  String get syncPasteCode => 'Or paste the code';
+
+  @override
+  String get syncJoinWaiting =>
+      'Confirm on your other device that it shows this code.';
+
+  @override
+  String get syncJoined => 'This device is now part of your vault.';
+
+  @override
+  String get syncRecoveryHint =>
+      'Enter the recovery key exactly as you wrote it.';
+
+  @override
+  String get syncDevices => 'Devices';
+
+  @override
+  String get syncThisDevice => 'This device';
+
+  @override
+  String syncDeviceAdded(String date) {
+    return 'Added $date';
+  }
+
+  @override
+  String get syncRemove => 'Remove';
+
+  @override
+  String get syncRemoveConfirm =>
+      'Remove this device? It will stop receiving changes and the vault moves to a new key. Data it already downloaded cannot be erased remotely.';
+
+  @override
+  String get syncConflicts => 'Needs your choice';
+
+  @override
+  String get syncConflictBody =>
+      'This transaction was changed on two devices before they synced.';
+
+  @override
+  String syncConflictTheirs(String text) {
+    return 'Other device: $text';
+  }
+
+  @override
+  String get syncKeepMine => 'Keep this device';
+
+  @override
+  String get syncTakeTheirs => 'Use the other device';
+
+  @override
+  String get syncDelete => 'Delete my cloud data';
+
+  @override
+  String get syncDeleteConfirm =>
+      'Delete your encrypted data from the server and stop sync on all devices? Records on this device stay.';
+
+  @override
+  String get syncDeleted => 'Cloud data deleted.';
+
+  @override
+  String get syncErrNotConfigured => 'Sync is not available in this build.';
+
+  @override
+  String get syncErrOffline =>
+      'No connection. Your data is safe on this device; try again later.';
+
+  @override
+  String get syncErrUnauthorized =>
+      'This device is no longer part of the vault.';
+
+  @override
+  String get syncErrCode => 'The code or key is not valid, or it expired.';
+
+  @override
+  String get syncErrConflict => 'This device already belongs to a vault.';
+
+  @override
+  String get syncErrFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get cameraUnavailable =>
+      'The camera is not available. Paste the code instead.';
+
+  @override
+  String get helpTitle => 'Help center';
+
+  @override
+  String get helpQ1 => 'Where is my data stored?';
+
+  @override
+  String get helpA1 =>
+      'On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.';
+
+  @override
+  String get helpQ2 => 'How are balances calculated?';
+
+  @override
+  String get helpA2 =>
+      'Opening balance plus every transaction that touches the account. Deleted transactions stop counting; restoring them brings them back.';
+
+  @override
+  String get helpQ3 => 'I forgot my PIN';
+
+  @override
+  String get helpA3 =>
+      'For your security MIZAN cannot reset the PIN. Reinstall the app and restore your latest backup file, or join your vault again with the recovery key.';
+
+  @override
+  String get helpQ4 =>
+      'What is the difference between the backup password and the recovery key?';
+
+  @override
+  String get helpA4 =>
+      'The backup password opens backup files only. The recovery key brings back access to sync on a new device. Keep both; one cannot replace the other.';
+
+  @override
+  String get helpQ5 => 'Why can\'t MIZAN read my bank SMS?';
+
+  @override
+  String get helpA5 =>
+      'Phones do not let apps read messages freely. Copy the message and use Quick entry → Paste bank SMS; MIZAN fills the form and you confirm.';
+
+  @override
+  String get helpQ6 => 'Does the AI assistant see my transactions?';
+
+  @override
+  String get helpA6 =>
+      'No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.';
+
+  @override
+  String helpVersion(String version) {
+    return 'Version $version';
+  }
 }
