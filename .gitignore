@@ -16,3 +16,4 @@ coverage/
 *.keystore
 *.jks
 key.properties
+.handoff/.injected
