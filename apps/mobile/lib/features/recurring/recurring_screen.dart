@@ -29,14 +29,16 @@ class RecurringScreen extends ConsumerWidget {
     final categories = ref.watch(categoriesProvider).value ?? const <Category>[];
     final items = ref.watch(recurrencesProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.recurringTitle)),
-      // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('recurring-add'),
-        onPressed: () => editRecurrence(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.recurringAdd),
+      appBar: AppBar(
+        title: Text(l.recurringTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('recurring-add'),
+            tooltip: l.recurringAdd,
+            icon: const Icon(Icons.add_circle_outline_rounded),
+            onPressed: () => editRecurrence(context, ref),
+          ),
+        ],
       ),
       body: items.when(
         loading: () => const Center(child: CircularProgressIndicator()),

@@ -23,14 +23,16 @@ class GoalsScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final goals = ref.watch(goalsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l.goalsTitle)),
-      // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('goal-add'),
-        onPressed: () => editGoal(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.goalAdd),
+      appBar: AppBar(
+        title: Text(l.goalsTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('goal-add'),
+            tooltip: l.goalAdd,
+            icon: const Icon(Icons.add_circle_outline_rounded),
+            onPressed: () => editGoal(context, ref),
+          ),
+        ],
       ),
       body: goals.when(
         loading: () => const Center(child: CircularProgressIndicator()),

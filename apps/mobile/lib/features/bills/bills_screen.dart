@@ -64,14 +64,16 @@ class BillsScreen extends ConsumerWidget {
     final bills = ref.watch(billsProvider);
     final dues = ref.watch(duesProvider).value ?? const <BillDue>[];
     return Scaffold(
-      appBar: AppBar(title: Text(l.billsTitle)),
-      // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('bill-add'),
-        onPressed: () => editBill(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.billAdd),
+      appBar: AppBar(
+        title: Text(l.billsTitle),
+        actions: [
+          IconButton(
+            key: const ValueKey('bill-add'),
+            tooltip: l.billAdd,
+            icon: const Icon(Icons.add_circle_outline_rounded),
+            onPressed: () => editBill(context, ref),
+          ),
+        ],
       ),
       body: bills.when(
         loading: () => const Center(child: CircularProgressIndicator()),
