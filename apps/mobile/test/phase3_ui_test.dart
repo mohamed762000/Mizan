@@ -140,6 +140,33 @@ void main() {
     await disposeApp(tester, services);
   }, timeout: timeout);
 
+  testWidgets('no quick-add (+) on emergency fund, close period and can-I-buy', (tester) async {
+    final services = await readyServices();
+    await pumpApp(tester, services);
+    await tester.tap(find.text('Budgets').last);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('quick-add')), findsOneWidget);
+    for (final item in ['Emergency fund', 'Close period', 'Can I buy it?']) {
+      final entry = find.widgetWithText(ListTile, item);
+      await tester.scrollUntilVisible(
+        entry,
+        200,
+        scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
+      );
+      // Bring the row away from the bottom edge, where the (+) button floats.
+      await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      expect(find.byType(BackButton), findsOneWidget, reason: 'opened $item');
+      expect(find.byKey(const ValueKey('quick-add')), findsNothing, reason: item);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('quick-add')), findsOneWidget, reason: 'back from $item');
+    }
+    await disposeApp(tester, services);
+  }, timeout: timeout);
+
   testWidgets('add a debt and pay it from the debts tab', (tester) async {
     final services = await readyServices();
     await pumpApp(tester, services);

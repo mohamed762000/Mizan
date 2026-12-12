@@ -22,7 +22,12 @@ class AppShell extends ConsumerWidget {
   /// Current path, to hide the (+) button where it does not belong.
   final String location;
 
-  static const _noQuickAdd = {Routes.advisor};
+  static const _noQuickAdd = {
+    Routes.advisor,
+    '/budgets/emergency',
+    '/budgets/close',
+    '/budgets/can-buy',
+  };
 
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
