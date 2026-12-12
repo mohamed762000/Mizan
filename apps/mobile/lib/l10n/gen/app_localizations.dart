@@ -1157,12 +1157,6 @@ abstract class AppLocalizations {
   /// **'This account is archived.'**
   String get errAccountArchived;
 
-  /// No description provided for @errPeriodClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'This date is in a closed period. Reopen it first.'**
-  String get errPeriodClosed;
-
   /// No description provided for @errParentMissing.
   ///
   /// In en, this message translates to:
@@ -2219,54 +2213,6 @@ abstract class AppLocalizations {
   /// **'{count} recurring transactions were added.'**
   String recurringCreated(int count);
 
-  /// No description provided for @periodCloseTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Close financial period'**
-  String get periodCloseTitle;
-
-  /// No description provided for @periodCloseCurrent.
-  ///
-  /// In en, this message translates to:
-  /// **'Close {period}'**
-  String periodCloseCurrent(String period);
-
-  /// No description provided for @periodCloseHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Closing saves a final summary and blocks accidental changes. You can reopen it.'**
-  String get periodCloseHint;
-
-  /// No description provided for @periodReopen.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopen'**
-  String get periodReopen;
-
-  /// No description provided for @periodReopenConfirm.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopen this period? Changes will be allowed again.'**
-  String get periodReopenConfirm;
-
-  /// No description provided for @periodClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'Closed'**
-  String get periodClosed;
-
-  /// No description provided for @periodReopened.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopened'**
-  String get periodReopened;
-
-  /// No description provided for @periodSummary.
-  ///
-  /// In en, this message translates to:
-  /// **'Income {income} · Expenses {expenses} · Net {net}'**
-  String periodSummary(String income, String expenses, String net);
-
   /// No description provided for @notificationsTitle.
   ///
   /// In en, this message translates to:
@@ -2368,12 +2314,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recurring'**
   String get menuRecurring;
-
-  /// No description provided for @menuPeriodClose.
-  ///
-  /// In en, this message translates to:
-  /// **'Close period'**
-  String get menuPeriodClose;
 
   /// No description provided for @menuNotifications.
   ///

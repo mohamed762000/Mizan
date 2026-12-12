@@ -198,66 +198,6 @@ Future<void> editRecurrence(BuildContext context, WidgetRef ref, {Recurrence? it
   );
 }
 
-/// Close or reopen financial periods (PRD §10).
-class PeriodCloseScreen extends ConsumerWidget {
-  const PeriodCloseScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context);
-    final hidden = ref.watch(settingsProvider.select((s) => s.hideBalances));
-    final base = ref.watch(settingsProvider.select((s) => s.baseCurrency));
-    final previous = ref.watch(currentPeriodProvider).previous();
-    final closes = ref.watch(closesProvider).value ?? const <PeriodClose>[];
-    final alreadyClosed = closes.any((c) => c.reopenedAt == null && c.start == previous.start);
-    String sum(Object? minor) => moneyLabel(context, Money((minor as num?)?.toInt() ?? 0, base), hidden: hidden);
-    return Scaffold(
-      appBar: AppBar(title: Text(l.periodCloseTitle)),
-      body: ListView(
-        padding: const EdgeInsets.all(Space.lg),
-        children: [
-          EmptyHint(l.periodCloseHint),
-          const SizedBox(height: Space.md),
-          FilledButton.icon(
-            key: const ValueKey('period-close'),
-            onPressed: alreadyClosed
-                ? null
-                : () async {
-                    final label = formatMonth(context, previous.start);
-                    if (!await confirm(context, l.periodCloseCurrent(label))) return;
-                    if (context.mounted) await guarded(context, () => ref.read(servicesProvider).planning.closePeriod(previous, base));
-                  },
-            icon: const Icon(Icons.lock_rounded),
-            label: Text(l.periodCloseCurrent(formatMonth(context, previous.start))),
-          ),
-          const SizedBox(height: Space.lg),
-          for (final c in closes)
-            Card(
-              child: ListTile(
-                leading: Icon(c.reopenedAt == null ? Icons.lock_rounded : Icons.lock_open_rounded),
-                title: Text('${formatDate(context, c.start)} – ${formatDate(context, c.end.subtract(const Duration(days: 1)))}'),
-                subtitle: Text(
-                  '${c.reopenedAt == null ? l.periodClosed : l.periodReopened}\n'
-                  '${l.periodSummary(sum(c.summary['income_minor']), sum(c.summary['expenses_minor']), sum(c.summary['net_minor']))}',
-                ),
-                isThreeLine: true,
-                trailing: c.reopenedAt != null
-                    ? null
-                    : TextButton(
-                        onPressed: () async {
-                          if (!await confirm(context, l.periodReopenConfirm)) return;
-                          if (context.mounted) await guarded(context, () => ref.read(servicesProvider).planning.reopenPeriod(c.id));
-                        },
-                        child: Text(l.periodReopen),
-                      ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
 /// Notification center: computed reminders and warnings (PRD §21).
 class NotificationsScreen extends ConsumerWidget {
   const NotificationsScreen({super.key});

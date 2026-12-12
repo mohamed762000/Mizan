@@ -28,7 +28,6 @@ class BudgetsScreen extends ConsumerWidget {
       (Icons.shopping_bag_rounded, l.menuCanBuy, '/budgets/can-buy'),
       (Icons.receipt_long_rounded, l.menuBills, '/budgets/bills'),
       (Icons.repeat_rounded, l.menuRecurring, '/budgets/recurring'),
-      (Icons.lock_clock_rounded, l.menuPeriodClose, '/budgets/close'),
     ];
     return Scaffold(
       appBar: AppBar(title: Text(l.budgetsTitle)),

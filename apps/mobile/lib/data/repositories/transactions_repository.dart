@@ -12,7 +12,6 @@ enum TxError {
   accountMissing,
   accountArchived,
   parentMissing,
-  periodClosed,
   linkedToBillOrDebt,
   parentInTrash,
   refundExceedsOriginal,
@@ -49,8 +48,6 @@ class TransactionsRepository {
   /// (bills, debts, recurring items).
   Future<String> saveInTransaction(TxInput input, {required Currency baseCurrency}) async {
     final existing = input.id == null ? null : await _row(input.id!);
-    if (existing != null) await _ensureOpen(existing.occurredAt);
-    await _ensureOpen(input.occurredAt);
 
     final legs = <DraftLeg>[];
     for (final leg in input.legs) {
@@ -187,7 +184,6 @@ class TransactionsRepository {
     if (!allowLinked && const {'bill', 'installment'}.contains(row.origin)) {
       throw const TxException(TxError.linkedToBillOrDebt);
     }
-    await _ensureOpen(row.occurredAt);
     final now = _journal.now();
     final children = await (_db.select(_db.transactions)
           ..where((t) => t.parentId.equals(id) & t.deletedAt.isNull()))
@@ -209,7 +205,6 @@ class TransactionsRepository {
     return _db.transaction(() async {
       final row = await _row(id);
       if (row == null || row.deletedAt == null) return;
-      await _ensureOpen(row.occurredAt);
       if (row.parentId != null) {
         final parent = await _row(row.parentId!);
         if (parent == null || parent.deletedAt != null) throw const TxException(TxError.parentInTrash);
@@ -418,19 +413,6 @@ class TransactionsRepository {
       alreadyRefunded: already,
       originalSplits: [for (final s in splits) DraftSplit(s.categoryId, Money(s.amountMinor, currency))],
     );
-  }
-
-  /// Refuses changes dated inside a closed financial period (PRD §20).
-  Future<void> _ensureOpen(DateTime date) async {
-    final closed = await (_db.select(_db.periodCloses)
-          ..where((p) =>
-              p.deletedAt.isNull() &
-              p.reopenedAt.isNull() &
-              p.periodStart.isSmallerOrEqualValue(date) &
-              p.periodEnd.isBiggerThanValue(date))
-          ..limit(1))
-        .get();
-    if (closed.isNotEmpty) throw const TxException(TxError.periodClosed);
   }
 
   Stream<List<Tx>> _watchHydrated(SimpleSelectStatement<$TransactionsTable, TxRow> q) {

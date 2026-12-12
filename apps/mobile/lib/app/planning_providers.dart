@@ -26,7 +26,6 @@ final recurrencesProvider = StreamProvider<List<Recurrence>>(
   (ref) => ref.watch(servicesProvider).planning.watchRecurrences(),
 );
 
-final closesProvider = StreamProvider<List<PeriodClose>>((ref) => ref.watch(servicesProvider).planning.watchCloses());
 
 /// Net spending per category in [period], base currency minor units.
 final categorySpendingProvider = StreamProvider.family<Map<String, int>, FinancialPeriod>(

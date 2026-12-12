@@ -201,33 +201,4 @@ void main() {
       expect(await plan.runDueRecurrences(today: DateTime(2026, 6, 30), baseCurrency: egp), 2);
     });
   });
-
-  group('period close (PRD §20)', () {
-    test('closing keeps a summary and blocks changes; reopening allows them', () async {
-      await txs.save(
-        TxInput(
-          kind: TxKind.expense,
-          amount: e(12000),
-          occurredAt: DateTime(2026, 5, 10),
-          legs: [(accountId: cash, share: e(12000), accountAmount: null)],
-          splits: [(categoryId: 'sys.food', amount: e(12000))],
-        ),
-        baseCurrency: egp,
-      );
-      final may = FinancialPeriod.containing(DateTime(2026, 5, 10), 1);
-      await plan.closePeriod(may, egp);
-      final closed = (await plan.watchCloses().first).single;
-      expect(closed.summary['expenses_minor'], 12000);
-      final late = TxInput(
-        kind: TxKind.expense,
-        amount: e(500),
-        occurredAt: DateTime(2026, 5, 20),
-        legs: [(accountId: cash, share: e(500), accountAmount: null)],
-        splits: [(categoryId: 'sys.food', amount: e(500))],
-      );
-      await expectLater(txs.save(late, baseCurrency: egp), throwsA(isA<TxException>()));
-      await plan.reopenPeriod(closed.id);
-      await txs.save(late, baseCurrency: egp);
-    });
-  });
 }

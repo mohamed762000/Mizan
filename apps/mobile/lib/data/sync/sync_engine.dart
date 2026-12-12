@@ -29,7 +29,6 @@ const _groups = <String, _Group>{
   'debt': _Group('debts', {'installments': 'debt_id', 'debt_payments': 'debt_id'}),
   'bill': _Group('bills', {'bill_dues': 'bill_id'}),
   'recurrence': _Group('recurrences', {'recurrence_runs': 'recurrence_id'}),
-  'period': _Group('period_closes', {}),
 };
 
 /// Keys and identity of this device in its vault, kept in secure storage.
@@ -518,7 +517,12 @@ class SyncEngine {
     final rest = [...await conflicts()]..removeWhere((x) => x.entity == conflict.entity && x.id == conflict.id);
     if (keepMine) {
       final hlc = await stamp.next();
-      final group = _groups[conflict.entity]!;
+      final group = _groups[conflict.entity];
+      if (group == null) {
+        // A record type this version no longer has (e.g. a closed period).
+        await _saveConflicts(rest);
+        return;
+      }
       await db.customStatement('UPDATE "${group.table}" SET hlc = ? WHERE id = ?', [hlc.toString(), conflict.id]);
       await stamp.record(entity: conflict.entity, entityId: conflict.id, hlc: hlc, payload: const {'action': 'keep_mine'});
     } else {

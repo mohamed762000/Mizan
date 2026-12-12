@@ -256,7 +256,6 @@
   "errRefundExceeds": "Refunds cannot exceed the original expense.",
   "errNegativePart": "Each part must be greater than zero.",
   "errAccountArchived": "This account is archived.",
-  "errPeriodClosed": "This date is in a closed period. Reopen it first.",
   "errParentMissing": "The original expense is missing or in the trash.",
   "errCategoryInUse": "This category is used. Archive it instead.",
   "categoriesTitle": "Categories",
@@ -615,34 +614,6 @@
       }
     }
   },
-  "periodCloseTitle": "Close financial period",
-  "periodCloseCurrent": "Close {period}",
-  "@periodCloseCurrent": {
-    "placeholders": {
-      "period": {
-        "type": "String"
-      }
-    }
-  },
-  "periodCloseHint": "Closing saves a final summary and blocks accidental changes. You can reopen it.",
-  "periodReopen": "Reopen",
-  "periodReopenConfirm": "Reopen this period? Changes will be allowed again.",
-  "periodClosed": "Closed",
-  "periodReopened": "Reopened",
-  "periodSummary": "Income {income} · Expenses {expenses} · Net {net}",
-  "@periodSummary": {
-    "placeholders": {
-      "income": {
-        "type": "String"
-      },
-      "expenses": {
-        "type": "String"
-      },
-      "net": {
-        "type": "String"
-      }
-    }
-  },
   "notificationsTitle": "Notifications",
   "notificationsEmpty": "Nothing needs your attention.",
   "alertBillDue": "{name} is due on {date}",
@@ -720,7 +691,6 @@
   "menuCanBuy": "Can I buy it?",
   "menuBills": "Bills & subscriptions",
   "menuRecurring": "Recurring",
-  "menuPeriodClose": "Close period",
   "menuNotifications": "Notifications",
   "commonDate": "Date",
   "commonDays": "{count} days",

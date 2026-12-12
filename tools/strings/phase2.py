@@ -64,7 +64,6 @@ STRINGS = {
     'errRefundExceeds': ('Refunds cannot exceed the original expense.', 'لا يمكن أن تتجاوز الاستردادات قيمة المصروف الأصلي.'),
     'errNegativePart': ('Each part must be greater than zero.', 'يجب أن يكون كل جزء أكبر من صفر.'),
     'errAccountArchived': ('This account is archived.', 'هذا الحساب مؤرشف.'),
-    'errPeriodClosed': ('This date is in a closed period. Reopen it first.', 'هذا التاريخ ضمن فترة مغلقة. أعد فتحها أولاً.'),
     'errParentMissing': ('The original expense is missing or in the trash.', 'المصروف الأصلي غير موجود أو في السلة.'),
     'errCategoryInUse': ('This category is used. Archive it instead.', 'هذا التصنيف مستخدم. قم بأرشفته بدلاً من حذفه.'),
     'categoriesTitle': ('Categories', 'التصنيفات'),

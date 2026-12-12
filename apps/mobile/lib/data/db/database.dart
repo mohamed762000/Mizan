@@ -26,13 +26,12 @@ part 'database.g.dart';
   BillDues,
   Recurrences,
   RecurrenceRuns,
-  PeriodCloses,
 ])
 class MizanDatabase extends _$MizanDatabase {
   MizanDatabase(super.e);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   /// Tables added in schema v2 (financial engine + planning).
   List<TableInfo<Table, Object?>> get _v2Tables => [
@@ -52,7 +51,6 @@ class MizanDatabase extends _$MizanDatabase {
         billDues,
         recurrences,
         recurrenceRuns,
-        periodCloses,
       ];
 
   @override
@@ -80,6 +78,10 @@ class MizanDatabase extends _$MizanDatabase {
             // The activity log was removed (ADR 0004); its rows held old and
             // new values, so they are deleted, not kept.
             await customStatement('DROP TABLE IF EXISTS activity_log');
+          }
+          if (from < 4) {
+            // Period closing was removed (ADR 0007): every month is open again.
+            await customStatement('DROP TABLE IF EXISTS period_closes');
           }
         },
         beforeOpen: (details) async {

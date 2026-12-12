@@ -315,14 +315,3 @@ class RecurrenceRuns extends Table {
   @override
   Set<Column> get primaryKey => {recurrenceId, dueDate};
 }
-
-/// Closed financial months with their final summary (PRD §20).
-@DataClassName('PeriodCloseRow')
-class PeriodCloses extends Table with SyncedRecord {
-  DateTimeColumn get periodStart => dateTime()();
-  DateTimeColumn get periodEnd => dateTime()();
-
-  /// JSON summary (income, expenses, net, per category) kept forever.
-  TextColumn get summary => text()();
-  DateTimeColumn get reopenedAt => dateTime().nullable()();
-}

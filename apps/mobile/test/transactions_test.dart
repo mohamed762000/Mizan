@@ -239,23 +239,6 @@ void main() {
     await cats.delete(unused);
   });
 
-  test('changes in a closed period are refused', () async {
-    final hlc = await journal.nextHlc();
-    await db.into(db.periodCloses).insert(PeriodClosesCompanion.insert(
-          id: 'p1',
-          createdAt: now,
-          updatedAt: now,
-          hlc: hlc.toString(),
-          deviceId: 'dev',
-          periodStart: DateTime(2026, 5),
-          periodEnd: DateTime(2026, 6),
-          summary: '{}',
-        ));
-    await expectLater(txs.save(expense(100, at: DateTime(2026, 5, 15)), baseCurrency: egp),
-        throwsA(isA<TxException>().having((x) => x.error, 'error', TxError.periodClosed)));
-    await txs.save(expense(100, at: DateTime(2026, 6, 1)), baseCurrency: egp);
-  });
-
   test('upgrading a v1 database keeps accounts and adds the new tables', () async {
     final raw = sqlite3.openInMemory();
     raw.execute('''
@@ -277,6 +260,26 @@ void main() {
     expect(rows.single.openingBalanceMinor, 4200);
     expect(await upgraded.select(upgraded.categories).get(), isNotEmpty);
     expect(await upgraded.select(upgraded.transactions).get(), isEmpty);
+  });
+
+  test('upgrading a v3 database deletes the removed period closes', () async {
+    final raw = sqlite3.openInMemory();
+    final fresh = MizanDatabase(NativeDatabase.opened(raw, closeUnderlyingOnClose: false));
+    await fresh.select(fresh.accounts).get();
+    await fresh.close();
+    raw.execute('''
+      CREATE TABLE period_closes (id TEXT NOT NULL PRIMARY KEY, period_start INTEGER NOT NULL,
+        period_end INTEGER NOT NULL, summary TEXT NOT NULL, reopened_at INTEGER NULL);
+      INSERT INTO period_closes VALUES ('p1', 0, 1, '{}', NULL);
+      PRAGMA user_version = 3;
+    ''');
+    final upgraded = MizanDatabase(NativeDatabase.opened(raw));
+    addTearDown(upgraded.close);
+    await upgraded.select(upgraded.accounts).get();
+    final left = await upgraded
+        .customSelect("SELECT name FROM sqlite_master WHERE name = 'period_closes'")
+        .get();
+    expect(left, isEmpty);
   });
 
   test('upgrading a v2 database deletes the removed activity log', () async {

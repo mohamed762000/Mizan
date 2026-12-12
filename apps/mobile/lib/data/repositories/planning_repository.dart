@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:drift/drift.dart';
 import 'package:mizan_core/mizan_core.dart';
 
@@ -188,18 +186,8 @@ class Recurrence {
   bool get ended => endDate != null && nextDate.isAfter(endDate!);
 }
 
-class PeriodClose {
-  const PeriodClose({required this.id, required this.start, required this.end, required this.summary, this.reopenedAt});
-  final String id;
-  final DateTime start;
-  final DateTime end;
-  final Map<String, Object?> summary;
-  final DateTime? reopenedAt;
-  bool get open => reopenedAt != null;
-}
-
-/// Budgets, goals, emergency fund, debts, bills, recurring items and
-/// period closing (PRD §7–§10, §20). Every change goes through the journal
+/// Budgets, goals, emergency fund, debts, bills and recurring items
+/// (PRD §7–§10). Every change goes through the journal
 /// (sync outbox + activity log) inside one database transaction.
 class PlanningRepository {
   PlanningRepository(this._db, this._journal, this._txs);
@@ -950,51 +938,4 @@ class PlanningRepository {
 
   // ---------------------------------------------------------- period close
 
-  Stream<List<PeriodClose>> watchCloses() => (_db.select(_db.periodCloses)
-        ..where((p) => p.deletedAt.isNull())
-        ..orderBy([(p) => OrderingTerm.desc(p.periodStart)]))
-      .watch()
-      .map((rows) => [
-            for (final r in rows)
-              PeriodClose(
-                id: r.id,
-                start: r.periodStart,
-                end: r.periodEnd,
-                summary: jsonDecode(r.summary) as Map<String, Object?>,
-                reopenedAt: r.reopenedAt,
-              ),
-          ]);
-
-  /// Closes a financial period and keeps its final summary (PRD §20).
-  Future<void> closePeriod(FinancialPeriod period, Currency base) => _db.transaction(() async {
-        final totals = await _txs.watchTotals(period.start, period.end, base).first;
-        final categories = await _txs.categorySpending(period.start, period.end);
-        final summary = {
-          'currency': base.code,
-          'income_minor': totals.income.minor,
-          'expenses_minor': totals.expenses.minor,
-          'net_minor': totals.net.minor,
-          'categories': categories,
-        };
-        final s = await _stamp();
-        await _db.into(_db.periodCloses).insert(PeriodClosesCompanion.insert(
-              id: s.id,
-              createdAt: s.now,
-              updatedAt: s.now,
-              hlc: s.hlc.toString(),
-              deviceId: _journal.deviceId,
-              periodStart: period.start,
-              periodEnd: period.end,
-              summary: jsonEncode(summary),
-            ));
-        await _journal.record(action: 'close', entity: 'period', entityId: s.id, hlc: s.hlc, after: summary);
-      });
-
-  /// Reopens a closed period after the user confirmed it.
-  Future<void> reopenPeriod(String id) => _db.transaction(() async {
-        final s = await _stamp(id);
-        await (_db.update(_db.periodCloses)..where((p) => p.id.equals(id)))
-            .write(PeriodClosesCompanion(reopenedAt: Value(s.now), hlc: Value(s.hlc.toString())));
-        await _journal.record(action: 'reopen', entity: 'period', entityId: id, hlc: s.hlc);
-      });
 }

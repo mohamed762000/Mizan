@@ -104,7 +104,6 @@ void main() {
       'Can I buy it?',
       'Bills & subscriptions',
       'Recurring',
-      'Close period',
     ]) {
       await openAndBack(tester, item);
     }
@@ -128,7 +127,7 @@ void main() {
     }
 
     // Removed features stay removed.
-    for (final gone in ['Zakat', 'Reconcile', 'Exchange rates', 'Activity log', 'Search']) {
+    for (final gone in ['Zakat', 'Reconcile', 'Exchange rates', 'Activity log', 'Search', 'Close period']) {
       expect(find.widgetWithText(ListTile, gone), findsNothing, reason: gone);
     }
     await disposeApp(tester, services);
@@ -155,7 +154,6 @@ void main() {
       '/budgets/can-buy',
       '/budgets/bills',
       '/budgets/recurring',
-      '/budgets/close',
       '/more/accounts',
       '/more/categories',
       '/more/reports',

@@ -27,7 +27,6 @@ void main() {
       '/more/help',
       '/more/about',
       '/budgets/emergency',
-      '/budgets/close',
       '/budgets/can-buy',
     ]) {
       expect(AppShell.showsQuickAdd(path), isFalse, reason: path);

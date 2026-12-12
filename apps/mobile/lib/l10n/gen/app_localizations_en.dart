@@ -581,10 +581,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errAccountArchived => 'This account is archived.';
 
   @override
-  String get errPeriodClosed =>
-      'This date is in a closed period. Reopen it first.';
-
-  @override
   String get errParentMissing =>
       'The original expense is missing or in the trash.';
 
@@ -1171,36 +1167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get periodCloseTitle => 'Close financial period';
-
-  @override
-  String periodCloseCurrent(String period) {
-    return 'Close $period';
-  }
-
-  @override
-  String get periodCloseHint =>
-      'Closing saves a final summary and blocks accidental changes. You can reopen it.';
-
-  @override
-  String get periodReopen => 'Reopen';
-
-  @override
-  String get periodReopenConfirm =>
-      'Reopen this period? Changes will be allowed again.';
-
-  @override
-  String get periodClosed => 'Closed';
-
-  @override
-  String get periodReopened => 'Reopened';
-
-  @override
-  String periodSummary(String income, String expenses, String net) {
-    return 'Income $income · Expenses $expenses · Net $net';
-  }
-
-  @override
   String get notificationsTitle => 'Notifications';
 
   @override
@@ -1263,9 +1229,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get menuRecurring => 'Recurring';
-
-  @override
-  String get menuPeriodClose => 'Close period';
 
   @override
   String get menuNotifications => 'Notifications';

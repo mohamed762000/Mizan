@@ -27,7 +27,6 @@ String errorText(Object error, AppLocalizations l) {
       TxError.accountMissing => l.errNoAccount,
       TxError.accountArchived => l.errAccountArchived,
       TxError.parentMissing || TxError.parentInTrash => l.errParentMissing,
-      TxError.periodClosed => l.errPeriodClosed,
       TxError.linkedToBillOrDebt => l.txLinkedHint,
       TxError.refundExceedsOriginal => l.errRefundExceeds,
     };

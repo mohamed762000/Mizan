@@ -581,9 +581,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errAccountArchived => 'هذا الحساب مؤرشف.';
 
   @override
-  String get errPeriodClosed => 'هذا التاريخ ضمن فترة مغلقة. أعد فتحها أولاً.';
-
-  @override
   String get errParentMissing => 'المصروف الأصلي غير موجود أو في السلة.';
 
   @override
@@ -1164,36 +1161,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get periodCloseTitle => 'إغلاق الفترة المالية';
-
-  @override
-  String periodCloseCurrent(String period) {
-    return 'إغلاق $period';
-  }
-
-  @override
-  String get periodCloseHint =>
-      'الإغلاق يحفظ ملخصاً نهائياً ويمنع التعديلات غير المقصودة. يمكنك إعادة فتحه.';
-
-  @override
-  String get periodReopen => 'إعادة فتح';
-
-  @override
-  String get periodReopenConfirm =>
-      'إعادة فتح الفترة؟ سيُسمح بالتعديل مرة أخرى.';
-
-  @override
-  String get periodClosed => 'مغلقة';
-
-  @override
-  String get periodReopened => 'أُعيد فتحها';
-
-  @override
-  String periodSummary(String income, String expenses, String net) {
-    return 'الدخل $income · المصروفات $expenses · الصافي $net';
-  }
-
-  @override
   String get notificationsTitle => 'الإشعارات';
 
   @override
@@ -1256,9 +1223,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get menuRecurring => 'العمليات المتكررة';
-
-  @override
-  String get menuPeriodClose => 'إغلاق الفترة';
 
   @override
   String get menuNotifications => 'الإشعارات';

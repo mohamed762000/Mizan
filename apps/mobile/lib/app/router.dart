@@ -178,10 +178,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                     path: 'recurring',
                     builder: (_, _) => const RecurringScreen(),
                   ),
-                  GoRoute(
-                    path: 'close',
-                    builder: (_, _) => const PeriodCloseScreen(),
-                  ),
                 ],
               ),
             ],

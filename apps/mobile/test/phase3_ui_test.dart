@@ -146,7 +146,7 @@ void main() {
     await tester.tap(find.text('Budgets').last);
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('quick-add')), findsNothing);
-    for (final item in ['Emergency fund', 'Close period', 'Can I buy it?']) {
+    for (final item in ['Emergency fund', 'Can I buy it?']) {
       final entry = find.widgetWithText(ListTile, item);
       await tester.scrollUntilVisible(
         entry,
