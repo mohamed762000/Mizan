@@ -148,18 +148,21 @@ class DebtDetailsScreen extends ConsumerWidget {
           ),
         ],
       ),
-      // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: debt.closed
+      // A full-width action pinned under the page, like the save button on
+      // forms, instead of a floating pill over the content.
+      bottomNavigationBar: debt.closed
           ? null
-          : FloatingActionButton.extended(
-              key: const ValueKey('debt-pay'),
-              onPressed: () => recordDebtPayment(context, ref, debt),
-              icon: Icon(payable ? Icons.payments_rounded : Icons.call_received_rounded),
-              label: Text(payable ? l.debtPay : l.debtCollect),
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.lg),
+              child: FilledButton.icon(
+                key: const ValueKey('debt-pay'),
+                onPressed: () => recordDebtPayment(context, ref, debt),
+                icon: Icon(payable ? Icons.payments_rounded : Icons.call_received_rounded),
+                label: Text(payable ? l.debtPay : l.debtCollect),
+              ),
             ),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.lg, Space.lg, Space.lg, 96),
+        padding: const EdgeInsets.all(Space.lg),
         children: [
           SectionCard(
             icon: Icons.handshake_rounded,
