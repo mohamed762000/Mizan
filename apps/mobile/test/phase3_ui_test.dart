@@ -147,14 +147,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('quick-add')), findsNothing);
     for (final item in ['Emergency fund', 'Can I buy it?']) {
-      final entry = find.widgetWithText(ListTile, item);
-      await tester.scrollUntilVisible(
-        entry,
-        200,
-        scrollable: find.descendant(of: find.byType(ListView).first, matching: find.byType(Scrollable)).first,
-      );
-      // Bring the row away from the bottom edge, where the (+) button floats.
-      await tester.drag(find.byType(ListView).first, const Offset(0, -300));
+      final entry = find.text(item);
+      await tester.ensureVisible(entry);
       await tester.pumpAndSettle();
       await tester.tap(entry);
       await tester.pumpAndSettle();

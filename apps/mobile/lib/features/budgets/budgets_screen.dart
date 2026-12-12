@@ -22,41 +22,100 @@ class BudgetsScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
-    final links = [
+    return Scaffold(
+      appBar: AppBar(title: Text(l.budgetsTitle)),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.xl),
+        children: [
+          const _MonthlyBudgetCard(),
+          const SizedBox(height: Space.lg),
+          _SectionLabel(l.budgetTools),
+          const SizedBox(height: Space.sm),
+          const _ToolsGrid(),
+          const SizedBox(height: Space.lg),
+          const _LimitsCard(),
+          const SizedBox(height: Space.md),
+          const _CategoryBudgetsCard(),
+          const SizedBox(height: Space.md),
+          const MonthlyPlanCard(),
+        ],
+      ),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Text(text, style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant));
+  }
+}
+
+/// The budget tools as tappable tiles, three to a row.
+class _ToolsGrid extends StatelessWidget {
+  const _ToolsGrid();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final tools = [
       (Icons.flag_rounded, l.menuGoals, '/budgets/goals'),
       (Icons.health_and_safety_rounded, l.menuEmergency, '/budgets/emergency'),
       (Icons.shopping_bag_rounded, l.menuCanBuy, '/budgets/can-buy'),
       (Icons.receipt_long_rounded, l.menuBills, '/budgets/bills'),
       (Icons.repeat_rounded, l.menuRecurring, '/budgets/recurring'),
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(l.budgetsTitle)),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 96),
-        children: [
-          const _MonthlyBudgetCard(),
-          const SizedBox(height: Space.md),
-          const _LimitsCard(),
-          const SizedBox(height: Space.md),
-          const _CategoryBudgetsCard(),
-          const SizedBox(height: Space.md),
-          const MonthlyPlanCard(),
-          const SizedBox(height: Space.md),
-          Card(
-            child: Column(
-              children: [
-                for (final (icon, label, route) in links)
-                  ListTile(
-                    leading: Icon(icon),
-                    title: Text(label),
-                    trailing: const Icon(Icons.chevron_right_rounded),
+    return LayoutBuilder(
+      builder: (context, c) {
+        const gap = Space.sm;
+        final columns = c.maxWidth >= 600 ? 5 : 3;
+        final width = (c.maxWidth - gap * (columns - 1)) / columns;
+        return Wrap(
+          alignment: WrapAlignment.center,
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final (icon, label, route) in tools)
+              SizedBox(
+                width: width,
+                height: 104,
+                child: Card(
+                  clipBehavior: Clip.antiAlias,
+                  child: InkWell(
+                    key: ValueKey('tool-$route'),
                     onTap: () => context.push(route),
+                    child: Padding(
+                      padding: const EdgeInsets.all(Space.sm),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CircleAvatar(
+                            radius: 20,
+                            backgroundColor: scheme.primary.withValues(alpha: 0.12),
+                            child: Icon(icon, size: 22, color: scheme.primary),
+                          ),
+                          const SizedBox(height: Space.sm),
+                          Text(
+                            label,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                          ),
+                        ],
+                      ),
+                    ),
                   ),
-              ],
-            ),
-          ),
-        ],
-      ),
+                ),
+              ),
+          ],
+        );
+      },
     );
   }
 }
@@ -87,49 +146,80 @@ class _MonthlyBudgetCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     final hidden = ref.watch(settingsProvider.select((s) => s.hideBalances));
     final status = ref.watch(monthlyBudgetStatusProvider);
     final budgets = ref.watch(budgetsProvider).value ?? const <Budget>[];
     final startDay = ref.watch(settingsProvider.select((s) => s.monthStartDay));
-    return SectionCard(
-      icon: Icons.pie_chart_rounded,
-      title: l.budgetMonthly,
-      trailing: TextButton(
-        key: const ValueKey('set-monthly-budget'),
-        onPressed: () => editBudget(context, ref, scope: 'month', current: findBudget(budgets, 'month')),
-        child: Text(l.budgetSet),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (status == null)
-            EmptyHint(l.budgetNone)
-          else ...[
-            Text(l.budgetSpentOf(moneyLabel(context, status.spent, hidden: hidden), moneyLabel(context, status.limit, hidden: hidden))),
-            const SizedBox(height: Space.sm),
-            BudgetBar(status),
-            const SizedBox(height: Space.sm),
-            Text(
-              status.remaining.isNegative
-                  ? l.budgetOver(moneyLabel(context, -status.remaining, hidden: hidden))
-                  : l.budgetRemaining(moneyLabel(context, status.remaining, hidden: hidden)),
-              style: TextStyle(color: status.remaining.isNegative ? Theme.of(context).colorScheme.error : null),
+    final over = status != null && status.remaining.isNegative;
+    return Card(
+      color: scheme.primary.withValues(alpha: 0.06),
+      child: Padding(
+        padding: const EdgeInsets.all(Space.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.pie_chart_rounded, size: 20, color: scheme.primary),
+                const SizedBox(width: Space.sm),
+                Expanded(child: Text(l.budgetMonthly, style: theme.textTheme.titleMedium)),
+                TextButton(
+                  key: const ValueKey('set-monthly-budget'),
+                  onPressed: () => editBudget(context, ref, scope: 'month', current: findBudget(budgets, 'month')),
+                  child: Text(status == null ? l.budgetSet : l.commonEdit),
+                ),
+              ],
             ),
-          ],
-          const Divider(height: Space.xl),
-          Row(
-            children: [
-              Expanded(child: Text(l.monthStartDay)),
-              DropdownButton<int>(
-                key: const ValueKey('month-start-day'),
-                value: startDay,
-                items: [for (var d = 1; d <= 28; d++) DropdownMenuItem(value: d, child: Text('$d'))],
-                onChanged: (v) => v == null ? null : ref.read(settingsProvider.notifier).setMonthStartDay(v),
+            const SizedBox(height: Space.sm),
+            if (status == null) ...[
+              Text(l.budgetNone, style: theme.textTheme.titleMedium),
+              const SizedBox(height: Space.xs),
+              EmptyHint(l.budgetSetHint),
+            ] else ...[
+              Text(
+                over
+                    ? l.budgetOver(moneyLabel(context, -status.remaining, hidden: hidden))
+                    : l.budgetRemaining(moneyLabel(context, status.remaining, hidden: hidden)),
+                style: theme.textTheme.headlineSmall?.copyWith(color: over ? scheme.error : null),
+              ),
+              const SizedBox(height: Space.md),
+              BudgetBar(status),
+              const SizedBox(height: Space.sm),
+              Row(
+                children: [
+                  Expanded(
+                    child: EmptyHint(l.budgetSpentOf(
+                      moneyLabel(context, status.spent, hidden: hidden),
+                      moneyLabel(context, status.limit, hidden: hidden),
+                    )),
+                  ),
+                  Text(
+                    l.budgetUsed(status.percent.round()),
+                    style: theme.textTheme.labelLarge?.copyWith(color: over ? scheme.error : scheme.primary),
+                  ),
+                ],
               ),
             ],
-          ),
-          EmptyHint(l.monthStartHint),
-        ],
+            const Divider(height: Space.xl),
+            Row(
+              children: [
+                Icon(Icons.event_rounded, size: 18, color: scheme.onSurfaceVariant),
+                const SizedBox(width: Space.sm),
+                Expanded(child: EmptyHint(l.monthStartDay)),
+                DropdownButton<int>(
+                  key: const ValueKey('month-start-day'),
+                  value: startDay,
+                  underline: const SizedBox.shrink(),
+                  borderRadius: BorderRadius.circular(Radii.control),
+                  items: [for (var d = 1; d <= 28; d++) DropdownMenuItem(value: d, child: Text('$d'))],
+                  onChanged: (v) => v == null ? null : ref.read(settingsProvider.notifier).setMonthStartDay(v),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -148,40 +238,63 @@ class _LimitsCard extends ConsumerWidget {
     final period = ref.watch(currentPeriodProvider);
     final month = ref.watch(periodTotalsProvider(period)).value;
     final days = today().difference(period.start).inDays + 1;
-    Widget row(String scope, String title, Money? spent, String Function(String) spentText) {
+    Widget tile(String scope, String title, Money? spent) {
       final b = findBudget(budgets, scope);
-      return ListTile(
-        contentPadding: EdgeInsets.zero,
-        title: Text(title),
-        subtitle: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (spent != null) Text(spentText(moneyLabel(context, spent, hidden: hidden))),
-            if (b != null && spent != null) ...[
-              const SizedBox(height: Space.xs),
-              BudgetBar(BudgetStatus(limit: b.amount, spent: spent)),
-            ],
-          ],
-        ),
-        trailing: TextButton(
-          onPressed: () => editBudget(context, ref, scope: scope, current: b),
-          child: Text(b == null ? l.budgetSet : moneyLabel(context, b.amount, hidden: hidden)),
+      final theme = Theme.of(context);
+      return Expanded(
+        child: Card(
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            key: ValueKey('limit-$scope'),
+            onTap: () => editBudget(context, ref, scope: scope, current: b),
+            child: Padding(
+              padding: const EdgeInsets.all(Space.md),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(title, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.onSurfaceVariant)),
+                  const SizedBox(height: Space.xs),
+                  Text(
+                    spent == null ? '—' : moneyLabel(context, spent, hidden: hidden),
+                    style: theme.textTheme.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: Space.sm),
+                  if (b != null && spent != null) ...[
+                    BudgetBar(BudgetStatus(limit: b.amount, spent: spent)),
+                    const SizedBox(height: Space.xs),
+                    EmptyHint(moneyLabel(context, b.amount, hidden: hidden)),
+                  ] else
+                    Text(l.budgetSet, style: theme.textTheme.labelLarge?.copyWith(color: theme.colorScheme.primary)),
+                ],
+              ),
+            ),
+          ),
         ),
       );
     }
 
-    return SectionCard(
-      icon: Icons.speed_rounded,
-      title: l.limitsTitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          row('day', l.limitDaily, todaySpent, l.limitToday),
-          row('week', l.limitWeekly, weekSpent, l.limitThisWeek),
-          if (month != null && days > 0)
-            EmptyHint(l.limitAverage(moneyLabel(context, Money(month.expenses.minor ~/ days, month.expenses.currency), hidden: hidden))),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _SectionLabel(l.limitsTitle),
+        const SizedBox(height: Space.sm),
+        IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              tile('day', l.limitDaily, todaySpent),
+              const SizedBox(width: Space.sm),
+              tile('week', l.limitWeekly, weekSpent),
+            ],
+          ),
+        ),
+        if (month != null && days > 0) ...[
+          const SizedBox(height: Space.sm),
+          EmptyHint(l.limitAverage(moneyLabel(context, Money(month.expenses.minor ~/ days, month.expenses.currency), hidden: hidden))),
         ],
-      ),
+      ],
     );
   }
 }
@@ -219,7 +332,10 @@ class _CategoryBudgetsCard extends ConsumerWidget {
                     final status = BudgetStatus(limit: b.amount, spent: Money(spending[b.categoryId] ?? 0, base));
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(categoryIcon(cat?.icon ?? '')),
+                      leading: CircleAvatar(
+                        backgroundColor: Theme.of(context).colorScheme.primary.withValues(alpha: 0.12),
+                        child: Icon(categoryIcon(cat?.icon ?? ''), color: Theme.of(context).colorScheme.primary),
+                      ),
                       title: Text(cat?.name(lang) ?? ''),
                       subtitle: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

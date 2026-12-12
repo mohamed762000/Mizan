@@ -113,18 +113,21 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
           ),
         ],
       ),
-      // Start side, so it never covers the shell's (+) button.
       body: Column(
         children: [
           Padding(
             padding: const EdgeInsets.all(Space.lg),
-            child: SegmentedButton<CategoryKind>(
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<CategoryKind>(
+              showSelectedIcon: false,
               segments: [
                 ButtonSegment(value: CategoryKind.expense, label: Text(l.txKindExpense)),
                 ButtonSegment(value: CategoryKind.income, label: Text(l.txKindIncome)),
               ],
               selected: {_kind},
               onSelectionChanged: (s) => setState(() => _kind = s.single),
+            ),
             ),
           ),
           Expanded(

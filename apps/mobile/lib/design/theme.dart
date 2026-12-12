@@ -106,6 +106,33 @@ abstract final class MizanTheme {
         contentPadding: const EdgeInsets.symmetric(horizontal: Space.lg),
       ),
       dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+      // One look for every filter and choice control in the app.
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: ButtonStyle(
+          visualDensity: VisualDensity.standard,
+          minimumSize: const WidgetStatePropertyAll(Size(0, 44)),
+          shape: WidgetStatePropertyAll(controlShape),
+          side: WidgetStatePropertyAll(BorderSide(color: scheme.outlineVariant)),
+          textStyle: WidgetStatePropertyAll(text.labelLarge?.copyWith(fontWeight: FontWeight.w600)),
+          backgroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? scheme.primary : scheme.surface,
+          ),
+          foregroundColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? scheme.onPrimary : scheme.onSurfaceVariant,
+          ),
+        ),
+      ),
+      chipTheme: base.chipTheme.copyWith(
+        showCheckmark: false,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Radii.control)),
+        side: BorderSide(color: scheme.outlineVariant),
+        backgroundColor: scheme.surface,
+        selectedColor: scheme.primary,
+        secondarySelectedColor: scheme.primary,
+        labelStyle: text.labelLarge?.copyWith(color: scheme.onSurfaceVariant),
+        secondaryLabelStyle: text.labelLarge?.copyWith(color: scheme.onPrimary, fontWeight: FontWeight.w600),
+        padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.xs),
+      ),
     );
   }
 }

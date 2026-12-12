@@ -3802,6 +3802,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Period'**
   String get txPeriod;
+
+  /// No description provided for @budgetTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning tools'**
+  String get budgetTools;
+
+  /// No description provided for @budgetUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% used'**
+  String budgetUsed(int percent);
+
+  /// No description provided for @budgetSetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Set an amount for the month to follow your spending.'**
+  String get budgetSetHint;
+
+  /// No description provided for @limitNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit'**
+  String get limitNone;
 }
 
 class _AppLocalizationsDelegate

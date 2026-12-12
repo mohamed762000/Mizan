@@ -98,14 +98,15 @@ void main() {
 
     await tab(tester, 'Budgets');
     expect(find.byKey(const ValueKey('quick-add')), findsNothing);
-    for (final item in [
-      'Savings goals',
-      'Emergency fund',
-      'Can I buy it?',
-      'Bills & subscriptions',
-      'Recurring',
-    ]) {
-      await openAndBack(tester, item);
+    for (final item in ['goals', 'emergency', 'can-buy', 'bills', 'recurring']) {
+      final tile = find.byKey(ValueKey('tool-/budgets/$item'));
+      await tester.ensureVisible(tile);
+      await tester.pumpAndSettle();
+      await tester.tap(tile);
+      await wait(tester);
+      expect(find.byType(BackButton), findsWidgets, reason: 'opened $item');
+      await tester.pageBack();
+      await wait(tester);
     }
 
     await tab(tester, 'More');

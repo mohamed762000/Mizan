@@ -2084,4 +2084,18 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get txPeriod => 'الفترة';
+
+  @override
+  String get budgetTools => 'أدوات التخطيط';
+
+  @override
+  String budgetUsed(int percent) {
+    return 'استُخدم $percent%';
+  }
+
+  @override
+  String get budgetSetHint => 'حدّد مبلغاً للشهر لمتابعة إنفاقك.';
+
+  @override
+  String get limitNone => 'بدون حد';
 }

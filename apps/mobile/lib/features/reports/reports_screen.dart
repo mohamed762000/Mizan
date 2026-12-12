@@ -10,6 +10,7 @@ import '../../data/export/report_export.dart';
 import '../../data/models.dart';
 import '../../data/repositories/planning_repository.dart';
 import '../../data/repositories/reports_repository.dart';
+import '../../design/filters.dart';
 import '../../design/formats.dart';
 import '../../design/money_text.dart';
 import '../../design/spacing.dart';
@@ -126,42 +127,43 @@ class ReportsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, 96),
         children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                for (final (r, label) in [
-                  (ReportRange.day, l.rangeDay),
-                  (ReportRange.week, l.rangeWeek),
-                  (ReportRange.month, l.rangeMonth),
-                  (ReportRange.year, l.rangeYear),
-                  (ReportRange.custom, l.rangeCustom),
-                ])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: Space.xs),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: kind == r,
-                      onSelected: (_) async {
-                        if (r != ReportRange.custom) return ref.read(reportRangeProvider.notifier).preset(r);
-                        final now = DateTime.now();
-                        final picked = await showDateRangePicker(
-                          context: context,
-                          firstDate: DateTime(now.year - 20),
-                          lastDate: DateTime(now.year + 5),
-                          initialDateRange: DateTimeRange(start: range.start, end: range.end.subtract(const Duration(days: 1))),
-                        );
-                        if (picked != null) {
-                          ref.read(reportRangeProvider.notifier).custom(
-                                DateRange(picked.start, DateTime(picked.end.year, picked.end.month, picked.end.day + 1)),
-                              );
-                        }
-                      },
-                    ),
-                  ),
-              ],
-            ),
+          FilterPill<ReportRange>(
+            key: const ValueKey('report-range'),
+            icon: Icons.date_range_rounded,
+            label: switch (kind) {
+              ReportRange.day => l.rangeDay,
+              ReportRange.week => l.rangeWeek,
+              ReportRange.month => l.rangeMonth,
+              ReportRange.year => l.rangeYear,
+              ReportRange.custom => l.rangeCustom,
+            },
+            active: true,
+            tooltip: l.txPeriod,
+            options: [
+              (ReportRange.day, l.rangeDay),
+              (ReportRange.week, l.rangeWeek),
+              (ReportRange.month, l.rangeMonth),
+              (ReportRange.year, l.rangeYear),
+              (ReportRange.custom, l.rangeCustom),
+            ],
+            selected: kind,
+            onSelected: (r) async {
+              if (r != ReportRange.custom) return ref.read(reportRangeProvider.notifier).preset(r);
+              final now = DateTime.now();
+              final picked = await showDateRangePicker(
+                context: context,
+                firstDate: DateTime(now.year - 20),
+                lastDate: DateTime(now.year + 5),
+                initialDateRange: DateTimeRange(start: range.start, end: range.end.subtract(const Duration(days: 1))),
+              );
+              if (picked != null) {
+                ref.read(reportRangeProvider.notifier).custom(
+                      DateRange(picked.start, DateTime(picked.end.year, picked.end.month, picked.end.day + 1)),
+                    );
+              }
+            },
           ),
+          const SizedBox(height: Space.xs),
           Row(
             children: [
               IconButton(

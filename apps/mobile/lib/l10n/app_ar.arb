@@ -617,5 +617,9 @@
   "autoBackupDone": "النسخة اتحفظت على الموبايل.",
   "autoBackupRestore": "استعادة",
   "txDeleteLinkedConfirm": "هذه الدفعة من فاتورة أو دين. حذفها يلغي الدفعة أيضاً: تعود الفاتورة مستحقة، أو يعود المبلغ إلى الدين.",
-  "txPeriod": "الفترة"
+  "txPeriod": "الفترة",
+  "budgetTools": "أدوات التخطيط",
+  "budgetUsed": "استُخدم {percent}%",
+  "budgetSetHint": "حدّد مبلغاً للشهر لمتابعة إنفاقك.",
+  "limitNone": "بدون حد"
 }

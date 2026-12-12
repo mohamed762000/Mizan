@@ -4,6 +4,7 @@ import 'package:mizan_core/mizan_core.dart';
 
 import '../../app/providers.dart';
 import '../../data/models.dart';
+import '../../design/filters.dart';
 import '../../design/formats.dart';
 import '../../design/money_text.dart';
 import '../../design/spacing.dart';
@@ -94,10 +95,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
               child: SegmentedButton<TxKind?>(
                 key: const ValueKey('tx-kind-filter'),
                 showSelectedIcon: false,
-                style: SegmentedButton.styleFrom(
-                  visualDensity: VisualDensity.compact,
-                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                ),
                 segments: [
                   for (final k in [null, TxKind.expense, TxKind.income, TxKind.transfer])
                     ButtonSegment(value: k, label: Text(k == null ? l.txAll : k.label(l), maxLines: 1)),
@@ -117,7 +114,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             child: Row(
               children: [
                 Expanded(
-                  child: _FilterPill<_PeriodChoice>(
+                  child: FilterPill<_PeriodChoice>(
                     key: const ValueKey('tx-period-filter'),
                     icon: Icons.calendar_month_rounded,
                     label: switch (_period) {
@@ -139,7 +136,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
                 if (accounts.length > 1) ...[
                   const SizedBox(width: Space.sm),
                   Expanded(
-                    child: _FilterPill<String?>(
+                    child: FilterPill<String?>(
                       key: const ValueKey('tx-account-filter'),
                       icon: Icons.account_balance_wallet_outlined,
                       label: accounts.where((a) => a.id == filter.accountId).firstOrNull?.name ?? l.txAccount,
@@ -178,68 +175,6 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A rounded drop-down button for one filter. Tinted when it narrows the
-/// list, so an active filter is visible at a glance.
-class _FilterPill<T> extends StatelessWidget {
-  const _FilterPill({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.active,
-    required this.tooltip,
-    required this.options,
-    required this.selected,
-    required this.onSelected,
-  });
-
-  final IconData icon;
-  final String label;
-  final bool active;
-  final String tooltip;
-  final List<(T, String)> options;
-  final T selected;
-  final ValueChanged<T> onSelected;
-
-  @override
-  Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    final fg = active ? scheme.onSecondaryContainer : scheme.onSurfaceVariant;
-    return PopupMenuButton<int>(
-      tooltip: tooltip,
-      position: PopupMenuPosition.under,
-      onSelected: (i) => onSelected(options[i].$1),
-      itemBuilder: (_) => [
-        for (var i = 0; i < options.length; i++)
-          CheckedPopupMenuItem(value: i, checked: options[i].$1 == selected, child: Text(options[i].$2)),
-      ],
-      child: Container(
-        height: 44,
-        padding: const EdgeInsetsDirectional.only(start: Space.md, end: Space.sm),
-        decoration: BoxDecoration(
-          color: active ? scheme.secondaryContainer : scheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(Radii.control),
-          border: Border.all(color: active ? scheme.secondaryContainer : scheme.outlineVariant),
-        ),
-        child: Row(
-          children: [
-            Icon(icon, size: 18, color: fg),
-            const SizedBox(width: Space.sm),
-            Expanded(
-              child: Text(
-                label,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
-              ),
-            ),
-            Icon(Icons.expand_more_rounded, size: 20, color: fg),
-          ],
-        ),
       ),
     );
   }

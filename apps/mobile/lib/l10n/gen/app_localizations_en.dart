@@ -2100,4 +2100,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get txPeriod => 'Period';
+
+  @override
+  String get budgetTools => 'Planning tools';
+
+  @override
+  String budgetUsed(int percent) {
+    return '$percent% used';
+  }
+
+  @override
+  String get budgetSetHint =>
+      'Set an amount for the month to follow your spending.';
+
+  @override
+  String get limitNone => 'No limit';
 }
