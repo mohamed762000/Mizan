@@ -98,6 +98,7 @@ Future<void> showAccountEditor(BuildContext context, WidgetRef ref, {Account? ac
   var type = account?.type ?? AccountType.cash;
   var currency = account?.currency ?? ref.read(settingsProvider).baseCurrency;
   await showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

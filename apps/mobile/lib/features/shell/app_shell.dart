@@ -12,7 +12,7 @@ import '../common/coming_soon_screen.dart';
 import '../debts/debts_screen.dart';
 
 /// Five-tab navigation (PRD §3) with the (+) button on every tab, except
-/// screens listed in [_noQuickAdd].
+/// where [showsQuickAdd] says no.
 /// Phones get a bottom bar; tablets get a side rail.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell, this.location = ''});
@@ -23,11 +23,15 @@ class AppShell extends ConsumerWidget {
   final String location;
 
   static const _noQuickAdd = {
-    Routes.advisor,
     '/budgets/emergency',
     '/budgets/close',
     '/budgets/can-buy',
   };
+
+  /// No (+) on the screens listed above, nor on any page opened from "More"
+  /// (the More list itself keeps it).
+  static bool showsQuickAdd(String location) =>
+      !_noQuickAdd.contains(location) && !location.startsWith('${Routes.more}/');
 
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
@@ -41,7 +45,7 @@ class AppShell extends ConsumerWidget {
       (Icons.handshake_outlined, Icons.handshake_rounded, l.navDebts),
       (Icons.menu_rounded, Icons.menu_open_rounded, l.navMore),
     ];
-    final showFab = !_noQuickAdd.contains(location);
+    final showFab = showsQuickAdd(location);
     final fab = FloatingActionButton(
       key: const ValueKey('quick-add'),
       tooltip: l.quickAdd,
@@ -95,6 +99,7 @@ class AppShell extends ConsumerWidget {
       (Feature.collectDebt, Icons.call_received_rounded, l.actionCollectDebt),
     ];
     final picked = await showModalBottomSheet<Feature>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(

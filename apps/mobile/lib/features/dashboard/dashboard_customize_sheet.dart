@@ -11,6 +11,7 @@ import 'dashboard_screen.dart';
 /// Show/hide and drag-to-reorder dashboard cards, saved immediately.
 Future<void> showDashboardCustomizeSheet(BuildContext context, List<DashboardCardPref> prefs) {
   return showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

@@ -202,6 +202,7 @@ class ReportsScreen extends ConsumerWidget {
   Future<void> _export(BuildContext context, WidgetRef ref, ReportData d) async {
     final l = AppLocalizations.of(context);
     final format = await showModalBottomSheet<ExportFormat>(
+      useRootNavigator: true,
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
@@ -514,6 +515,7 @@ Future<void> showReportBuilder(BuildContext context, WidgetRef ref) async {
   if (!context.mounted) return;
   Set<T> toggle<T>(Set<T> s, T v) => s.contains(v) ? ({...s}..remove(v)) : {...s, v};
   await showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

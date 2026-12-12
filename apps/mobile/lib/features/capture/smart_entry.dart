@@ -40,6 +40,7 @@ TxPrefill prefillFrom(
 }
 
 Future<void> showSmartEntry(BuildContext context) => showModalBottomSheet<void>(
+  useRootNavigator: true,
   context: context,
   isScrollControlled: true,
   showDragHandle: true,

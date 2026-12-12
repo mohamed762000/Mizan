@@ -428,6 +428,7 @@ Future<void> pickDebtAndPay(BuildContext context, WidgetRef ref, DebtDirection d
   final chosen = debts.length == 1
       ? debts.single
       : await showModalBottomSheet<Debt>(
+          useRootNavigator: true,
           context: context,
           showDragHandle: true,
           builder: (sheet) => ListView(

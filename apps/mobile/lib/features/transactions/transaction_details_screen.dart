@@ -219,6 +219,7 @@ Future<void> showRefundSheet(BuildContext context, WidgetRef ref, Tx expense) as
   if (accounts.every((a) => a.id != accountId) && accounts.isNotEmpty) accountId = accounts.first.id;
 
   await showModalBottomSheet<void>(
+    useRootNavigator: true,
     context: context,
     isScrollControlled: true,
     showDragHandle: true,

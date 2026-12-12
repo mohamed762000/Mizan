@@ -162,6 +162,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
 
   Future<void> _join() async {
     final code = await showModalBottomSheet<String>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
@@ -182,6 +183,7 @@ class _SyncScreenState extends ConsumerState<SyncScreen> {
 
   Future<void> _addDevice() async {
     await showModalBottomSheet<void>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,

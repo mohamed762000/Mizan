@@ -157,6 +157,7 @@ String planErrorText(Object e, AppLocalizations l) {
 /// Opens a bottom sheet with standard padding for forms.
 Future<T?> showFormSheet<T>(BuildContext context, Widget Function(BuildContext sheet, StateSetter setState) builder) =>
     showModalBottomSheet<T>(
+      useRootNavigator: true,
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
