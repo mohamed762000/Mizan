@@ -22,8 +22,9 @@ class MizanApp extends ConsumerStatefulWidget {
 class _MizanAppState extends ConsumerState<MizanApp> with WidgetsBindingObserver {
   static const _privacy = MethodChannel('mizan/privacy');
 
-  /// True while the app is not in front: a cover hides balances in the app
-  /// switcher (iOS cannot block screenshots; Android also uses FLAG_SECURE).
+  /// True while the app is in the background: a cover hides balances in the
+  /// app switcher (iOS cannot block screenshots; Android also uses
+  /// FLAG_SECURE). Never shown for screenshots the person takes.
   bool _covered = false;
   DateTime? _leftAt;
   Timer? _startSync;
@@ -70,7 +71,12 @@ class _MizanAppState extends ConsumerState<MizanApp> with WidgetsBindingObserver
         setState(() => _covered = false);
         unawaited(syncQuietly(ref.read(syncEngineProvider)));
       case AppLifecycleState.inactive:
-        setState(() => _covered = true);
+        // On Android a screenshot or the notification shade also makes the
+        // app briefly inactive; covering then put the logo in screenshots.
+        // Android hides the app switcher preview with FLAG_SECURE (or the
+        // cover below on pause), so it is only needed here on iOS, where the
+        // switcher snapshot is taken while inactive.
+        if (defaultTargetPlatform != TargetPlatform.android) setState(() => _covered = true);
       case AppLifecycleState.hidden || AppLifecycleState.paused:
         _leftAt ??= DateTime.now();
         setState(() => _covered = true);
