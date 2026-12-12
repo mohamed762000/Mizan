@@ -23,10 +23,11 @@ class TransactionDetailsScreen extends ConsumerWidget {
 
   Future<void> _delete(BuildContext context, WidgetRef ref, Tx tx) async {
     final l = AppLocalizations.of(context);
+    final linked = const {'bill', 'installment'}.contains(tx.origin);
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => AlertDialog(
-        content: Text(l.txDeleteConfirm),
+        content: Text(linked ? l.txDeleteLinkedConfirm : l.txDeleteConfirm),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(l.commonCancel)),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(l.txDelete)),
@@ -35,8 +36,18 @@ class TransactionDetailsScreen extends ConsumerWidget {
     );
     if (ok != true || !context.mounted) return;
     final messenger = ScaffoldMessenger.of(context);
-    final repo = ref.read(servicesProvider).transactions;
+    final services = ref.read(servicesProvider);
+    final repo = services.transactions;
     try {
+      if (linked) {
+        // Undo the bill or debt payment too, so they stay consistent.
+        if (!await services.planning.deleteLinkedTransaction(tx.id)) {
+          await repo.delete(tx.id, allowLinked: true);
+        }
+        if (context.mounted) context.pop();
+        messenger.showSnackBar(SnackBar(content: Text(l.txDeleted)));
+        return;
+      }
       await repo.delete(tx.id);
       if (context.mounted) context.pop();
       messenger.showSnackBar(SnackBar(
@@ -95,9 +106,7 @@ class TransactionDetailsScreen extends ConsumerWidget {
               key: const ValueKey('tx-delete'),
               tooltip: l.txDelete,
               icon: const Icon(Icons.delete_outline_rounded),
-              onPressed: linked
-                  ? () => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.txLinkedHint)))
-                  : () => _delete(context, ref, tx),
+              onPressed: () => _delete(context, ref, tx),
             ),
         ],
       ),

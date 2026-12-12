@@ -3856,6 +3856,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restore'**
   String get autoBackupRestore;
+
+  /// No description provided for @txDeleteLinkedConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment came from a bill or debt. Deleting it also undoes the payment: the bill becomes due again, or the amount goes back on the debt.'**
+  String get txDeleteLinkedConfirm;
 }
 
 class _AppLocalizationsDelegate

@@ -2116,4 +2116,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get autoBackupRestore => 'استعادة';
+
+  @override
+  String get txDeleteLinkedConfirm =>
+      'الدفعة دي جاية من فاتورة أو دين. لو مسحتها، الدفعة هتتلغي كمان: الفاتورة هترجع مستحقة، أو المبلغ هيرجع على الدين.';
 }

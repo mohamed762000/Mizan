@@ -735,6 +735,27 @@ class PlanningRepository {
     });
   }
 
+  /// Deletes a transaction that a bill or debt payment created, by undoing
+  /// that payment: the bill becomes due again, or the amount goes back on
+  /// the debt. Returns false when [txId] is not linked to either.
+  Future<bool> deleteLinkedTransaction(String txId) async {
+    final due = await (_db.select(_db.billDues)
+          ..where((d) => d.transactionId.equals(txId) & d.status.equals('paid')))
+        .getSingleOrNull();
+    if (due != null) {
+      await undoBillPayment(due.id);
+      return true;
+    }
+    final payment = await (_db.select(_db.debtPayments)
+          ..where((p) => p.transactionId.equals(txId) & p.deletedAt.isNull()))
+        .getSingleOrNull();
+    if (payment != null) {
+      await undoDebtPayment(payment.id);
+      return true;
+    }
+    return false;
+  }
+
   /// Undoes a bill payment: the due becomes unpaid and its expense goes to
   /// the trash (restorable for 30 days).
   Future<void> undoBillPayment(String dueId) => _db.transaction(() async {

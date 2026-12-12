@@ -62,6 +62,16 @@ void main() {
       expect((await plan.watchDues().first).first.status, 'due');
     });
 
+    test('deleting a bill expense from the transaction undoes the payment', () async {
+      await plan.saveBill(name: 'Water', type: 'water', amount: e(20000), frequency: Frequency.monthly, nextDue: DateTime(2026, 6, 7));
+      final due = (await plan.watchDues().first).single;
+      final txId = await plan.payBill(dueId: due.id, accountId: cash, baseCurrency: egp, at: DateTime(2026, 6, 7));
+      expect(await plan.deleteLinkedTransaction(txId), isTrue);
+      expect((await june()).expenses, e(0));
+      expect((await plan.watchDues().first).first.status, 'due');
+      expect(await plan.deleteLinkedTransaction('not-linked'), isFalse);
+    });
+
     test('cancelling a bill keeps the paid expense', () async {
       final id = await plan.saveBill(name: 'Gym', type: 'digital', amount: e(50000), frequency: Frequency.monthly, nextDue: DateTime(2026, 6, 1));
       final due = (await plan.watchDues().first).single;
@@ -108,6 +118,18 @@ void main() {
       expect(debt.closed, isFalse);
       expect((await june()).income, e(0));
     });
+  });
+
+  test('deleting a debt payment from the transaction puts the amount back on the debt', () async {
+    final id = await plan.createDebt(direction: DebtDirection.payable, counterparty: 'Shop', total: e(90000));
+    await plan.recordDebtPayment(debtId: id, amount: e(30000), accountId: cash, baseCurrency: egp, at: DateTime(2026, 6, 4));
+    var debt = (await plan.watchDebts().first).single;
+    final txId = debt.payments.single.transactionId!;
+    expect(await plan.deleteLinkedTransaction(txId), isTrue);
+    debt = (await plan.watchDebts().first).single;
+    expect(debt.remaining, e(90000));
+    expect(debt.payments, isEmpty);
+    expect((await june()).expenses, e(0));
   });
 
   group('budgets', () {

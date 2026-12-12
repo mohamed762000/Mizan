@@ -1272,5 +1272,6 @@
   "autoBackupIntro": "Once a day, while the app is open, MIZAN saves an encrypted copy on this phone and keeps the last 7. They protect you from mistakes on this phone, but they can't be opened on another phone: for a new phone, use a backup file or sync.",
   "autoBackupNow": "Back up now",
   "autoBackupDone": "Backup saved on this phone.",
-  "autoBackupRestore": "Restore"
+  "autoBackupRestore": "Restore",
+  "txDeleteLinkedConfirm": "This payment came from a bill or debt. Deleting it also undoes the payment: the bill becomes due again, or the amount goes back on the debt."
 }
