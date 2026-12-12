@@ -29,20 +29,20 @@ class DebtsScreen extends ConsumerWidget {
         builder: (context) => Scaffold(
           appBar: AppBar(
             title: Text(l.debtsTitle),
+            // Same place and icon as the accounts screen: add sits in the top bar.
+            actions: [
+              IconButton(
+                key: const ValueKey('debt-add'),
+                tooltip: l.debtAdd,
+                icon: const Icon(Icons.add_circle_outline_rounded),
+                onPressed: () => createDebt(
+                  context,
+                  ref,
+                  DefaultTabController.of(context).index == 0 ? DebtDirection.payable : DebtDirection.receivable,
+                ),
+              ),
+            ],
             bottom: TabBar(tabs: [Tab(text: l.debtPayable), Tab(text: l.debtReceivable)]),
-          ),
-          // Start side, so it never covers the shell's (+) button.
-          floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-          floatingActionButton: FloatingActionButton.extended(
-            key: const ValueKey('debt-add'),
-            heroTag: 'debt-add',
-            onPressed: () => createDebt(
-              context,
-              ref,
-              DefaultTabController.of(context).index == 0 ? DebtDirection.payable : DebtDirection.receivable,
-            ),
-            icon: const Icon(Icons.add_rounded),
-            label: Text(l.debtAdd),
           ),
           body: const TabBarView(
             children: [_DebtList(DebtDirection.payable), _DebtList(DebtDirection.receivable)],

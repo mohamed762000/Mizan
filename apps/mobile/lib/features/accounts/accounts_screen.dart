@@ -47,14 +47,6 @@ class _AccountsScreenState extends ConsumerState<AccountsScreen> {
           ),
         ],
       ),
-      // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('account-add'),
-        onPressed: () => showAccountEditor(context, ref),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.accountAdd),
-      ),
       body: accounts.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (_, _) => Center(child: EmptyHint(l.commonError)),
