@@ -309,6 +309,7 @@ Future<void> createDebt(BuildContext context, WidgetRef ref, DebtDirection direc
               decoration: InputDecoration(labelText: l.debtInstallmentCount),
             ),
           DropdownButtonFormField<Frequency>(
+            isExpanded: true,
             initialValue: frequency,
             decoration: InputDecoration(labelText: l.debtFrequency),
             items: [

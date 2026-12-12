@@ -402,6 +402,7 @@ class _TransactionEditorScreenState extends ConsumerState<TransactionEditorScree
                       Expanded(
                         flex: 2,
                         child: DropdownButtonFormField<Currency>(
+                          isExpanded: true,
                           initialValue: currency,
                           decoration: InputDecoration(labelText: l.txCurrency),
                           items: [for (final c in Currencies.all) DropdownMenuItem(value: c, child: Text(c.code))],

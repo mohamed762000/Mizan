@@ -242,7 +242,7 @@ Future<void> showRefundSheet(BuildContext context, WidgetRef ref, Tx expense) as
     builder: (sheet) => StatefulBuilder(
       builder: (sheet, setState) => Padding(
         padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, MediaQuery.viewInsetsOf(sheet).bottom + Space.lg),
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -253,6 +253,7 @@ Future<void> showRefundSheet(BuildContext context, WidgetRef ref, Tx expense) as
             AmountField(key: const ValueKey('refund-amount'), controller: amount, label: l.txAmount, currency: expense.amount.currency),
             const SizedBox(height: Space.sm),
             DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: accountId,
               decoration: InputDecoration(labelText: l.txAccount),
               items: [for (final a in accounts) DropdownMenuItem(value: a.id, child: Text(a.name))],
@@ -295,9 +296,10 @@ Future<void> showRefundSheet(BuildContext context, WidgetRef ref, Tx expense) as
               child: Text(l.commonSave),
             ),
           ],
-        ),
+        )),
       ),
     ),
   );
-  amount.dispose();
+  // No dispose(): the closing animation still draws the field after the
+  // await returns; the controller is freed with the form.
 }

@@ -240,13 +240,18 @@ Future<void> editBill(BuildContext context, WidgetRef ref, {Bill? bill}) async {
         TextField(key: const ValueKey('bill-name'), controller: name, decoration: InputDecoration(labelText: l.billName)),
         const SizedBox(height: Space.sm),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: type,
           decoration: InputDecoration(labelText: l.billType),
           items: [
             for (final t in billTypes)
               DropdownMenuItem(
                 value: t,
-                child: Row(children: [Icon(billTypeIcon(t), size: 18), const SizedBox(width: Space.sm), Text(billTypeLabel(t, l))]),
+                child: Row(children: [
+                  Icon(billTypeIcon(t), size: 18),
+                  const SizedBox(width: Space.sm),
+                  Flexible(child: Text(billTypeLabel(t, l), overflow: TextOverflow.ellipsis)),
+                ]),
               ),
           ],
           onChanged: (v) => setState(() {
@@ -257,19 +262,28 @@ Future<void> editBill(BuildContext context, WidgetRef ref, {Bill? bill}) async {
         const SizedBox(height: Space.sm),
         Row(
           children: [
-            Expanded(child: AmountField(key: const ValueKey('bill-amount'), controller: amount, label: l.txAmount, currency: currency)),
+            Expanded(
+              flex: 3,
+              child: AmountField(key: const ValueKey('bill-amount'), controller: amount, label: l.txAmount, currency: currency),
+            ),
             if (bill == null) ...[
               const SizedBox(width: Space.sm),
-              DropdownButton<Currency>(
-                value: currency,
-                items: [for (final c in Currencies.all) DropdownMenuItem(value: c, child: Text(c.code))],
-                onChanged: (v) => setState(() => currency = v ?? currency),
+              Expanded(
+                flex: 2,
+                child: DropdownButtonFormField<Currency>(
+                  isExpanded: true,
+                  initialValue: currency,
+                  decoration: InputDecoration(labelText: l.txCurrency),
+                  items: [for (final c in Currencies.all) DropdownMenuItem(value: c, child: Text(c.code))],
+                  onChanged: (v) => setState(() => currency = v ?? currency),
+                ),
               ),
             ],
           ],
         ),
         const SizedBox(height: Space.sm),
         DropdownButtonFormField<Frequency>(
+          isExpanded: true,
           initialValue: frequency,
           decoration: InputDecoration(labelText: l.debtFrequency),
           items: [

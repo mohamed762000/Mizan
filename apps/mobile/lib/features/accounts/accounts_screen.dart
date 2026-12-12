@@ -105,7 +105,7 @@ Future<void> showAccountEditor(BuildContext context, WidgetRef ref, {Account? ac
     builder: (sheet) => StatefulBuilder(
       builder: (sheet, setState) => Padding(
         padding: EdgeInsets.fromLTRB(Space.lg, 0, Space.lg, MediaQuery.viewInsetsOf(sheet).bottom + Space.lg),
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -118,17 +118,23 @@ Future<void> showAccountEditor(BuildContext context, WidgetRef ref, {Account? ac
             ),
             const SizedBox(height: Space.sm),
             DropdownButtonFormField<AccountType>(
+              isExpanded: true,
               initialValue: type,
               decoration: InputDecoration(labelText: l.accountType),
               items: [
                 for (final t in AccountType.values)
-                  DropdownMenuItem(value: t, child: Row(children: [Icon(t.icon, size: 18), const SizedBox(width: Space.sm), Text(t.label(l))])),
+                  DropdownMenuItem(value: t, child: Row(children: [
+                    Icon(t.icon, size: 18),
+                    const SizedBox(width: Space.sm),
+                    Flexible(child: Text(t.label(l), overflow: TextOverflow.ellipsis)),
+                  ])),
               ],
               onChanged: (v) => setState(() => type = v ?? type),
             ),
             if (account == null) ...[
               const SizedBox(height: Space.sm),
               DropdownButtonFormField<Currency>(
+                isExpanded: true,
                 initialValue: currency,
                 decoration: InputDecoration(labelText: l.accountCurrency),
                 items: [for (final c in Currencies.all) DropdownMenuItem(value: c, child: Text(c.code))],
@@ -160,10 +166,10 @@ Future<void> showAccountEditor(BuildContext context, WidgetRef ref, {Account? ac
               child: Text(l.commonSave),
             ),
           ],
-        ),
+        )),
       ),
     ),
   );
-  name.dispose();
-  opening.dispose();
+  // No dispose(): the closing animation still draws the field after the
+  // await returns; the controller is freed with the form.
 }

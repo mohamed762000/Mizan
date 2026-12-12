@@ -75,44 +75,54 @@ class _ToolsGrid extends StatelessWidget {
         const gap = Space.sm;
         final columns = c.maxWidth >= 600 ? 5 : 3;
         final width = (c.maxWidth - gap * (columns - 1)) / columns;
-        return Wrap(
-          alignment: WrapAlignment.center,
-          spacing: gap,
-          runSpacing: gap,
-          children: [
-            for (final (icon, label, route) in tools)
-              SizedBox(
-                width: width,
-                height: 104,
-                child: Card(
-                  clipBehavior: Clip.antiAlias,
-                  child: InkWell(
-                    key: ValueKey('tool-$route'),
-                    onTap: () => context.push(route),
-                    child: Padding(
-                      padding: const EdgeInsets.all(Space.sm),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          CircleAvatar(
-                            radius: 20,
-                            backgroundColor: scheme.primary.withValues(alpha: 0.12),
-                            child: Icon(icon, size: 22, color: scheme.primary),
-                          ),
-                          const SizedBox(height: Space.sm),
-                          Text(
-                            label,
-                            textAlign: TextAlign.center,
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
-                          ),
-                        ],
-                      ),
+        Widget tile(IconData icon, String label, String route) => SizedBox(
+              width: width,
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  key: ValueKey('tool-$route'),
+                  onTap: () => context.push(route),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Space.sm, vertical: Space.md),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CircleAvatar(
+                          radius: 20,
+                          backgroundColor: scheme.primary.withValues(alpha: 0.12),
+                          child: Icon(icon, size: 22, color: scheme.primary),
+                        ),
+                        const SizedBox(height: Space.sm),
+                        Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          style: Theme.of(context).textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
+            );
+        // Rows of [columns] tiles; each row as tall as its tallest tile (so
+        // large text never spills out), the last row centered.
+        return Column(
+          children: [
+            for (var start = 0; start < tools.length; start += columns) ...[
+              if (start > 0) const SizedBox(height: gap),
+              IntrinsicHeight(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (k, (icon, label, route)) in tools.skip(start).take(columns).indexed) ...[
+                      if (k > 0) const SizedBox(width: gap),
+                      tile(icon, label, route),
+                    ],
+                  ],
+                ),
+              ),
+            ],
           ],
         );
       },
@@ -424,7 +434,14 @@ class MonthlyPlanCard extends ConsumerWidget {
           child: Row(
             children: [
               Expanded(child: Text(label, style: bold ? theme.textTheme.titleSmall : null)),
-              Text(m(v), textDirection: TextDirection.ltr, style: bold ? theme.textTheme.titleSmall : null),
+              const SizedBox(width: Space.sm),
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(m(v), textDirection: TextDirection.ltr, style: bold ? theme.textTheme.titleSmall : null),
+                ),
+              ),
             ],
           ),
         );

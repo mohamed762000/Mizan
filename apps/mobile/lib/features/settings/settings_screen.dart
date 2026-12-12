@@ -79,6 +79,7 @@ class SettingsScreen extends ConsumerWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: Space.sm),
                     child: DropdownButtonFormField<int>(
+                      isExpanded: true,
                       key: const ValueKey('lock-timeout'),
                       initialValue: settings.lockTimeoutSeconds,
                       decoration: InputDecoration(labelText: l.lockAfter),

@@ -48,7 +48,11 @@ class AppShell extends ConsumerWidget {
       child: const Icon(Icons.add_rounded, size: 30),
     );
 
-    final wide = MediaQuery.sizeOf(context).width >= kTabletBreakpoint;
+    // Side rail on tablets only: a phone held sideways is wide but too
+    // short for five labelled tabs and the (+) button, so it keeps the
+    // bottom bar.
+    final screen = MediaQuery.sizeOf(context);
+    final wide = screen.width >= kTabletBreakpoint && screen.height >= 560;
     if (wide) {
       return Scaffold(
         body: Row(
@@ -72,13 +76,18 @@ class AppShell extends ConsumerWidget {
     return Scaffold(
       body: shell,
       floatingActionButton: showFab ? fab : null,
-      bottomNavigationBar: NavigationBar(
+      // Five short labels side by side: very large system text would wrap
+      // them, so the bar caps its own text size (pages still scale fully).
+      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+        maxScaleFactor: 1.3,
+        child: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: _select,
         destinations: [
           for (final (icon, selected, label) in destinations)
             NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
         ],
+      ),
       ),
     );
   }
@@ -98,7 +107,7 @@ class AppShell extends ConsumerWidget {
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             for (final (feature, icon, label) in actions)
@@ -109,7 +118,7 @@ class AppShell extends ConsumerWidget {
               ),
             const SizedBox(height: Space.sm),
           ],
-        ),
+        )),
       ),
     );
     if (picked == null || !context.mounted) return;

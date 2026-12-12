@@ -132,6 +132,7 @@ Future<void> editRecurrence(BuildContext context, WidgetRef ref, {Recurrence? it
         TextField(controller: description, decoration: InputDecoration(labelText: l.txDescription)),
         const SizedBox(height: Space.sm),
         DropdownButtonFormField<Frequency>(
+          isExpanded: true,
           initialValue: frequency,
           decoration: InputDecoration(labelText: l.debtFrequency),
           items: [

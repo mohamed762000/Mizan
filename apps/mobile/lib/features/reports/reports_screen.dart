@@ -208,7 +208,7 @@ class ReportsScreen extends ConsumerWidget {
       context: context,
       showDragHandle: true,
       builder: (sheet) => SafeArea(
-        child: Column(
+        child: SingleChildScrollView(child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Padding(padding: const EdgeInsets.all(Space.md), child: EmptyHint(l.exportHint)),
@@ -216,7 +216,7 @@ class ReportsScreen extends ConsumerWidget {
             ListTile(leading: const Icon(Icons.grid_on_rounded), title: Text(l.exportExcel), onTap: () => Navigator.pop(sheet, ExportFormat.xlsx)),
             ListTile(leading: const Icon(Icons.description_rounded), title: Text(l.exportCsv), onTap: () => Navigator.pop(sheet, ExportFormat.csv)),
           ],
-        ),
+        )),
       ),
     );
     if (format == null || !context.mounted) return;
@@ -310,7 +310,14 @@ class _ReportBody extends ConsumerWidget {
                       Row(
                         children: [
                           Expanded(child: Text(name(x.key), overflow: TextOverflow.ellipsis)),
-                          Text('${m(x.amount)} · ${x.share}%', textDirection: TextDirection.ltr),
+                          const SizedBox(width: Space.sm),
+                          Flexible(
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              alignment: AlignmentDirectional.centerEnd,
+                              child: Text('${m(x.amount)} · ${x.share}%', textDirection: TextDirection.ltr),
+                            ),
+                          ),
                         ],
                       ),
                       const SizedBox(height: 2),

@@ -72,7 +72,8 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
         await repo.rename(category.id, name.text);
       }
     }
-    name.dispose();
+    // No dispose(): the closing animation still draws the field after the
+    // await returns; the controller is freed with the form.
   }
 
   Future<void> _delete(Category c) async {

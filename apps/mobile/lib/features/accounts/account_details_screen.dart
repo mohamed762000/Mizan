@@ -66,8 +66,8 @@ class AccountDetailsScreen extends ConsumerWidget {
         messenger.showSnackBar(SnackBar(content: Text(errorText(e, l))));
       }
     }
-    actual.dispose();
-    note.dispose();
+    // No dispose(): the closing animation still draws the field after the
+    // await returns; the controller is freed with the form.
   }
 
   Future<ExchangeRate?> _rateFor(WidgetRef ref, Currency currency) {
