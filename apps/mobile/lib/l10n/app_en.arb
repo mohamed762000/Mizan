@@ -1188,7 +1188,6 @@
     }
   },
   "secureScreenTitle": "Block screenshots",
-  "secureScreenHint": "Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.",
   "lockSetupHint": "Set a PIN from the setup screens to turn on the app lock.",
   "settingsDataTitle": "Backup and devices",
   "backupTitle": "Encrypted backup",

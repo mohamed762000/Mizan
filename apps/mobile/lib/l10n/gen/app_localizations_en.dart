@@ -1982,10 +1982,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get secureScreenTitle => 'Block screenshots';
 
   @override
-  String get secureScreenHint =>
-      'Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.';
-
-  @override
   String get lockSetupHint =>
       'Set a PIN from the setup screens to turn on the app lock.';
 

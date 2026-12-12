@@ -1969,10 +1969,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get secureScreenTitle => 'منع لقطات الشاشة';
 
   @override
-  String get secureScreenHint =>
-      'أندرويد بيمنع لقطات الشاشة ويخفي ميزان في التطبيقات الأخيرة. آيفون مفيهوش منع للقطات الشاشة، فميزان بيغطي شاشته في مبدّل التطبيقات بدل كده.';
-
-  @override
   String get lockSetupHint =>
       'لتفعيل قفل التطبيق، حدد رمز PIN من شاشات الإعداد.';
 

@@ -3617,12 +3617,6 @@ abstract class AppLocalizations {
   /// **'Block screenshots'**
   String get secureScreenTitle;
 
-  /// No description provided for @secureScreenHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Android blocks screenshots and hides MIZAN in recent apps. iPhone cannot block screenshots; MIZAN covers its screen in the app switcher instead.'**
-  String get secureScreenHint;
-
   /// No description provided for @lockSetupHint.
   ///
   /// In en, this message translates to:

@@ -99,7 +99,6 @@ class SettingsScreen extends ConsumerWidget {
                   value: settings.secureScreen,
                   onChanged: controller.setSecureScreen,
                 ),
-                EmptyHint(l.secureScreenHint),
               ],
             ),
           ),
