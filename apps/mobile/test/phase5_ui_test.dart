@@ -23,7 +23,7 @@ void main() {
   }
 
   testWidgets(
-    'advisor explains missing data and previews AI payload before sending',
+    'advisor explains missing data and has no AI question section',
     (tester) async {
       final services = await readyServices();
       await pumpApp(tester, services);
@@ -33,53 +33,8 @@ void main() {
       // With no history the score is not invented.
       expect(find.textContaining('full months of transactions'), findsWidgets);
 
-      final toggle = find.byKey(const ValueKey('ai-enable'));
-      await settle(
-        tester,
-        () => Future<void>.delayed(const Duration(milliseconds: 300)),
-      );
-      await tester.dragUntilVisible(
-        toggle,
-        find.byType(ListView).first,
-        const Offset(0, -300),
-      );
-      await tester.ensureVisible(toggle);
-      await tester.pumpAndSettle();
-      await tester.tap(toggle);
-      await settle(
-        tester,
-        () => Future<void>.delayed(const Duration(milliseconds: 100)),
-      );
-      final question = find.byKey(const ValueKey('ai-question'));
-      await tester.ensureVisible(question);
-      await tester.enterText(question, 'How am I doing?');
-      final preview = find.text('Preview what will be sent');
-      await tester.ensureVisible(preview);
-      await tester.pumpAndSettle();
-      await tester.tap(preview);
-      await tester.pumpAndSettle();
-      // The exact JSON is shown, and nothing leaves the device until confirmed.
-      expect(
-        find.textContaining('"question": "How am I doing?"'),
-        findsOneWidget,
-      );
-      final send = find.byKey(const ValueKey('ai-confirm-send'));
-      await tester.dragUntilVisible(
-        send,
-        find.byType(ListView).last,
-        const Offset(0, -300),
-      );
-      expect(send, findsOneWidget);
-      final cancel = find.widgetWithText(TextButton, 'Cancel');
-      await tester.dragUntilVisible(
-        cancel,
-        find.byType(ListView).last,
-        const Offset(0, -300),
-      );
-      await tester.pumpAndSettle();
-      await tester.tap(cancel);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('ai-confirm-send')), findsNothing);
+      // The "ask the AI assistant" section was removed: nothing is sent.
+      expect(find.text('Ask the AI assistant'), findsNothing);
       await disposeApp(tester, services);
     },
     timeout: timeout,

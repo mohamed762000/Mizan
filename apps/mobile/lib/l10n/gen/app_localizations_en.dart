@@ -1786,57 +1786,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiTitle => 'Ask the AI assistant';
-
-  @override
-  String get aiOff =>
-      'Off. Turn it on to ask questions. Nothing is sent until you approve each question.';
-
-  @override
-  String get aiEnable => 'Use the AI assistant';
-
-  @override
-  String get aiPrivacy =>
-      'When you ask, your question and the summary numbers shown in the preview are sent to MIZAN\'s server and then to Google Gemini (free tier). Google may use this text to improve its products, including training its models, and people at Google may review it. Account names, card numbers, receipts and messages are never sent. Don\'t type personal details in your question.';
-
-  @override
-  String get aiQuestionHint => 'e.g. Why did my spending rise this month?';
-
-  @override
-  String get aiPreview => 'Preview what will be sent';
-
-  @override
-  String get aiSend => 'Send';
-
-  @override
-  String get aiAnswerNote =>
-      'AI answer. It explains your numbers; it does not change anything. Check important decisions yourself.';
-
-  @override
-  String aiLeft(int count) {
-    return '$count questions left today';
-  }
-
-  @override
-  String get aiNotConfigured =>
-      'The AI assistant is not set up on the server yet.';
-
-  @override
-  String get aiOffline => 'No connection. Try again later.';
-
-  @override
-  String get aiDailyLimit => 'Today\'s limit of 20 questions is used up.';
-
-  @override
-  String get aiBusy => 'The assistant is busy. Try again in a minute.';
-
-  @override
-  String get aiRefused => 'The assistant could not answer this question.';
-
-  @override
-  String get aiFailed => 'Something went wrong. Try again.';
-
-  @override
   String get voiceCloudTitle => 'Use online speech recognition?';
 
   @override

@@ -29,10 +29,6 @@ enum CloudError {
   notConfigured,
   offline,
   unauthorized,
-  dailyLimit,
-  busy,
-  refused,
-  failed,
 }
 
 class CloudException implements Exception {
@@ -43,7 +39,7 @@ class CloudException implements Exception {
 }
 
 /// The only door to the network. Nothing calls it unless the user turns on
-/// a cloud feature (AI advisor or sync). Identity is an anonymous Supabase
+/// a cloud feature (sync). Identity is an anonymous Supabase
 /// user per device: no email or password (PRD §18).
 class Cloud {
   Cloud._();
@@ -82,42 +78,5 @@ class Cloud {
       }
     }
     return c;
-  }
-
-  /// Asks the advisor. [facts] must be the exact map the user previewed.
-  Future<({String answer, int left})> ask({
-    required String question,
-    required Map<String, Object?> facts,
-    required String language,
-  }) async {
-    final c = await signedIn();
-    try {
-      final r = await c.functions.invoke(
-        'ai-advisor',
-        body: {'question': question, 'facts': facts, 'language': language},
-      );
-      final data = r.data as Map<String, dynamic>;
-      if (data['refused'] == true) {
-        throw const CloudException(CloudError.refused);
-      }
-      return (
-        answer: (data['answer'] as String?) ?? '',
-        left: (data['left'] as num?)?.toInt() ?? 0,
-      );
-    } on FunctionException catch (e) {
-      final code = e.details is Map ? (e.details as Map)['error'] : null;
-      throw CloudException(switch ((e.status, code)) {
-        (503, 'not_configured') => CloudError.notConfigured,
-        (429, _) => CloudError.dailyLimit,
-        (401, _) => CloudError.unauthorized,
-        (503, _) => CloudError.busy,
-        _ => CloudError.failed,
-      });
-    } on CloudException {
-      rethrow;
-    } catch (e) {
-      debugPrint('MIZAN ask: $e');
-      throw const CloudException(CloudError.offline);
-    }
   }
 }

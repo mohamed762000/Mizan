@@ -1774,56 +1774,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get aiTitle => 'اسأل المساعد الذكي';
-
-  @override
-  String get aiOff =>
-      'متوقف. فعّله لطرح الأسئلة. لا يُرسل شيء حتى توافق على كل سؤال.';
-
-  @override
-  String get aiEnable => 'استخدام المساعد الذكي';
-
-  @override
-  String get aiPrivacy =>
-      'عند السؤال، بيتبعت سؤالك والأرقام الإجمالية اللي ظاهرة في المعاينة لخادم ميزان، وبعدين لـ Google Gemini (الخطة المجانية). جوجل ممكن تستخدم النص ده في تحسين منتجاتها، ومنه تدريب نماذجها، وممكن موظفين عندها يراجعوه. أسماء الحسابات وأرقام البطاقات والإيصالات والرسائل مش بتتبعت أبداً. ماتكتبش بيانات شخصية في سؤالك.';
-
-  @override
-  String get aiQuestionHint => 'مثال: ليه مصروفي زاد الشهر ده؟';
-
-  @override
-  String get aiPreview => 'معاينة ما سيُرسل';
-
-  @override
-  String get aiSend => 'إرسال';
-
-  @override
-  String get aiAnswerNote =>
-      'إجابة الذكاء الاصطناعي. تشرح أرقامك ولا تغيّر شيئاً. راجع القرارات المهمة بنفسك.';
-
-  @override
-  String aiLeft(int count) {
-    return 'متبقي $count أسئلة اليوم';
-  }
-
-  @override
-  String get aiNotConfigured => 'المساعد الذكي غير مُعد على الخادم بعد.';
-
-  @override
-  String get aiOffline => 'لا يوجد اتصال. حاول لاحقاً.';
-
-  @override
-  String get aiDailyLimit => 'تم استهلاك حد اليوم وهو 20 سؤالاً.';
-
-  @override
-  String get aiBusy => 'المساعد مشغول. حاول بعد دقيقة.';
-
-  @override
-  String get aiRefused => 'لم يتمكن المساعد من الإجابة على هذا السؤال.';
-
-  @override
-  String get aiFailed => 'حدث خطأ. حاول مرة أخرى.';
-
-  @override
   String get voiceCloudTitle => 'استخدام التعرف على الكلام عبر الإنترنت؟';
 
   @override

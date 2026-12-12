@@ -14,7 +14,7 @@
 • **ميزانيات وأهداف:** حدّد حد لكل تصنيف، وصندوق طوارئ، وأهداف ادخار.
 • **ديون وأقساط وفواتير:** تذكيرات قبل الموعد، ومتابعة اللي ليك واللي عليك.
 • **تقارير واضحة:** إلى أين تذهب فلوسك، وتصدير PDF وExcel وCSV.
-• **مستشار ذكي (اختياري):** اسأل عن مصاريفك. بتشوف بالظبط إيه اللي هيتبعت قبل الإرسال، وهو مش بيقدر يعدّل أي حاجة.
+• **مستشار مالي على جهازك:** مؤشر صحتك المالية وتوقّع آخر الشهر، من غير ما بياناتك تخرج من الموبايل.
 
 **خصوصيتك أولاً**
 • البيانات على جهازك في قاعدة مشفّرة، وقفل برمز أو بصمة.
@@ -38,7 +38,7 @@ MIZAN is a personal finance app built so your data stays yours.
 • **Budgets and goals:** limits per category, an emergency fund and savings goals.
 • **Debts, installments and bills:** reminders before due dates; track what you owe and what you're owed.
 • **Clear reports:** see where your money goes; export to PDF, Excel or CSV.
-• **Optional AI advisor:** ask about your spending. You see exactly what will be sent first, and it can't change anything.
+• **On-device financial advisor:** your financial health score and month-end forecast, without your data leaving the phone.
 
 **Privacy first**
 • Data is stored in an encrypted database on your device, locked with a PIN or biometrics.

@@ -1,3 +1,2 @@
 STRINGS = {
-    'aiPrivacy': ("When you ask, your question and the summary numbers shown in the preview are sent to MIZAN's server and then to Google Gemini (free tier). Google may use this text to improve its products, including training its models, and people at Google may review it. Account names, card numbers, receipts and messages are never sent. Don't type personal details in your question.", 'عند السؤال، بيتبعت سؤالك والأرقام الإجمالية اللي ظاهرة في المعاينة لخادم ميزان، وبعدين لـ Google Gemini (الخطة المجانية). جوجل ممكن تستخدم النص ده في تحسين منتجاتها، ومنه تدريب نماذجها، وممكن موظفين عندها يراجعوه. أسماء الحسابات وأرقام البطاقات والإيصالات والرسائل مش بتتبعت أبداً. ماتكتبش بيانات شخصية في سؤالك.'),
 }

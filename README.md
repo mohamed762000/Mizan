@@ -16,14 +16,14 @@
 apps/mobile/            تطبيق Flutter (الواجهة + قاعدة البيانات المحلية المشفّرة)
 packages/mizan_core/    النواة المالية: Dart خالص، من غير Flutter، وعليها اختبارات
 supabase/migrations/    خادم المزامنة المشفّرة (الجداول + RLS + الدوال)
-supabase/functions/     دالة المستشار الذكي (ai-advisor)
+supabase/functions/     دالة ai-advisor (التطبيق مبقاش بيستخدمها، ADR 0006)
 docs/                   الـ PRD، وتقارير المراحل، وسجل القرارات (ADR)، ونصوص المتاجر
 tools/                  أدوات مساعدة (النصوص، والأيقونة)
 codemagic.yaml          البناء والنشر على Codemagic
 ```
 
 ## التقنيات
-Flutter وDart، وDrift مع SQLite3MultipleCiphers (قاعدة مشفّرة)، وRiverpod، وgo_router، وlibsodium للتشفير، وSupabase للمزامنة ودالة المستشار.
+Flutter وDart، وDrift مع SQLite3MultipleCiphers (قاعدة مشفّرة)، وRiverpod، وgo_router، وlibsodium للتشفير، وSupabase للمزامنة.
 
 ## التشغيل محلياً
 محتاج Flutter 3.50 أو أحدث (Dart 3.14).
@@ -72,7 +72,7 @@ cd apps/mobile && dart run build_runner build
 - ✅ المرحلة 2: المحرك المالي
 - ✅ المرحلة 3: الميزانيات والأهداف والديون والفواتير
 - ✅ المرحلة 4: التقارير والتصدير والاستيراد والإدخال السريع
-- ✅ المرحلة 5: التوقعات والمستشار الذكي (الزكاة اتشالت بعدين، [ADR 0005](docs/adr/0005-remove-zakat-reconcile-rates.md))
+- ✅ المرحلة 5: التوقعات والمستشار على الجهاز (الزكاة وسؤال الذكاء الاصطناعي اتشالوا بعدين، ADR 0005 و0006، [ADR 0005](docs/adr/0005-remove-zakat-reconcile-rates.md))
 - ✅ المرحلة 6: الأمان والنسخ الاحتياطي والمزامنة المشفّرة
 - ✅ المرحلة 7: تجهيز النشر ([التقرير النهائي](docs/phase-7/FINAL_REPORT.md))
 - ⏳ الباقي: التجربة على موبايل حقيقي، وحسابات المتاجر ومفاتيح التوقيع (شوف دليل النشر)
