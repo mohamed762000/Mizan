@@ -140,12 +140,12 @@ void main() {
     await disposeApp(tester, services);
   }, timeout: timeout);
 
-  testWidgets('no quick-add (+) on emergency fund, close period and can-I-buy', (tester) async {
+  testWidgets('no quick-add (+) on the budgets tab or its pages', (tester) async {
     final services = await readyServices();
     await pumpApp(tester, services);
     await tester.tap(find.text('Budgets').last);
     await tester.pumpAndSettle();
-    expect(find.byKey(const ValueKey('quick-add')), findsOneWidget);
+    expect(find.byKey(const ValueKey('quick-add')), findsNothing);
     for (final item in ['Emergency fund', 'Close period', 'Can I buy it?']) {
       final entry = find.widgetWithText(ListTile, item);
       await tester.scrollUntilVisible(
@@ -162,7 +162,7 @@ void main() {
       expect(find.byKey(const ValueKey('quick-add')), findsNothing, reason: item);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(find.byKey(const ValueKey('quick-add')), findsOneWidget, reason: 'back from $item');
+      expect(find.byKey(const ValueKey('quick-add')), findsNothing, reason: 'back from $item');
     }
     await disposeApp(tester, services);
   }, timeout: timeout);

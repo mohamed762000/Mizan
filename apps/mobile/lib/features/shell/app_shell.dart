@@ -11,8 +11,8 @@ import '../../data/repositories/planning_repository.dart';
 import '../common/coming_soon_screen.dart';
 import '../debts/debts_screen.dart';
 
-/// Five-tab navigation (PRD §3) with the (+) button on every tab, except
-/// where [showsQuickAdd] says no.
+/// Five-tab navigation (PRD §3). The (+) button shows where
+/// [showsQuickAdd] says so.
 /// Phones get a bottom bar; tablets get a side rail.
 class AppShell extends ConsumerWidget {
   const AppShell({super.key, required this.shell, this.location = ''});
@@ -22,16 +22,10 @@ class AppShell extends ConsumerWidget {
   /// Current path, to hide the (+) button where it does not belong.
   final String location;
 
-  static const _noQuickAdd = {
-    '/budgets/emergency',
-    '/budgets/close',
-    '/budgets/can-buy',
-  };
-
-  /// No (+) on the screens listed above, nor on any page opened from "More"
-  /// (the More list itself keeps it).
-  static bool showsQuickAdd(String location) =>
-      !_noQuickAdd.contains(location) && !location.startsWith('${Routes.more}/');
+  /// The (+) shows on Home, Transactions and Debts only: not on the
+  /// Budgets or More tabs, nor on any page opened from them.
+  static bool showsQuickAdd(String location) => ![Routes.budgets, Routes.more]
+      .any((tab) => location == tab || location.startsWith('$tab/'));
 
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 

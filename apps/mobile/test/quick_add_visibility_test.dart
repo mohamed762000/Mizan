@@ -2,11 +2,16 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/features/shell/app_shell.dart';
 
 void main() {
-  test('the (+) button shows on the main tabs and the More list only', () {
-    for (final path in ['/home', '/transactions', '/budgets', '/budgets/goals', '/debts', '/more']) {
+  test('the (+) button shows on Home, Transactions and Debts only', () {
+    for (final path in ['/home', '/transactions', '/debts', '/debts/abc']) {
       expect(AppShell.showsQuickAdd(path), isTrue, reason: path);
     }
     for (final path in [
+      '/more',
+      '/budgets',
+      '/budgets/goals',
+      '/budgets/bills',
+      '/budgets/recurring',
       '/more/accounts',
       '/more/accounts/abc',
       '/more/categories',
