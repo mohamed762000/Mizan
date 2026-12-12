@@ -3,6 +3,16 @@ import 'package:material_ui/material_ui.dart';
 
 const _arabicDigits = '٠١٢٣٤٥٦٧٨٩';
 
+/// Makes every date formatter, including the one inside the date picker's
+/// typing field, write and read Western digits in Arabic (PRD §2). Without
+/// it the picker shows ١٢/٥/٢٠٢٦ while the keyboard types 12/5/2026, so a
+/// typed date never parses.
+void useWesternDigits() {
+  for (final locale in const ['ar', 'ar_EG']) {
+    DateFormat.useNativeDigitsByDefaultFor(locale, false);
+  }
+}
+
 /// Western digits everywhere (PRD §2), with localized month names.
 String _western(String s) {
   final b = StringBuffer();

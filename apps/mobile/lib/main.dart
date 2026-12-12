@@ -6,9 +6,11 @@ import 'app/app.dart';
 import 'app/providers.dart';
 import 'app/reminders.dart';
 import 'app/services.dart';
+import 'design/formats.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  useWesternDigits();
   // Release builds write no diagnostic details to the device log.
   if (kReleaseMode) debugPrint = (String? message, {int? wrapWidth}) {};
   final AppServices services;

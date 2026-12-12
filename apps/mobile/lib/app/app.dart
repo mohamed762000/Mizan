@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../design/arabic_material_localizations.dart';
 import '../design/mizan_logo.dart';
 import '../design/theme.dart';
 import '../l10n/gen/app_localizations.dart';
@@ -97,7 +98,11 @@ class _MizanAppState extends ConsumerState<MizanApp> with WidgetsBindingObserver
       themeMode: settings.themeMode,
       locale: settings.locale,
       supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      // Ours first, so Arabic date fields accept typed dates.
+      localizationsDelegates: const [
+        ArabicMaterialLocalizationsDelegate(),
+        ...AppLocalizations.localizationsDelegates,
+      ],
       routerConfig: ref.watch(routerProvider),
       builder: (context, child) => Stack(
         children: [
