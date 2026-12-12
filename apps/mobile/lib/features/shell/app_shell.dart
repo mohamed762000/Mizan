@@ -22,10 +22,9 @@ class AppShell extends ConsumerWidget {
   /// Current path, to hide the (+) button where it does not belong.
   final String location;
 
-  /// The (+) shows on Home, Transactions and Debts only: not on the
-  /// Budgets or More tabs, nor on any page opened from them.
-  static bool showsQuickAdd(String location) => ![Routes.budgets, Routes.more]
-      .any((tab) => location == tab || location.startsWith('$tab/'));
+  /// The (+) shows on the Home and Transactions tabs only.
+  static bool showsQuickAdd(String location) =>
+      location == Routes.home || location == Routes.transactions;
 
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 

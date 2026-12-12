@@ -94,7 +94,7 @@ void main() {
     await tab(tester, 'Transactions');
     expect(find.byKey(const ValueKey('quick-add')), findsOneWidget);
     await tab(tester, 'Debts');
-    expect(find.byKey(const ValueKey('quick-add')), findsOneWidget);
+    expect(find.byKey(const ValueKey('quick-add')), findsNothing);
 
     await tab(tester, 'Budgets');
     expect(find.byKey(const ValueKey('quick-add')), findsNothing);

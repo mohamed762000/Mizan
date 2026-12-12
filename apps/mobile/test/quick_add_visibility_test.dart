@@ -2,11 +2,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mizan/features/shell/app_shell.dart';
 
 void main() {
-  test('the (+) button shows on Home, Transactions and Debts only', () {
-    for (final path in ['/home', '/transactions', '/debts', '/debts/abc']) {
+  test('the (+) button shows on Home and Transactions only', () {
+    for (final path in ['/home', '/transactions']) {
       expect(AppShell.showsQuickAdd(path), isTrue, reason: path);
     }
     for (final path in [
+      '/debts',
+      '/debts/abc',
       '/more',
       '/budgets',
       '/budgets/goals',
