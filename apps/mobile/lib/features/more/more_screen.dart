@@ -15,12 +15,8 @@ class MoreScreen extends StatelessWidget {
     final items = [
       (Icons.account_balance_wallet_rounded, l.moreAccounts, Routes.accounts),
       (Icons.category_rounded, l.moreCategories, Routes.categories),
-      (Icons.currency_exchange_rounded, l.moreRates, Routes.rates),
-      (Icons.volunteer_activism_rounded, l.moreZakat, Routes.zakat),
       (Icons.bar_chart_rounded, l.moreReports, Routes.reports),
-      (Icons.search_rounded, l.moreSearch, Routes.search),
       (Icons.upload_file_rounded, l.moreImport, Routes.import),
-      (Icons.fact_check_rounded, l.moreReconcile, Routes.reconcile),
       (Icons.auto_awesome_rounded, l.moreAiAdvisor, Routes.advisor),
       (Icons.settings_rounded, l.moreSettings, Routes.settings),
       (Icons.delete_outline_rounded, l.moreTrash, Routes.trash),

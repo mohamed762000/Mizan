@@ -183,27 +183,6 @@ void main() {
       final b = StatementRow(index: 2, date: DateTime(2026, 3, 1), amount: m(-100), description: 'cafe nile');
       expect(a.dedupeKey, b.dedupeKey);
     });
-
-    test('reconcile finds matches, missing, extra, duplicates and the difference', () {
-      final statement = [
-        StatementRow(index: 1, date: DateTime(2026, 3, 1), amount: m(-5000)),
-        StatementRow(index: 2, date: DateTime(2026, 3, 5), amount: m(-2000)),
-        StatementRow(index: 3, date: DateTime(2026, 3, 9), amount: m(100000)),
-      ];
-      final ledger = [
-        LedgerLine(txId: 't1', date: DateTime(2026, 3, 2), delta: m(-5000)),
-        LedgerLine(txId: 't2', date: DateTime(2026, 3, 9), delta: m(100000)),
-        LedgerLine(txId: 't3', date: DateTime(2026, 3, 7), delta: m(-700)),
-        LedgerLine(txId: 't4', date: DateTime(2026, 3, 7), delta: m(-700)),
-      ];
-      final r = reconcile(statement: statement, ledger: ledger, statementBalance: m(50000), appBalance: m(51400));
-      expect(r.matched, {1: 't1', 3: 't2'});
-      expect(r.missing.single.index, 2);
-      expect(r.extra.map((l) => l.txId), ['t3', 't4']);
-      expect(r.duplicates.single.map((l) => l.txId), ['t3', 't4']);
-      expect(r.difference, m(-1400));
-      expect(r.balanced, isFalse);
-    });
   });
 
   group('receipt OCR text', () {

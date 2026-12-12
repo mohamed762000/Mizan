@@ -188,96 +188,12 @@ ParsedStatement readStatement(List<List<String>> table, ColumnMap map, Currency 
   return ParsedStatement(rows, errors);
 }
 
-/// An existing ledger line of one account, for duplicate checks and
-/// reconciliation: signed delta on that account.
+/// An existing ledger line of one account, for duplicate checks during
+/// import: signed delta on that account.
 final class LedgerLine {
   const LedgerLine({required this.txId, required this.date, required this.delta, this.description = ''});
   final String txId;
   final DateTime date;
   final Money delta;
   final String description;
-}
-
-/// Result of matching a statement against the ledger (PRD §14).
-final class Reconciliation {
-  const Reconciliation({
-    required this.matched,
-    required this.missing,
-    required this.extra,
-    required this.duplicates,
-    required this.difference,
-  });
-
-  /// Statement row index → ledger transaction id.
-  final Map<int, String> matched;
-
-  /// Statement rows with no ledger line: suggested to add.
-  final List<StatementRow> missing;
-
-  /// Ledger lines in the statement period with no statement row.
-  final List<LedgerLine> extra;
-
-  /// Ledger lines that look recorded twice (same amount, same day).
-  final List<List<LedgerLine>> duplicates;
-
-  /// Statement closing balance minus app balance (null when unknown).
-  final Money? difference;
-
-  bool get balanced => difference == null || difference!.isZero;
-}
-
-/// Matches each statement row to one ledger line with the same signed
-/// amount within [days] days, closest date first. Each ledger line is used
-/// once.
-Reconciliation reconcile({
-  required List<StatementRow> statement,
-  required List<LedgerLine> ledger,
-  Money? statementBalance,
-  Money? appBalance,
-  int days = 3,
-}) {
-  final used = <String>{};
-  final matched = <int, String>{};
-  final missing = <StatementRow>[];
-  final sorted = [...statement]..sort((a, b) => a.date.compareTo(b.date));
-  for (final row in sorted) {
-    LedgerLine? best;
-    var bestGap = days + 1;
-    for (final l in ledger) {
-      if (used.contains(l.txId) || l.delta != row.amount) continue;
-      final gap = l.date.difference(row.date).inDays.abs();
-      if (gap <= days && gap < bestGap) {
-        best = l;
-        bestGap = gap;
-      }
-    }
-    if (best == null) {
-      missing.add(row);
-    } else {
-      used.add(best.txId);
-      matched[row.index] = best.txId;
-    }
-  }
-  DateTime? first;
-  DateTime? last;
-  for (final r in statement) {
-    if (first == null || r.date.isBefore(first)) first = r.date;
-    if (last == null || r.date.isAfter(last)) last = r.date;
-  }
-  final extra = [
-    if (first != null)
-      for (final l in ledger)
-        if (!used.contains(l.txId) && !l.date.isBefore(first) && !l.date.isAfter(last!)) l,
-  ];
-  final groups = <String, List<LedgerLine>>{};
-  for (final l in ledger) {
-    groups.putIfAbsent('${l.date.year}-${l.date.month}-${l.date.day}|${l.delta.minor}', () => []).add(l);
-  }
-  return Reconciliation(
-    matched: matched,
-    missing: missing,
-    extra: extra,
-    duplicates: [for (final g in groups.values) if (g.length > 1) g],
-    difference: statementBalance == null || appBalance == null ? null : statementBalance - appBalance,
-  );
 }

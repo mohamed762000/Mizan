@@ -30,7 +30,7 @@ class ReportFilter {
       );
 }
 
-/// Read-only queries for reports, search and reconciliation.
+/// Read-only queries for reports, search and import.
 class ReportsRepository {
   ReportsRepository(this._db);
   final MizanDatabase _db;
@@ -101,8 +101,8 @@ class ReportsRepository {
     return (Money(opening, base), daily);
   }
 
-  /// Signed changes of one account in `[from, to]`, for reconciliation
-  /// and duplicate checks during import.
+  /// Signed changes of one account in `[from, to]`, for duplicate checks
+  /// during import.
   Future<List<LedgerLine>> ledgerLines(String accountId, Currency currency, DateTime from, DateTime to) async {
     final rows = await _db.customSelect(
       'SELECT t.id AS id, t.occurred_at AS at, t.description AS description, p.delta_minor AS delta '

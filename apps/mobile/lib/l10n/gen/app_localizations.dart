@@ -659,12 +659,6 @@ abstract class AppLocalizations {
   /// **'Accounts & wallets'**
   String get moreAccounts;
 
-  /// No description provided for @moreZakat.
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat'**
-  String get moreZakat;
-
   /// No description provided for @moreReports.
   ///
   /// In en, this message translates to:
@@ -1373,36 +1367,6 @@ abstract class AppLocalizations {
   /// **'{days} days left'**
   String trashDaysLeft(int days);
 
-  /// No description provided for @ratesTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rates'**
-  String get ratesTitle;
-
-  /// No description provided for @ratesEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No rates yet. Add one manually.'**
-  String get ratesEmpty;
-
-  /// No description provided for @ratesAdd.
-  ///
-  /// In en, this message translates to:
-  /// **'Add rate'**
-  String get ratesAdd;
-
-  /// No description provided for @ratesFrom.
-  ///
-  /// In en, this message translates to:
-  /// **'From'**
-  String get ratesFrom;
-
-  /// No description provided for @ratesTo.
-  ///
-  /// In en, this message translates to:
-  /// **'To'**
-  String get ratesTo;
-
   /// No description provided for @ratesValue.
   ///
   /// In en, this message translates to:
@@ -1415,12 +1379,6 @@ abstract class AppLocalizations {
   /// **'Manual'**
   String get ratesManual;
 
-  /// No description provided for @ratesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Updating a rate never changes past transactions.'**
-  String get ratesHint;
-
   /// No description provided for @moreCategories.
   ///
   /// In en, this message translates to:
@@ -1432,12 +1390,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trash'**
   String get moreTrash;
-
-  /// No description provided for @moreRates.
-  ///
-  /// In en, this message translates to:
-  /// **'Exchange rates'**
-  String get moreRates;
 
   /// No description provided for @cardNet.
   ///
@@ -2951,90 +2903,6 @@ abstract class AppLocalizations {
   /// **'Choose the date and amount columns.'**
   String get importNeedColumns;
 
-  /// No description provided for @reconcileTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconcile with statement'**
-  String get reconcileTitle;
-
-  /// No description provided for @reconcileBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Closing balance on the statement'**
-  String get reconcileBalance;
-
-  /// No description provided for @reconcileRun.
-  ///
-  /// In en, this message translates to:
-  /// **'Compare'**
-  String get reconcileRun;
-
-  /// No description provided for @reconcileMatched.
-  ///
-  /// In en, this message translates to:
-  /// **'{count} matched'**
-  String reconcileMatched(int count);
-
-  /// No description provided for @reconcileMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'In the statement, not in MIZAN'**
-  String get reconcileMissing;
-
-  /// No description provided for @reconcileExtra.
-  ///
-  /// In en, this message translates to:
-  /// **'In MIZAN, not in the statement'**
-  String get reconcileExtra;
-
-  /// No description provided for @reconcileDuplicates.
-  ///
-  /// In en, this message translates to:
-  /// **'Possible duplicates'**
-  String get reconcileDuplicates;
-
-  /// No description provided for @reconcileDifference.
-  ///
-  /// In en, this message translates to:
-  /// **'Difference: {amount}'**
-  String reconcileDifference(String amount);
-
-  /// No description provided for @reconcileBalanced.
-  ///
-  /// In en, this message translates to:
-  /// **'Balances match.'**
-  String get reconcileBalanced;
-
-  /// No description provided for @reconcileAddMissing.
-  ///
-  /// In en, this message translates to:
-  /// **'Add the missing ones'**
-  String get reconcileAddMissing;
-
-  /// No description provided for @reconcileAdjust.
-  ///
-  /// In en, this message translates to:
-  /// **'Record an adjustment of {amount}'**
-  String reconcileAdjust(String amount);
-
-  /// No description provided for @reconcileAdjustNote.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconciliation adjustment'**
-  String get reconcileAdjustNote;
-
-  /// No description provided for @reconcileHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconciliation log'**
-  String get reconcileHistory;
-
-  /// No description provided for @reconcileSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconciliation saved.'**
-  String get reconcileSaved;
-
   /// No description provided for @smartTitle.
   ///
   /// In en, this message translates to:
@@ -3160,18 +3028,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Import'**
   String get moreImport;
-
-  /// No description provided for @moreReconcile.
-  ///
-  /// In en, this message translates to:
-  /// **'Reconcile'**
-  String get moreReconcile;
-
-  /// No description provided for @moreSearch.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get moreSearch;
 
   /// No description provided for @advisorTitle.
   ///
@@ -3496,48 +3352,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get aiFailed;
-
-  /// No description provided for @zakatTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat'**
-  String get zakatTitle;
-
-  /// No description provided for @zakatPending.
-  ///
-  /// In en, this message translates to:
-  /// **'Calculated using the published fatwas of Egypt\'s Dar al-Ifta. This is an estimate to help you, not a fatwa: for your own case, ask Dar al-Ifta (phone 107 in Egypt, or its website).'**
-  String get zakatPending;
-
-  /// No description provided for @zakatAssetsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your recorded money (information only)'**
-  String get zakatAssetsTitle;
-
-  /// No description provided for @zakatAssetsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'This is a total of your account balances, not a zakat amount. Ask a qualified scholar about what is due.'**
-  String get zakatAssetsHint;
-
-  /// No description provided for @zakatRecordPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Record zakat paid'**
-  String get zakatRecordPaid;
-
-  /// No description provided for @zakatPaidHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat paid'**
-  String get zakatPaidHistory;
-
-  /// No description provided for @zakatNone.
-  ///
-  /// In en, this message translates to:
-  /// **'No zakat payments recorded.'**
-  String get zakatNone;
 
   /// No description provided for @voiceCloudTitle.
   ///
@@ -4084,192 +3898,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Version {version}'**
   String helpVersion(String version);
-
-  /// No description provided for @zakatCalcTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat calculator'**
-  String get zakatCalcTitle;
-
-  /// No description provided for @zakatGoldPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Price of 1 gram of 21-karat gold today'**
-  String get zakatGoldPrice;
-
-  /// No description provided for @zakatGoldPriceHint.
-  ///
-  /// In en, this message translates to:
-  /// **'MIZAN does not fetch prices. Enter today\'s price from a source you trust.'**
-  String get zakatGoldPriceHint;
-
-  /// No description provided for @zakatCash.
-  ///
-  /// In en, this message translates to:
-  /// **'Cash, bank and wallets'**
-  String get zakatCash;
-
-  /// No description provided for @zakatCashHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Filled from your accounts. Includes what you saved from your salary; the salary itself has no zakat.'**
-  String get zakatCashHint;
-
-  /// No description provided for @zakatCertificates.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank certificates and deposits (principal + profits)'**
-  String get zakatCertificates;
-
-  /// No description provided for @zakatSavingsGold.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold kept for saving or trade (value)'**
-  String get zakatSavingsGold;
-
-  /// No description provided for @zakatSavingsGoldHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold worn as jewelry has no zakat according to Dar al-Ifta.'**
-  String get zakatSavingsGoldHint;
-
-  /// No description provided for @zakatShares.
-  ///
-  /// In en, this message translates to:
-  /// **'Shares held for trading (market value)'**
-  String get zakatShares;
-
-  /// No description provided for @zakatSharesHint.
-  ///
-  /// In en, this message translates to:
-  /// **'For long-term shares in industrial or service companies, zakat is on their profits only, and those are already in your accounts.'**
-  String get zakatSharesHint;
-
-  /// No description provided for @zakatDebts.
-  ///
-  /// In en, this message translates to:
-  /// **'Debts you owe to people'**
-  String get zakatDebts;
-
-  /// No description provided for @zakatDebtsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Filled from your open debts. Debts are deducted before comparing with the nisab.'**
-  String get zakatDebtsHint;
-
-  /// No description provided for @zakatYear.
-  ///
-  /// In en, this message translates to:
-  /// **'A full hijri year has passed with my money at or above the nisab'**
-  String get zakatYear;
-
-  /// No description provided for @zakatNisab.
-  ///
-  /// In en, this message translates to:
-  /// **'Nisab (85 g of 21-karat gold)'**
-  String get zakatNisab;
-
-  /// No description provided for @zakatTotal.
-  ///
-  /// In en, this message translates to:
-  /// **'Total zakatable money'**
-  String get zakatTotal;
-
-  /// No description provided for @zakatBase.
-  ///
-  /// In en, this message translates to:
-  /// **'After deducting debts'**
-  String get zakatBase;
-
-  /// No description provided for @zakatDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Zakat due (2.5%)'**
-  String get zakatDue;
-
-  /// No description provided for @zakatBelowNisab.
-  ///
-  /// In en, this message translates to:
-  /// **'Your money after debts is below the nisab, so no zakat is due.'**
-  String get zakatBelowNisab;
-
-  /// No description provided for @zakatYearNotComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'You are above the nisab. Zakat becomes due when a full hijri year has passed.'**
-  String get zakatYearNotComplete;
-
-  /// No description provided for @zakatEnterPrice.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the gold price to calculate.'**
-  String get zakatEnterPrice;
-
-  /// No description provided for @zakatOtherCurrencies.
-  ///
-  /// In en, this message translates to:
-  /// **'Accounts in other currencies are not included. Convert them and add them yourself.'**
-  String get zakatOtherCurrencies;
-
-  /// No description provided for @zakatAskCases.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask Dar al-Ifta about: money owed to you, a deposit you live off (some scholars allow 10% of the profits instead), business or property, and agriculture.'**
-  String get zakatAskCases;
-
-  /// No description provided for @zakatSources.
-  ///
-  /// In en, this message translates to:
-  /// **'Sources (Dar al-Ifta fatwas)'**
-  String get zakatSources;
-
-  /// No description provided for @zakatSrcNisab.
-  ///
-  /// In en, this message translates to:
-  /// **'Nisab: 85 g of 21-karat gold'**
-  String get zakatSrcNisab;
-
-  /// No description provided for @zakatSrcRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Rate 2.5%, year, certificates'**
-  String get zakatSrcRate;
-
-  /// No description provided for @zakatSrcDebts.
-  ///
-  /// In en, this message translates to:
-  /// **'Deducting debts'**
-  String get zakatSrcDebts;
-
-  /// No description provided for @zakatSrcJewelry.
-  ///
-  /// In en, this message translates to:
-  /// **'Gold jewelry'**
-  String get zakatSrcJewelry;
-
-  /// No description provided for @zakatSrcSalary.
-  ///
-  /// In en, this message translates to:
-  /// **'Monthly salary'**
-  String get zakatSrcSalary;
-
-  /// No description provided for @zakatSrcDeposits.
-  ///
-  /// In en, this message translates to:
-  /// **'Bank deposits'**
-  String get zakatSrcDeposits;
-
-  /// No description provided for @zakatSrcShares.
-  ///
-  /// In en, this message translates to:
-  /// **'Shares'**
-  String get zakatSrcShares;
-
-  /// No description provided for @zakatPayDue.
-  ///
-  /// In en, this message translates to:
-  /// **'Record this zakat as paid'**
-  String get zakatPayDue;
 
   /// No description provided for @fileWrongType.
   ///

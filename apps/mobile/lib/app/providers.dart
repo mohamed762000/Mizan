@@ -243,7 +243,6 @@ final accountTxProvider = StreamProvider.family<List<Tx>, String>(
 final trashProvider = StreamProvider<List<Tx>>((ref) => ref.watch(servicesProvider).transactions.watchTrash());
 
 
-final ratesProvider = StreamProvider<List<ExchangeRate>>((ref) => ref.watch(servicesProvider).rates.watchAll());
 
 /// Looks up a category by id from the loaded list.
 Category? findCategory(List<Category> all, String id) {

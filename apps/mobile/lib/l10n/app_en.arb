@@ -108,7 +108,6 @@
   "cardEmptyHealth": "Not enough data for a reliable score yet.",
   "cardEmptyAlerts": "You're all caught up.",
   "moreAccounts": "Accounts & wallets",
-  "moreZakat": "Zakat",
   "moreReports": "Reports",
   "moreAiAdvisor": "AI advisor",
   "moreSettings": "Settings",
@@ -299,17 +298,10 @@
       }
     }
   },
-  "ratesTitle": "Exchange rates",
-  "ratesEmpty": "No rates yet. Add one manually.",
-  "ratesAdd": "Add rate",
-  "ratesFrom": "From",
-  "ratesTo": "To",
   "ratesValue": "Rate",
   "ratesManual": "Manual",
-  "ratesHint": "Updating a rate never changes past transactions.",
   "moreCategories": "Categories",
   "moreTrash": "Trash",
-  "moreRates": "Exchange rates",
   "cardNet": "Net: {amount}",
   "@cardNet": {
     "placeholders": {
@@ -914,41 +906,6 @@
     }
   },
   "importNeedColumns": "Choose the date and amount columns.",
-  "reconcileTitle": "Reconcile with statement",
-  "reconcileBalance": "Closing balance on the statement",
-  "reconcileRun": "Compare",
-  "reconcileMatched": "{count} matched",
-  "@reconcileMatched": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "reconcileMissing": "In the statement, not in MIZAN",
-  "reconcileExtra": "In MIZAN, not in the statement",
-  "reconcileDuplicates": "Possible duplicates",
-  "reconcileDifference": "Difference: {amount}",
-  "@reconcileDifference": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "reconcileBalanced": "Balances match.",
-  "reconcileAddMissing": "Add the missing ones",
-  "reconcileAdjust": "Record an adjustment of {amount}",
-  "@reconcileAdjust": {
-    "placeholders": {
-      "amount": {
-        "type": "String"
-      }
-    }
-  },
-  "reconcileAdjustNote": "Reconciliation adjustment",
-  "reconcileHistory": "Reconciliation log",
-  "reconcileSaved": "Reconciliation saved.",
   "smartTitle": "Quick entry",
   "smartHint": "e.g. lunch 120 yesterday from cash",
   "smartContinue": "Review and save",
@@ -977,8 +934,6 @@
   },
   "actionSmart": "Quick entry",
   "moreImport": "Import",
-  "moreReconcile": "Reconcile",
-  "moreSearch": "Search",
   "advisorTitle": "Financial advisor",
   "advisorLocalNote": "Everything on this page is calculated on your device from your own records.",
   "advisorNeedData": "Add at least {months} full months of transactions to see forecasts and the health score.",
@@ -1154,13 +1109,6 @@
   "aiBusy": "The assistant is busy. Try again in a minute.",
   "aiRefused": "The assistant could not answer this question.",
   "aiFailed": "Something went wrong. Try again.",
-  "zakatTitle": "Zakat",
-  "zakatPending": "Calculated using the published fatwas of Egypt's Dar al-Ifta. This is an estimate to help you, not a fatwa: for your own case, ask Dar al-Ifta (phone 107 in Egypt, or its website).",
-  "zakatAssetsTitle": "Your recorded money (information only)",
-  "zakatAssetsHint": "This is a total of your account balances, not a zakat amount. Ask a qualified scholar about what is due.",
-  "zakatRecordPaid": "Record zakat paid",
-  "zakatPaidHistory": "Zakat paid",
-  "zakatNone": "No zakat payments recorded.",
   "voiceCloudTitle": "Use online speech recognition?",
   "voiceCloudBody": "On-device recognition is not available here. Your phone's speech service (Google or Apple) may send your voice to its servers to turn it into text. MIZAN does not receive or keep the audio.",
   "voiceCloudAllow": "Allow",
@@ -1332,37 +1280,6 @@
       }
     }
   },
-  "zakatCalcTitle": "Zakat calculator",
-  "zakatGoldPrice": "Price of 1 gram of 21-karat gold today",
-  "zakatGoldPriceHint": "MIZAN does not fetch prices. Enter today's price from a source you trust.",
-  "zakatCash": "Cash, bank and wallets",
-  "zakatCashHint": "Filled from your accounts. Includes what you saved from your salary; the salary itself has no zakat.",
-  "zakatCertificates": "Bank certificates and deposits (principal + profits)",
-  "zakatSavingsGold": "Gold kept for saving or trade (value)",
-  "zakatSavingsGoldHint": "Gold worn as jewelry has no zakat according to Dar al-Ifta.",
-  "zakatShares": "Shares held for trading (market value)",
-  "zakatSharesHint": "For long-term shares in industrial or service companies, zakat is on their profits only, and those are already in your accounts.",
-  "zakatDebts": "Debts you owe to people",
-  "zakatDebtsHint": "Filled from your open debts. Debts are deducted before comparing with the nisab.",
-  "zakatYear": "A full hijri year has passed with my money at or above the nisab",
-  "zakatNisab": "Nisab (85 g of 21-karat gold)",
-  "zakatTotal": "Total zakatable money",
-  "zakatBase": "After deducting debts",
-  "zakatDue": "Zakat due (2.5%)",
-  "zakatBelowNisab": "Your money after debts is below the nisab, so no zakat is due.",
-  "zakatYearNotComplete": "You are above the nisab. Zakat becomes due when a full hijri year has passed.",
-  "zakatEnterPrice": "Enter the gold price to calculate.",
-  "zakatOtherCurrencies": "Accounts in other currencies are not included. Convert them and add them yourself.",
-  "zakatAskCases": "Ask Dar al-Ifta about: money owed to you, a deposit you live off (some scholars allow 10% of the profits instead), business or property, and agriculture.",
-  "zakatSources": "Sources (Dar al-Ifta fatwas)",
-  "zakatSrcNisab": "Nisab: 85 g of 21-karat gold",
-  "zakatSrcRate": "Rate 2.5%, year, certificates",
-  "zakatSrcDebts": "Deducting debts",
-  "zakatSrcJewelry": "Gold jewelry",
-  "zakatSrcSalary": "Monthly salary",
-  "zakatSrcDeposits": "Bank deposits",
-  "zakatSrcShares": "Shares",
-  "zakatPayDue": "Record this zakat as paid",
   "fileWrongType": "This file type isn't supported. Pick the right file and try again.",
   "fileTooBig": "This file is empty or larger than {mb} MB.",
   "@fileTooBig": {

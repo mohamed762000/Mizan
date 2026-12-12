@@ -18,4 +18,3 @@ export 'src/reports.dart';
 export 'src/smart_input.dart';
 export 'src/statement.dart';
 export 'src/text_sanitizer.dart';
-export 'src/zakat.dart';

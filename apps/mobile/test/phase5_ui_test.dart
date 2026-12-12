@@ -83,49 +83,4 @@ void main() {
     },
     timeout: timeout,
   );
-
-  testWidgets(
-    'zakat follows Dar al-Ifta rules and only records after confirmation',
-    (tester) async {
-      final services = await readyServices();
-      await pumpApp(tester, services);
-      // Tall phone screen so the whole calculator is built at once.
-      tester.view.physicalSize = const Size(800, 4000);
-      await tester.pump();
-      await openMore(tester, 'Zakat');
-      expect(find.textContaining('Dar al-Ifta'), findsWidgets);
-      expect(find.byKey(const ValueKey('zakat-result')), findsNothing);
-
-      Future<void> enter(String key, String value) async {
-        await tester.enterText(find.byKey(ValueKey(key)), value);
-        await tester.pump();
-      }
-
-      // Made-up numbers: nisab = 85 x 4000 = 340,000.
-      await enter('zakat-price', '4000');
-      await enter('zakat-cash', '1000');
-      await enter('zakat-debts', '');
-      expect(find.text('Your money after debts is below the nisab, so no zakat is due.'), findsOneWidget);
-
-      await enter('zakat-cash', '400000');
-      expect(find.textContaining('full hijri year has passed'), findsWidgets);
-      expect(find.byKey(const ValueKey('zakat-pay-due')), findsNothing);
-
-      await tester.ensureVisible(find.byKey(const ValueKey('zakat-year')));
-      await tester.tap(find.byKey(const ValueKey('zakat-year')));
-      await tester.pump();
-      expect(find.byKey(const ValueKey('zakat-message')), findsNothing);
-      await tester.ensureVisible(find.byKey(const ValueKey('zakat-pay-due')));
-      await tester.tap(find.byKey(const ValueKey('zakat-pay-due')));
-      await tester.pumpAndSettle();
-      expect(find.text('New expense'), findsOneWidget);
-      expect(find.text('10000.00'), findsWidgets);
-      final rows = await tester.runAsync(
-        () => services.db.select(services.db.transactions).get(),
-      );
-      expect(rows, isEmpty);
-      await disposeApp(tester, services);
-    },
-    timeout: timeout,
-  );
 }

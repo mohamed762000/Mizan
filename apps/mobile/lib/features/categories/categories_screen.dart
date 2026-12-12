@@ -101,6 +101,12 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
         title: Text(l.categoriesTitle),
         actions: [
           IconButton(
+            key: const ValueKey('category-add'),
+            tooltip: l.categoryAdd,
+            icon: const Icon(Icons.add_circle_outline_rounded),
+            onPressed: () => _edit(),
+          ),
+          IconButton(
             tooltip: l.commonShowArchived,
             icon: Icon(_showArchived ? Icons.inventory_2_rounded : Icons.inventory_2_outlined),
             onPressed: () => setState(() => _showArchived = !_showArchived),
@@ -108,13 +114,6 @@ class _CategoriesScreenState extends ConsumerState<CategoriesScreen> {
         ],
       ),
       // Start side, so it never covers the shell's (+) button.
-      floatingActionButtonLocation: FloatingActionButtonLocation.startFloat,
-      floatingActionButton: FloatingActionButton.extended(
-        key: const ValueKey('category-add'),
-        onPressed: () => _edit(),
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l.categoryAdd),
-      ),
       body: Column(
         children: [
           Padding(

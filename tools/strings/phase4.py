@@ -83,20 +83,6 @@ STRINGS = {
     'importDone': ('{count} transactions were imported.', 'تم استيراد {count} عمليات.'),
     'importNeedColumns': ('Choose the date and amount columns.', 'اختر عمودي التاريخ والمبلغ.'),
     # Reconciliation
-    'reconcileTitle': ('Reconcile with statement', 'المطابقة مع كشف الحساب'),
-    'reconcileBalance': ('Closing balance on the statement', 'الرصيد الختامي في الكشف'),
-    'reconcileRun': ('Compare', 'مقارنة'),
-    'reconcileMatched': ('{count} matched', '{count} متطابقة'),
-    'reconcileMissing': ('In the statement, not in MIZAN', 'في الكشف وغير مسجلة في ميزان'),
-    'reconcileExtra': ('In MIZAN, not in the statement', 'في ميزان وغير موجودة في الكشف'),
-    'reconcileDuplicates': ('Possible duplicates', 'تكرار محتمل'),
-    'reconcileDifference': ('Difference: {amount}', 'الفرق: {amount}'),
-    'reconcileBalanced': ('Balances match.', 'الأرصدة متطابقة.'),
-    'reconcileAddMissing': ('Add the missing ones', 'إضافة الناقص'),
-    'reconcileAdjust': ('Record an adjustment of {amount}', 'تسجيل تسوية بمبلغ {amount}'),
-    'reconcileAdjustNote': ('Reconciliation adjustment', 'تسوية مطابقة'),
-    'reconcileHistory': ('Reconciliation log', 'سجل المطابقة'),
-    'reconcileSaved': ('Reconciliation saved.', 'تم حفظ المطابقة.'),
     # Smart entry
     'smartTitle': ('Quick entry', 'إدخال سريع'),
     'smartHint': ('e.g. lunch 120 yesterday from cash', 'مثال: غدا 120 امبارح من الكاش'),
@@ -119,8 +105,6 @@ STRINGS = {
     'smartScanResult': ('Found: {amount}', 'تم العثور على: {amount}'),
     'actionSmart': ('Quick entry', 'إدخال سريع'),
     'moreImport': ('Import', 'استيراد'),
-    'moreReconcile': ('Reconcile', 'المطابقة'),
-    'moreSearch': ('Search', 'البحث'),
 }
 
 PLACEHOLDERS = {
@@ -134,8 +118,5 @@ PLACEHOLDERS = {
     'importErrors': {'count': 'int'},
     'importConfirm': {'count': 'int'},
     'importDone': {'count': 'int'},
-    'reconcileMatched': {'count': 'int'},
-    'reconcileDifference': {'amount': 'String'},
-    'reconcileAdjust': {'amount': 'String'},
     'smartScanResult': {'amount': 'String'},
 }

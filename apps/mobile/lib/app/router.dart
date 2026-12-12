@@ -11,7 +11,6 @@ import '../features/recurring/recurring_screen.dart';
 import '../features/accounts/account_details_screen.dart';
 import '../features/accounts/accounts_screen.dart';
 import '../features/categories/categories_screen.dart';
-import '../features/rates/rates_screen.dart';
 import '../features/transactions/transaction_details_screen.dart';
 import '../features/transactions/transaction_editor_screen.dart';
 import '../features/transactions/transactions_screen.dart';
@@ -28,9 +27,7 @@ import '../features/settings/settings_screen.dart';
 import '../features/shell/app_shell.dart';
 import '../features/splash/splash_screen.dart';
 import '../features/import/import_screen.dart';
-import '../features/import/reconcile_screen.dart';
 import '../features/advisor/advisor_screen.dart';
-import '../features/zakat/zakat_screen.dart';
 import '../features/backup/backup_screen.dart';
 import '../features/help/help_screen.dart';
 import '../features/sync/sync_screen.dart';
@@ -53,14 +50,11 @@ abstract final class Routes {
   static const about = '/more/about';
   static const categories = '/more/categories';
   static const trash = '/more/trash';
-  static const rates = '/more/rates';
   static const notifications = '/notifications';
   static const search = '/search';
   static const reports = '/more/reports';
   static const import = '/more/import';
-  static const reconcile = '/more/reconcile';
   static const advisor = '/more/advisor';
-  static const zakat = '/more/zakat';
   static const backup = '/more/backup';
   static const devices = '/more/devices';
   static const help = '/more/help';
@@ -237,10 +231,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, _) => const TrashScreen(),
                   ),
                   GoRoute(
-                    path: 'rates',
-                    builder: (_, _) => const RatesScreen(),
-                  ),
-                  GoRoute(
                     path: 'settings',
                     builder: (_, _) => const SettingsScreen(),
                   ),
@@ -257,16 +247,8 @@ final routerProvider = Provider<GoRouter>((ref) {
                     builder: (_, _) => const ImportScreen(),
                   ),
                   GoRoute(
-                    path: 'reconcile',
-                    builder: (_, _) => const ReconcileScreen(),
-                  ),
-                  GoRoute(
                     path: 'advisor',
                     builder: (_, _) => const AdvisorScreen(),
-                  ),
-                  GoRoute(
-                    path: 'zakat',
-                    builder: (_, _) => const ZakatScreen(),
                   ),
                   GoRoute(path: 'backup', builder: (_, _) => const BackupScreen()),
                   GoRoute(path: 'devices', builder: (_, _) => const SyncScreen()),

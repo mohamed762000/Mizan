@@ -310,9 +310,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreAccounts => 'Accounts & wallets';
 
   @override
-  String get moreZakat => 'Zakat';
-
-  @override
   String get moreReports => 'Reports';
 
   @override
@@ -695,37 +692,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get ratesTitle => 'Exchange rates';
-
-  @override
-  String get ratesEmpty => 'No rates yet. Add one manually.';
-
-  @override
-  String get ratesAdd => 'Add rate';
-
-  @override
-  String get ratesFrom => 'From';
-
-  @override
-  String get ratesTo => 'To';
-
-  @override
   String get ratesValue => 'Rate';
 
   @override
   String get ratesManual => 'Manual';
 
   @override
-  String get ratesHint => 'Updating a rate never changes past transactions.';
-
-  @override
   String get moreCategories => 'Categories';
 
   @override
   String get moreTrash => 'Trash';
-
-  @override
-  String get moreRates => 'Exchange rates';
 
   @override
   String cardNet(String amount) {
@@ -1584,54 +1560,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importNeedColumns => 'Choose the date and amount columns.';
 
   @override
-  String get reconcileTitle => 'Reconcile with statement';
-
-  @override
-  String get reconcileBalance => 'Closing balance on the statement';
-
-  @override
-  String get reconcileRun => 'Compare';
-
-  @override
-  String reconcileMatched(int count) {
-    return '$count matched';
-  }
-
-  @override
-  String get reconcileMissing => 'In the statement, not in MIZAN';
-
-  @override
-  String get reconcileExtra => 'In MIZAN, not in the statement';
-
-  @override
-  String get reconcileDuplicates => 'Possible duplicates';
-
-  @override
-  String reconcileDifference(String amount) {
-    return 'Difference: $amount';
-  }
-
-  @override
-  String get reconcileBalanced => 'Balances match.';
-
-  @override
-  String get reconcileAddMissing => 'Add the missing ones';
-
-  @override
-  String reconcileAdjust(String amount) {
-    return 'Record an adjustment of $amount';
-  }
-
-  @override
-  String get reconcileAdjustNote => 'Reconciliation adjustment';
-
-  @override
-  String get reconcileHistory => 'Reconciliation log';
-
-  @override
-  String get reconcileSaved => 'Reconciliation saved.';
-
-  @override
   String get smartTitle => 'Quick entry';
 
   @override
@@ -1700,12 +1628,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreImport => 'Import';
-
-  @override
-  String get moreReconcile => 'Reconcile';
-
-  @override
-  String get moreSearch => 'Search';
 
   @override
   String get advisorTitle => 'Financial advisor';
@@ -1913,29 +1835,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiFailed => 'Something went wrong. Try again.';
-
-  @override
-  String get zakatTitle => 'Zakat';
-
-  @override
-  String get zakatPending =>
-      'Calculated using the published fatwas of Egypt\'s Dar al-Ifta. This is an estimate to help you, not a fatwa: for your own case, ask Dar al-Ifta (phone 107 in Egypt, or its website).';
-
-  @override
-  String get zakatAssetsTitle => 'Your recorded money (information only)';
-
-  @override
-  String get zakatAssetsHint =>
-      'This is a total of your account balances, not a zakat amount. Ask a qualified scholar about what is due.';
-
-  @override
-  String get zakatRecordPaid => 'Record zakat paid';
-
-  @override
-  String get zakatPaidHistory => 'Zakat paid';
-
-  @override
-  String get zakatNone => 'No zakat payments recorded.';
 
   @override
   String get voiceCloudTitle => 'Use online speech recognition?';
@@ -2257,110 +2156,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String helpVersion(String version) {
     return 'Version $version';
   }
-
-  @override
-  String get zakatCalcTitle => 'Zakat calculator';
-
-  @override
-  String get zakatGoldPrice => 'Price of 1 gram of 21-karat gold today';
-
-  @override
-  String get zakatGoldPriceHint =>
-      'MIZAN does not fetch prices. Enter today\'s price from a source you trust.';
-
-  @override
-  String get zakatCash => 'Cash, bank and wallets';
-
-  @override
-  String get zakatCashHint =>
-      'Filled from your accounts. Includes what you saved from your salary; the salary itself has no zakat.';
-
-  @override
-  String get zakatCertificates =>
-      'Bank certificates and deposits (principal + profits)';
-
-  @override
-  String get zakatSavingsGold => 'Gold kept for saving or trade (value)';
-
-  @override
-  String get zakatSavingsGoldHint =>
-      'Gold worn as jewelry has no zakat according to Dar al-Ifta.';
-
-  @override
-  String get zakatShares => 'Shares held for trading (market value)';
-
-  @override
-  String get zakatSharesHint =>
-      'For long-term shares in industrial or service companies, zakat is on their profits only, and those are already in your accounts.';
-
-  @override
-  String get zakatDebts => 'Debts you owe to people';
-
-  @override
-  String get zakatDebtsHint =>
-      'Filled from your open debts. Debts are deducted before comparing with the nisab.';
-
-  @override
-  String get zakatYear =>
-      'A full hijri year has passed with my money at or above the nisab';
-
-  @override
-  String get zakatNisab => 'Nisab (85 g of 21-karat gold)';
-
-  @override
-  String get zakatTotal => 'Total zakatable money';
-
-  @override
-  String get zakatBase => 'After deducting debts';
-
-  @override
-  String get zakatDue => 'Zakat due (2.5%)';
-
-  @override
-  String get zakatBelowNisab =>
-      'Your money after debts is below the nisab, so no zakat is due.';
-
-  @override
-  String get zakatYearNotComplete =>
-      'You are above the nisab. Zakat becomes due when a full hijri year has passed.';
-
-  @override
-  String get zakatEnterPrice => 'Enter the gold price to calculate.';
-
-  @override
-  String get zakatOtherCurrencies =>
-      'Accounts in other currencies are not included. Convert them and add them yourself.';
-
-  @override
-  String get zakatAskCases =>
-      'Ask Dar al-Ifta about: money owed to you, a deposit you live off (some scholars allow 10% of the profits instead), business or property, and agriculture.';
-
-  @override
-  String get zakatSources => 'Sources (Dar al-Ifta fatwas)';
-
-  @override
-  String get zakatSrcNisab => 'Nisab: 85 g of 21-karat gold';
-
-  @override
-  String get zakatSrcRate => 'Rate 2.5%, year, certificates';
-
-  @override
-  String get zakatSrcDebts => 'Deducting debts';
-
-  @override
-  String get zakatSrcJewelry => 'Gold jewelry';
-
-  @override
-  String get zakatSrcSalary => 'Monthly salary';
-
-  @override
-  String get zakatSrcDeposits => 'Bank deposits';
-
-  @override
-  String get zakatSrcShares => 'Shares';
-
-  @override
-  String get zakatPayDue => 'Record this zakat as paid';
 
   @override
   String get fileWrongType =>
