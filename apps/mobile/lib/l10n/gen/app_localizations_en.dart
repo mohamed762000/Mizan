@@ -2097,4 +2097,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get txDeleteLinkedConfirm =>
       'This payment came from a bill or debt. Deleting it also undoes the payment: the bill becomes due again, or the amount goes back on the debt.';
+
+  @override
+  String get txPeriod => 'Period';
 }

@@ -1242,5 +1242,6 @@
   "autoBackupNow": "Back up now",
   "autoBackupDone": "Backup saved on this phone.",
   "autoBackupRestore": "Restore",
-  "txDeleteLinkedConfirm": "This payment came from a bill or debt. Deleting it also undoes the payment: the bill becomes due again, or the amount goes back on the debt."
+  "txDeleteLinkedConfirm": "This payment came from a bill or debt. Deleting it also undoes the payment: the bill becomes due again, or the amount goes back on the debt.",
+  "txPeriod": "Period"
 }

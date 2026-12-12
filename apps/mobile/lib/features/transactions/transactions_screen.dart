@@ -87,53 +87,75 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
               },
             ),
           ),
-          SizedBox(
-            height: 56,
-            child: ListView(
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(horizontal: Space.lg, vertical: Space.sm),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.md, Space.lg, 0),
+            child: SizedBox(
+              width: double.infinity,
+              child: SegmentedButton<TxKind?>(
+                key: const ValueKey('tx-kind-filter'),
+                showSelectedIcon: false,
+                style: SegmentedButton.styleFrom(
+                  visualDensity: VisualDensity.compact,
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                ),
+                segments: [
+                  for (final k in [null, TxKind.expense, TxKind.income, TxKind.transfer])
+                    ButtonSegment(value: k, label: Text(k == null ? l.txAll : k.label(l), maxLines: 1)),
+                ],
+                selected: {kind},
+                onSelectionChanged: (s) {
+                  final k = s.first;
+                  ref.read(txFilterProvider.notifier).set(k == null
+                      ? filter.copyWith(clearKinds: true)
+                      : filter.copyWith(kinds: k == TxKind.expense ? {TxKind.expense, TxKind.refund} : {k}));
+                },
+              ),
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(Space.lg, Space.sm, Space.lg, Space.sm),
+            child: Row(
               children: [
-                for (final (choice, label) in [
-                  (_PeriodChoice.thisMonth, l.periodThisMonth),
-                  (_PeriodChoice.lastMonth, l.periodLastMonth),
-                  (_PeriodChoice.all, l.periodAll),
-                ])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: Space.xs),
-                    child: ChoiceChip(
-                      label: Text(label),
-                      selected: _period == choice,
-                      onSelected: (_) => _setPeriod(choice),
-                    ),
-                  ),
-                const SizedBox(width: Space.sm),
-                for (final k in [null, TxKind.expense, TxKind.income, TxKind.transfer])
-                  Padding(
-                    padding: const EdgeInsetsDirectional.only(end: Space.xs),
-                    child: FilterChip(
-                      label: Text(k == null ? l.txAll : k.label(l)),
-                      selected: kind == k,
-                      onSelected: (_) => ref.read(txFilterProvider.notifier).set(k == null
-                          ? filter.copyWith(clearKinds: true)
-                          : filter.copyWith(kinds: k == TxKind.expense ? {TxKind.expense, TxKind.refund} : {k})),
-                    ),
-                  ),
-                const SizedBox(width: Space.sm),
-                if (accounts.length > 1)
-                  PopupMenuButton<String?>(
-                    tooltip: l.txAccount,
-                    onSelected: (id) => ref
-                        .read(txFilterProvider.notifier)
-                        .set(id == null ? filter.copyWith(clearAccount: true) : filter.copyWith(accountId: id)),
-                    itemBuilder: (_) => [
-                      PopupMenuItem(value: null, child: Text(l.txAll)),
-                      for (final a in accounts) PopupMenuItem(value: a.id, child: Text(a.name)),
+                Expanded(
+                  child: _FilterPill<_PeriodChoice>(
+                    key: const ValueKey('tx-period-filter'),
+                    icon: Icons.calendar_month_rounded,
+                    label: switch (_period) {
+                      _PeriodChoice.thisMonth => l.periodThisMonth,
+                      _PeriodChoice.lastMonth => l.periodLastMonth,
+                      _PeriodChoice.all => l.periodAll,
+                    },
+                    active: _period != _PeriodChoice.thisMonth,
+                    tooltip: l.txPeriod,
+                    options: [
+                      (_PeriodChoice.thisMonth, l.periodThisMonth),
+                      (_PeriodChoice.lastMonth, l.periodLastMonth),
+                      (_PeriodChoice.all, l.periodAll),
                     ],
-                    child: Chip(
-                      avatar: const Icon(Icons.account_balance_wallet_outlined, size: 18),
-                      label: Text(accounts.where((a) => a.id == filter.accountId).firstOrNull?.name ?? l.txAccount),
+                    selected: _period,
+                    onSelected: _setPeriod,
+                  ),
+                ),
+                if (accounts.length > 1) ...[
+                  const SizedBox(width: Space.sm),
+                  Expanded(
+                    child: _FilterPill<String?>(
+                      key: const ValueKey('tx-account-filter'),
+                      icon: Icons.account_balance_wallet_outlined,
+                      label: accounts.where((a) => a.id == filter.accountId).firstOrNull?.name ?? l.txAccount,
+                      active: filter.accountId != null,
+                      tooltip: l.txAccount,
+                      options: [
+                        (null, l.txAll),
+                        for (final a in accounts) (a.id, a.name),
+                      ],
+                      selected: filter.accountId,
+                      onSelected: (id) => ref
+                          .read(txFilterProvider.notifier)
+                          .set(id == null ? filter.copyWith(clearAccount: true) : filter.copyWith(accountId: id)),
                     ),
                   ),
+                ],
               ],
             ),
           ),
@@ -156,6 +178,68 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A rounded drop-down button for one filter. Tinted when it narrows the
+/// list, so an active filter is visible at a glance.
+class _FilterPill<T> extends StatelessWidget {
+  const _FilterPill({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.tooltip,
+    required this.options,
+    required this.selected,
+    required this.onSelected,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool active;
+  final String tooltip;
+  final List<(T, String)> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final fg = active ? scheme.onSecondaryContainer : scheme.onSurfaceVariant;
+    return PopupMenuButton<int>(
+      tooltip: tooltip,
+      position: PopupMenuPosition.under,
+      onSelected: (i) => onSelected(options[i].$1),
+      itemBuilder: (_) => [
+        for (var i = 0; i < options.length; i++)
+          CheckedPopupMenuItem(value: i, checked: options[i].$1 == selected, child: Text(options[i].$2)),
+      ],
+      child: Container(
+        height: 44,
+        padding: const EdgeInsetsDirectional.only(start: Space.md, end: Space.sm),
+        decoration: BoxDecoration(
+          color: active ? scheme.secondaryContainer : scheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(Radii.control),
+          border: Border.all(color: active ? scheme.secondaryContainer : scheme.outlineVariant),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, size: 18, color: fg),
+            const SizedBox(width: Space.sm),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg),
+              ),
+            ),
+            Icon(Icons.expand_more_rounded, size: 20, color: fg),
+          ],
+        ),
       ),
     );
   }

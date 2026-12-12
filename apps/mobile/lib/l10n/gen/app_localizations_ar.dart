@@ -2081,4 +2081,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get txDeleteLinkedConfirm =>
       'هذه الدفعة من فاتورة أو دين. حذفها يلغي الدفعة أيضاً: تعود الفاتورة مستحقة، أو يعود المبلغ إلى الدين.';
+
+  @override
+  String get txPeriod => 'الفترة';
 }
