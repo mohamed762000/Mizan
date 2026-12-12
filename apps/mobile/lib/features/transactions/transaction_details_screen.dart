@@ -85,7 +85,7 @@ class TransactionDetailsScreen extends ConsumerWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(width: 130, child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
+              SizedBox(width: 112, child: Text(label, style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.onSurfaceVariant))),
               Expanded(child: value),
             ],
           ),
@@ -150,7 +150,14 @@ class TransactionDetailsScreen extends ConsumerWidget {
                               : l.txAccount,
                           Row(children: [
                             Expanded(child: Text(accountName(leg.accountId))),
-                            MoneyText(leg.delta, hidden: hidden),
+                            const SizedBox(width: Space.sm),
+                            Flexible(
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                alignment: AlignmentDirectional.centerEnd,
+                                child: MoneyText(leg.delta, hidden: hidden),
+                              ),
+                            ),
                           ]),
                         ),
                       for (final split in tx.splits)
@@ -158,7 +165,16 @@ class TransactionDetailsScreen extends ConsumerWidget {
                           l.txCategory,
                           Row(children: [
                             Expanded(child: Text(findCategory(categories, split.categoryId)?.name(lang) ?? '—')),
-                            if (tx.splits.length > 1) MoneyText(split.amount, hidden: hidden),
+                            if (tx.splits.length > 1) ...[
+                              const SizedBox(width: Space.sm),
+                              Flexible(
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  alignment: AlignmentDirectional.centerEnd,
+                                  child: MoneyText(split.amount, hidden: hidden),
+                                ),
+                              ),
+                            ],
                           ]),
                         ),
                       if (tx.necessity != null) row(l.txNecessity, Text(tx.necessity!.label(l))),

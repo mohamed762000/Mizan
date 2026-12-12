@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:mizan/app/planning_providers.dart' show today;
+import 'package:mizan/data/models.dart';
 import 'package:mizan/data/repositories/planning_repository.dart';
 import 'package:mizan_core/mizan_core.dart';
 
@@ -137,6 +139,52 @@ void main() {
   testWidgets('every page fits a small phone in Arabic', (tester) async {
     final services = await readyServices();
     await tester.runAsync(() => services.settings.write('app.language', 'ar'));
+    // Fake data, so lists show real rows (buttons beside text, bars, ...).
+    final ids = (await tester.runAsync(() async {
+      Money e(int minor) => Money(minor, Currencies.egp);
+      final account = (await services.db.select(services.db.accounts).get()).first;
+      final food = (await services.categories.all()).firstWhere((c) => c.systemKey == 'food');
+      final txId = await services.transactions.save(
+        TxInput(
+          kind: TxKind.expense,
+          amount: e(12345),
+          occurredAt: DateTime.now(),
+          legs: [(accountId: account.id, share: e(12345), accountAmount: null)],
+          splits: [(categoryId: food.id, amount: e(12345))],
+          description: 'Groceries for the whole family this week',
+        ),
+        baseCurrency: Currencies.egp,
+      );
+      final p = services.planning;
+      await p.setBudget(scope: 'month', amount: e(800000));
+      await p.setBudget(scope: 'day', amount: e(30000));
+      await p.setBudget(scope: 'month', categoryId: food.id, amount: e(200000));
+      final billId = await p.saveBill(
+        name: 'Home internet subscription',
+        type: 'internet',
+        amount: e(109900),
+        frequency: Frequency.monthly,
+        nextDue: today(),
+      );
+      final goalId = await p.saveGoal(name: 'New laptop for work', target: e(3000000), deadline: DateTime(2027, 6, 1));
+      await p.moveGoalMoney(goalId, e(50000));
+      await p.saveGoal(name: 'Emergency', target: e(6000000), isEmergencyFund: true, emergencyMonths: 6);
+      await p.saveRecurrence(
+        kind: TxKind.expense,
+        amount: e(25000),
+        accountId: account.id,
+        categoryId: food.id,
+        frequency: Frequency.weekly,
+        startDate: today(),
+        description: 'Weekly market',
+      );
+      final debtId = await p.createDebt(
+        direction: DebtDirection.payable,
+        counterparty: 'A friend with a long name',
+        total: e(150000),
+      );
+      return (tx: txId, bill: billId, debt: debtId, account: account.id);
+    }))!;
     await pumpApp(tester, services, size: const Size(320, 640));
     final router = GoRouter.of(tester.element(find.byType(Scaffold).first));
     for (final path in [
@@ -166,6 +214,11 @@ void main() {
       '/more/backup',
       '/more/devices',
       '/more/about',
+      '/tx/${ids.tx}',
+      '/tx/${ids.tx}/edit',
+      '/budgets/bills/${ids.bill}',
+      '/debts/${ids.debt}',
+      '/more/accounts/${ids.account}',
     ]) {
       router.go(path);
       await wait(tester);

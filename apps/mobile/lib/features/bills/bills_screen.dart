@@ -109,6 +109,7 @@ class BillsScreen extends ConsumerWidget {
                           ? null
                           : FilledButton.tonal(
                               key: ValueKey('bill-pay-${b.id}'),
+                              style: compactButtonStyle,
                               onPressed: () => payDue(context, ref, b, due),
                               child: Text(l.billPay),
                             ),
@@ -193,7 +194,11 @@ class BillDetailsScreen extends ConsumerWidget {
                     ),
                     onTap: d.transactionId == null ? null : () => context.push('/tx/${d.transactionId}'),
                     trailing: switch (d.status) {
-                      'due' when bill.active => FilledButton.tonal(onPressed: () => payDue(context, ref, bill, d), child: Text(l.billPay)),
+                      'due' when bill.active => FilledButton.tonal(
+                        style: compactButtonStyle,
+                        onPressed: () => payDue(context, ref, bill, d),
+                        child: Text(l.billPay),
+                      ),
                       'paid' => IconButton(
                           tooltip: l.billUndo,
                           icon: const Icon(Icons.undo_rounded),

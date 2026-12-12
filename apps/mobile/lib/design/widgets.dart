@@ -73,3 +73,11 @@ class ReadableWidth extends StatelessWidget {
     );
   }
 }
+
+/// For a button that sits beside other content (a list row's end, a card
+/// header): app buttons are full width by default, which would squeeze the
+/// row's text into a narrow column.
+const compactButtonStyle = ButtonStyle(
+  minimumSize: WidgetStatePropertyAll(Size(0, 40)),
+  padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: Space.lg)),
+);
