@@ -26,7 +26,9 @@ class AppShell extends ConsumerWidget {
   static bool showsQuickAdd(String location) =>
       location == Routes.home || location == Routes.transactions;
 
-  void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
+  /// Every tab opens on its own root page, so leaving a sub-page (e.g.
+  /// More > Settings) and coming back shows the tab itself again.
+  void _select(int index) => shell.goBranch(index, initialLocation: true);
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
