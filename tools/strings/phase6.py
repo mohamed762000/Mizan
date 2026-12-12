@@ -83,7 +83,7 @@ STRINGS = {
     # Help
     'helpTitle': ('Help center', 'مركز المساعدة'),
     'helpQ1': ('Where is my data stored?', 'بياناتي متخزنة فين؟'),
-    'helpA1': ('On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.', 'على الجهاز ده، في قاعدة بيانات مشفّرة. ومفيش حاجة بتخرج منه إلا لو شغّلت المزامنة أو صدّرت ملف أو سألت المساعد الذكي، وكل واحدة فيهم بتعرّفك الأول.'),
+    'helpA1': ('On this device, in an encrypted database. Nothing leaves it unless you turn on sync or export a file, and each of these tells you first.', 'على الجهاز ده، في قاعدة بيانات مشفّرة. ومفيش حاجة بتخرج منه إلا لو شغّلت المزامنة أو صدّرت ملف، وكل واحدة فيهم بتعرّفك الأول.'),
     'helpQ2': ('How are balances calculated?', 'الأرصدة بتتحسب إزاي؟'),
     'helpA2': ('Opening balance plus every transaction that touches the account. Deleted transactions stop counting; restoring them brings them back.', 'الرصيد الافتتاحي زائد كل العمليات على الحساب. العمليات المحذوفة بتبطّل تتحسب، ولو استرجعتها بترجع تتحسب.'),
     'helpQ3': ('I forgot my PIN', 'نسيت رمز الـ PIN'),
@@ -92,8 +92,8 @@ STRINGS = {
     'helpA4': ('The backup password opens backup files only. The recovery key brings back access to sync on a new device. Keep both; one cannot replace the other.', 'كلمة سر النسخة بتفتح ملفات النسخ بس. ومفتاح الاسترداد بيرجّع الوصول للمزامنة على جهاز جديد. احتفظ بالاتنين، لأن واحد مايغنيش عن التاني.'),
     'helpQ5': ('Why can\'t MIZAN read my bank SMS?', 'ليه ميزان مابيقراش رسايل البنك؟'),
     'helpA5': ('Phones do not let apps read messages freely. Copy the message and use Quick entry → Paste bank SMS; MIZAN fills the form and you confirm.', 'الموبايلات مابتسمحش للتطبيقات تقرا الرسايل بحرية. انسخ الرسالة واستخدم الإدخال السريع ← لصق رسالة البنك، وميزان هيملا البيانات وإنت تأكّد.'),
-    'helpQ6': ('Does the AI assistant see my transactions?', 'المساعد الذكي بيشوف عملياتي؟'),
-    'helpA6': ('No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.', 'لأ. بيستلم بس إجماليات بتشوفها وتوافق عليها، من غير تفاصيل العمليات أو أرقام الحسابات. ومايقدرش يغيّر بياناتك.'),
+    'helpQ6': ('Does the financial advisor send my data anywhere?', 'المستشار المالي بيبعت بياناتي لأي مكان؟'),
+    'helpA6': ('No. The health score and forecasts are calculated on your device. Nothing is sent to any AI service.', 'لأ. مؤشر الصحة المالية والتوقعات بيتحسبوا على جهازك، ومفيش حاجة بتتبعت لأي خدمة ذكاء اصطناعي.'),
     'helpVersion': ('Version {version}', 'الإصدار {version}'),
 }
 

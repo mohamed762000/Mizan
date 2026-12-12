@@ -311,7 +311,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moreReports => 'التقارير';
 
   @override
-  String get moreAiAdvisor => 'مستشار AI';
+  String get moreAiAdvisor => 'المستشار المالي';
 
   @override
   String get moreSettings => 'الإعدادات';
@@ -655,7 +655,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get accountAdjustHint =>
-      'أدخل الرصيد الفعلي. يُسجل الفرق كتعديل في سجل النشاط.';
+      'أدخل الرصيد الفعلي. يُسجل الفرق كعملية تعديل.';
 
   @override
   String get accountActualBalance => 'الرصيد الفعلي';
@@ -2044,7 +2044,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpA1 =>
-      'على الجهاز ده، في قاعدة بيانات مشفّرة. ومفيش حاجة بتخرج منه إلا لو شغّلت المزامنة أو صدّرت ملف أو سألت المساعد الذكي، وكل واحدة فيهم بتعرّفك الأول.';
+      'على الجهاز ده، في قاعدة بيانات مشفّرة. ومفيش حاجة بتخرج منه إلا لو شغّلت المزامنة أو صدّرت ملف، وكل واحدة فيهم بتعرّفك الأول.';
 
   @override
   String get helpQ2 => 'الأرصدة بتتحسب إزاي؟';
@@ -2075,11 +2075,11 @@ class AppLocalizationsAr extends AppLocalizations {
       'الموبايلات مابتسمحش للتطبيقات تقرا الرسايل بحرية. انسخ الرسالة واستخدم الإدخال السريع ← لصق رسالة البنك، وميزان هيملا البيانات وإنت تأكّد.';
 
   @override
-  String get helpQ6 => 'المساعد الذكي بيشوف عملياتي؟';
+  String get helpQ6 => 'المستشار المالي بيبعت بياناتي لأي مكان؟';
 
   @override
   String get helpA6 =>
-      'لأ. بيستلم بس إجماليات بتشوفها وتوافق عليها، من غير تفاصيل العمليات أو أرقام الحسابات. ومايقدرش يغيّر بياناتك.';
+      'لأ. مؤشر الصحة المالية والتوقعات بيتحسبوا على جهازك، ومفيش حاجة بتتبعت لأي خدمة ذكاء اصطناعي.';
 
   @override
   String helpVersion(String version) {

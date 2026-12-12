@@ -310,7 +310,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moreReports => 'Reports';
 
   @override
-  String get moreAiAdvisor => 'AI advisor';
+  String get moreAiAdvisor => 'Financial advisor';
 
   @override
   String get moreSettings => 'Settings';
@@ -657,7 +657,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountAdjustHint =>
-      'Enter the real balance. The difference is saved as a logged adjustment.';
+      'Enter the real balance. The difference is saved as an adjustment.';
 
   @override
   String get accountActualBalance => 'Actual balance';
@@ -2060,7 +2060,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helpA1 =>
-      'On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.';
+      'On this device, in an encrypted database. Nothing leaves it unless you turn on sync or export a file, and each of these tells you first.';
 
   @override
   String get helpQ2 => 'How are balances calculated?';
@@ -2092,11 +2092,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Phones do not let apps read messages freely. Copy the message and use Quick entry → Paste bank SMS; MIZAN fills the form and you confirm.';
 
   @override
-  String get helpQ6 => 'Does the AI assistant see my transactions?';
+  String get helpQ6 => 'Does the financial advisor send my data anywhere?';
 
   @override
   String get helpA6 =>
-      'No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.';
+      'No. The health score and forecasts are calculated on your device. Nothing is sent to any AI service.';
 
   @override
   String helpVersion(String version) {

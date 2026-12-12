@@ -662,7 +662,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreAiAdvisor.
   ///
   /// In en, this message translates to:
-  /// **'AI advisor'**
+  /// **'Financial advisor'**
   String get moreAiAdvisor;
 
   /// No description provided for @moreSettings.
@@ -1304,7 +1304,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountAdjustHint.
   ///
   /// In en, this message translates to:
-  /// **'Enter the real balance. The difference is saved as a logged adjustment.'**
+  /// **'Enter the real balance. The difference is saved as an adjustment.'**
   String get accountAdjustHint;
 
   /// No description provided for @accountActualBalance.
@@ -3734,7 +3734,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpA1.
   ///
   /// In en, this message translates to:
-  /// **'On this device, in an encrypted database. Nothing leaves it unless you turn on sync, export a file or ask the AI assistant, and each of these tells you first.'**
+  /// **'On this device, in an encrypted database. Nothing leaves it unless you turn on sync or export a file, and each of these tells you first.'**
   String get helpA1;
 
   /// No description provided for @helpQ2.
@@ -3788,13 +3788,13 @@ abstract class AppLocalizations {
   /// No description provided for @helpQ6.
   ///
   /// In en, this message translates to:
-  /// **'Does the AI assistant see my transactions?'**
+  /// **'Does the financial advisor send my data anywhere?'**
   String get helpQ6;
 
   /// No description provided for @helpA6.
   ///
   /// In en, this message translates to:
-  /// **'No. It only receives totals you preview and approve, never transaction details or account numbers. It cannot change your data.'**
+  /// **'No. The health score and forecasts are calculated on your device. Nothing is sent to any AI service.'**
   String get helpA6;
 
   /// No description provided for @helpVersion.

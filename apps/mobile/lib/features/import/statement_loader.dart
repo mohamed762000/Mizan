@@ -28,8 +28,8 @@ Future<List<List<String>>?> pickTable() async {
   return table.where((r) => r.any((c) => c.trim().isNotEmpty)).toList();
 }
 
-/// File + column mapping + account picker shared by import and
-/// reconciliation. Calls [onParsed] whenever the result changes.
+/// File + column mapping + account picker used by import.
+/// Calls [onParsed] whenever the result changes.
 class StatementLoader extends ConsumerStatefulWidget {
   const StatementLoader({super.key, required this.onParsed});
 

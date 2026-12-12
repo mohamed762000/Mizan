@@ -88,7 +88,7 @@ STRINGS = {
     'accountUnarchive': ('Unarchive account', 'إلغاء أرشفة الحساب'),
     'accountArchiveHint': ('Archived accounts keep their history and balance.', 'الحسابات المؤرشفة تحتفظ بسجلها ورصيدها.'),
     'accountAdjust': ('Adjust balance', 'تعديل الرصيد'),
-    'accountAdjustHint': ('Enter the real balance. The difference is saved as a logged adjustment.', 'أدخل الرصيد الفعلي. يُسجل الفرق كتعديل في سجل النشاط.'),
+    'accountAdjustHint': ('Enter the real balance. The difference is saved as an adjustment.', 'أدخل الرصيد الفعلي. يُسجل الفرق كعملية تعديل.'),
     'accountActualBalance': ('Actual balance', 'الرصيد الفعلي'),
     'accountTransactions': ('Transactions', 'العمليات'),
     'trashTitle': ('Trash', 'سلة المحذوفات'),
