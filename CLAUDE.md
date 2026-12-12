@@ -18,7 +18,7 @@
 - Decision: money as integer minor units, postings ledger, balance = opening + sum(delta) — Reason: no float errors, single source of balances
 - Decision: goals/emergency fund as earmarks, not accounts — Reason: simpler (D5)
 - Decision: E2EE sync via libsodium XChaCha20-Poly1305 + X25519 sealed boxes over Supabase anonymous auth, LWW per record group, transaction conflicts resolved by user — Reason: server must never read data; Supabase gives no E2EE itself
-- Decision: "Ask the AI assistant" removed by owner (ADR 0006); app sends nothing to any AI provider; advisor screen is on-device only; ai-advisor Edge Function left deployed but unused
+- Decision: "Ask the AI assistant" removed by owner (ADR 0006); app sends nothing to any AI provider; advisor screen is on-device only; ai-advisor function replaced by a 410 stub, AI quota table/function dropped; owner deletes function + GEMINI_API_KEY in dashboard
 - Decision: zakat, statement reconciliation, rates screen and activity log removed by owner (ADR 0004, 0005); search kept on dashboard only — Reason: owner simplified scope
 - Decision: delete_my_vault deletes vault + all members' anonymous auth users, works without vault — Reason: store data-deletion requirement and privacy policy promise
 - Decision: ITSAppUsesNonExemptEncryption not set in Info.plist — Reason: export compliance is the user's legal decision

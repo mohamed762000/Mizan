@@ -16,7 +16,6 @@
 apps/mobile/            تطبيق Flutter (الواجهة + قاعدة البيانات المحلية المشفّرة)
 packages/mizan_core/    النواة المالية: Dart خالص، من غير Flutter، وعليها اختبارات
 supabase/migrations/    خادم المزامنة المشفّرة (الجداول + RLS + الدوال)
-supabase/functions/     دالة ai-advisor (التطبيق مبقاش بيستخدمها، ADR 0006)
 docs/                   الـ PRD، وتقارير المراحل، وسجل القرارات (ADR)، ونصوص المتاجر
 tools/                  أدوات مساعدة (النصوص، والأيقونة)
 codemagic.yaml          البناء والنشر على Codemagic
