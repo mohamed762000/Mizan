@@ -11,12 +11,18 @@ import '../../data/repositories/planning_repository.dart';
 import '../common/coming_soon_screen.dart';
 import '../debts/debts_screen.dart';
 
-/// Five-tab navigation (PRD §3) with the (+) button on every tab.
+/// Five-tab navigation (PRD §3) with the (+) button on every tab, except
+/// screens listed in [_noQuickAdd].
 /// Phones get a bottom bar; tablets get a side rail.
 class AppShell extends ConsumerWidget {
-  const AppShell({super.key, required this.shell});
+  const AppShell({super.key, required this.shell, this.location = ''});
 
   final StatefulNavigationShell shell;
+
+  /// Current path, to hide the (+) button where it does not belong.
+  final String location;
+
+  static const _noQuickAdd = {Routes.advisor};
 
   void _select(int index) => shell.goBranch(index, initialLocation: index == shell.currentIndex);
 
@@ -30,6 +36,7 @@ class AppShell extends ConsumerWidget {
       (Icons.handshake_outlined, Icons.handshake_rounded, l.navDebts),
       (Icons.menu_rounded, Icons.menu_open_rounded, l.navMore),
     ];
+    final showFab = !_noQuickAdd.contains(location);
     final fab = FloatingActionButton(
       key: const ValueKey('quick-add'),
       tooltip: l.quickAdd,
@@ -46,7 +53,7 @@ class AppShell extends ConsumerWidget {
               selectedIndex: shell.currentIndex,
               onDestinationSelected: _select,
               labelType: NavigationRailLabelType.all,
-              leading: Padding(padding: const EdgeInsets.symmetric(vertical: Space.lg), child: fab),
+              leading: showFab ? Padding(padding: const EdgeInsets.symmetric(vertical: Space.lg), child: fab) : null,
               destinations: [
                 for (final (icon, selected, label) in destinations)
                   NavigationRailDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: Text(label)),
@@ -60,7 +67,7 @@ class AppShell extends ConsumerWidget {
     }
     return Scaffold(
       body: shell,
-      floatingActionButton: fab,
+      floatingActionButton: showFab ? fab : null,
       bottomNavigationBar: NavigationBar(
         selectedIndex: shell.currentIndex,
         onDestinationSelected: _select,

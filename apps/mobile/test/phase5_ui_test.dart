@@ -28,6 +28,7 @@ void main() {
       final services = await readyServices();
       await pumpApp(tester, services);
       await openMore(tester, 'AI advisor');
+      expect(find.byKey(const ValueKey('quick-add')), findsNothing);
       expect(find.text('Financial advisor'), findsOneWidget);
       // With no history the score is not invented.
       expect(find.textContaining('full months of transactions'), findsWidgets);

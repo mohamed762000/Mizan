@@ -127,7 +127,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         ],
       ),
       StatefulShellRoute.indexedStack(
-        builder: (_, _, shell) => BackgroundJobs(child: AppShell(shell: shell)),
+        builder: (_, state, shell) => BackgroundJobs(child: AppShell(shell: shell, location: state.uri.path)),
         branches: [
           StatefulShellBranch(
             routes: [
