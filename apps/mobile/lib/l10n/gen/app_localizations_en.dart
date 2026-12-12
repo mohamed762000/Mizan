@@ -219,9 +219,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unlockTitle => 'MIZAN is locked';
 
   @override
-  String get dashboardTitle => 'Overview';
-
-  @override
   String get dashboardCustomize => 'Customize';
 
   @override

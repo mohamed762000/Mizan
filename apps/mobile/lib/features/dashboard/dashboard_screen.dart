@@ -7,7 +7,9 @@ import '../../app/planning_providers.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
 import '../../data/repositories/planning_repository.dart';
+import '../../design/colors.dart';
 import '../../design/formats.dart';
+import '../../design/mizan_logo.dart';
 import '../budgets/budgets_screen.dart';
 import '../recurring/recurring_screen.dart';
 import '../../data/models.dart';
@@ -30,7 +32,8 @@ class DashboardScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l.dashboardTitle),
+        titleSpacing: Space.lg,
+        title: const _BrandTitle(),
         actions: [
           IconButton(
             key: const ValueKey('open-search'),
@@ -319,6 +322,56 @@ class _MonthTotalCard extends ConsumerWidget {
                   ),
               ],
             ),
+    );
+  }
+}
+
+
+/// The app name as the home screen title: the mark next to a bold,
+/// gradient wordmark in the brand colours. Shrinks to fit narrow screens.
+class _BrandTitle extends StatelessWidget {
+  const _BrandTitle();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final gradient = LinearGradient(
+      colors: dark ? const [MizanColors.white, Color(0xFF93C5FD)] : const [MizanColors.navy, MizanColors.blue],
+    );
+    final latin = Localizations.localeOf(context).languageCode != 'ar';
+    return Semantics(
+      header: true,
+      label: l.appName,
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          MizanLogo(size: 36, onDark: dark),
+          const SizedBox(width: Space.sm),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerStart,
+              child: ShaderMask(
+                blendMode: BlendMode.srcIn,
+                shaderCallback: (bounds) => gradient.createShader(Offset.zero & bounds.size),
+                child: Text(
+                  l.appName,
+                  key: const ValueKey('brand-title'),
+                  style: TextStyle(
+                    fontSize: 28,
+                    fontWeight: FontWeight.w800,
+                    height: 1.1,
+                    letterSpacing: latin ? 3 : 0,
+                    color: MizanColors.white,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

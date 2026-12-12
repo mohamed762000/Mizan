@@ -497,12 +497,6 @@ abstract class AppLocalizations {
   /// **'MIZAN is locked'**
   String get unlockTitle;
 
-  /// No description provided for @dashboardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get dashboardTitle;
-
   /// No description provided for @dashboardCustomize.
   ///
   /// In en, this message translates to:

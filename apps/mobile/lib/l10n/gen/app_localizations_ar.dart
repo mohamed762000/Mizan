@@ -217,9 +217,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get unlockTitle => 'ميزان مقفل';
 
   @override
-  String get dashboardTitle => 'نظرة عامة';
-
-  @override
   String get dashboardCustomize => 'تخصيص';
 
   @override
@@ -2119,5 +2116,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get txDeleteLinkedConfirm =>
-      'الدفعة دي جاية من فاتورة أو دين. لو مسحتها، الدفعة هتتلغي كمان: الفاتورة هترجع مستحقة، أو المبلغ هيرجع على الدين.';
+      'هذه الدفعة من فاتورة أو دين. حذفها يلغي الدفعة أيضاً: تعود الفاتورة مستحقة، أو يعود المبلغ إلى الدين.';
 }

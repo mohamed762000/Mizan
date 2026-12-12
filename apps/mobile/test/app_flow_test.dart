@@ -69,7 +69,7 @@ void main() {
     await enterPin(tester, '123456');
 
     // Dashboard shows the real total with Western digits.
-    expect(find.text('Overview'), findsOneWidget);
+    expect(find.byKey(const ValueKey('brand-title')), findsOneWidget);
     expect(find.text('EGP 1,500.50'), findsOneWidget);
     expect(find.text('1 account'), findsOneWidget);
     expect(await keyStore.pinHash(), 'fake:123456');
@@ -110,7 +110,7 @@ void main() {
     expect(find.text('Wrong PIN'), findsOneWidget);
 
     await enterPin(tester, '2468');
-    expect(find.text('Overview'), findsOneWidget);
+    expect(find.byKey(const ValueKey('brand-title')), findsOneWidget);
 
     await disposeApp(tester, services);
   }, timeout: timeout);
