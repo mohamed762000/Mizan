@@ -693,18 +693,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get activityTitle => 'سجل النشاط';
-
-  @override
-  String get activityEmpty => 'لا يوجد نشاط بعد.';
-
-  @override
-  String get activityBefore => 'قبل';
-
-  @override
-  String get activityAfter => 'بعد';
-
-  @override
   String get ratesTitle => 'أسعار الصرف';
 
   @override
@@ -733,9 +721,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get moreTrash => 'سلة المحذوفات';
-
-  @override
-  String get moreActivity => 'سجل النشاط';
 
   @override
   String get moreRates => 'أسعار الصرف';

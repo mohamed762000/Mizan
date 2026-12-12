@@ -695,18 +695,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get activityTitle => 'Activity log';
-
-  @override
-  String get activityEmpty => 'No activity yet.';
-
-  @override
-  String get activityBefore => 'Before';
-
-  @override
-  String get activityAfter => 'After';
-
-  @override
   String get ratesTitle => 'Exchange rates';
 
   @override
@@ -735,9 +723,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get moreTrash => 'Trash';
-
-  @override
-  String get moreActivity => 'Activity log';
 
   @override
   String get moreRates => 'Exchange rates';

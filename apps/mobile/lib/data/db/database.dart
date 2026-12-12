@@ -15,7 +15,6 @@ part 'database.g.dart';
   Postings,
   Splits,
   ExchangeRates,
-  ActivityLog,
   Budgets,
   BudgetAlerts,
   Goals,
@@ -33,7 +32,7 @@ class MizanDatabase extends _$MizanDatabase {
   MizanDatabase(super.e);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   /// Tables added in schema v2 (financial engine + planning).
   List<TableInfo<Table, Object?>> get _v2Tables => [
@@ -42,7 +41,6 @@ class MizanDatabase extends _$MizanDatabase {
         postings,
         splits,
         exchangeRates,
-        activityLog,
         budgets,
         budgetAlerts,
         goals,
@@ -78,6 +76,11 @@ class MizanDatabase extends _$MizanDatabase {
             await _createV2Indexes();
             await seedDefaultCategories();
           }
+          if (from < 3) {
+            // The activity log was removed (ADR 0004); its rows held old and
+            // new values, so they are deleted, not kept.
+            await customStatement('DROP TABLE IF EXISTS activity_log');
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -92,7 +95,6 @@ class MizanDatabase extends _$MizanDatabase {
       'CREATE INDEX idx_postings_tx ON postings (transaction_id)',
       'CREATE INDEX idx_splits_tx ON splits (transaction_id)',
       'CREATE INDEX idx_splits_category ON splits (category_id)',
-      'CREATE INDEX idx_activity_at ON activity_log (at)',
       'CREATE INDEX idx_installments_debt ON installments (debt_id, seq)',
       'CREATE INDEX idx_bill_dues_date ON bill_dues (status, due_date)',
       'CREATE UNIQUE INDEX idx_bill_dues_tx ON bill_dues (transaction_id) WHERE transaction_id IS NOT NULL',

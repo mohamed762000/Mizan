@@ -1373,30 +1373,6 @@ abstract class AppLocalizations {
   /// **'{days} days left'**
   String trashDaysLeft(int days);
 
-  /// No description provided for @activityTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity log'**
-  String get activityTitle;
-
-  /// No description provided for @activityEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'No activity yet.'**
-  String get activityEmpty;
-
-  /// No description provided for @activityBefore.
-  ///
-  /// In en, this message translates to:
-  /// **'Before'**
-  String get activityBefore;
-
-  /// No description provided for @activityAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'After'**
-  String get activityAfter;
-
   /// No description provided for @ratesTitle.
   ///
   /// In en, this message translates to:
@@ -1456,12 +1432,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Trash'**
   String get moreTrash;
-
-  /// No description provided for @moreActivity.
-  ///
-  /// In en, this message translates to:
-  /// **'Activity log'**
-  String get moreActivity;
 
   /// No description provided for @moreRates.
   ///

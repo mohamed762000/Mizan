@@ -10,7 +10,6 @@ import '../features/debts/debts_screen.dart';
 import '../features/recurring/recurring_screen.dart';
 import '../features/accounts/account_details_screen.dart';
 import '../features/accounts/accounts_screen.dart';
-import '../features/activity/activity_screen.dart';
 import '../features/categories/categories_screen.dart';
 import '../features/rates/rates_screen.dart';
 import '../features/transactions/transaction_details_screen.dart';
@@ -54,7 +53,6 @@ abstract final class Routes {
   static const about = '/more/about';
   static const categories = '/more/categories';
   static const trash = '/more/trash';
-  static const activity = '/more/activity';
   static const rates = '/more/rates';
   static const notifications = '/notifications';
   static const search = '/search';
@@ -237,10 +235,6 @@ final routerProvider = Provider<GoRouter>((ref) {
                   GoRoute(
                     path: 'trash',
                     builder: (_, _) => const TrashScreen(),
-                  ),
-                  GoRoute(
-                    path: 'activity',
-                    builder: (_, _) => const ActivityScreen(),
                   ),
                   GoRoute(
                     path: 'rates',

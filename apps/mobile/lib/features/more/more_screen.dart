@@ -23,7 +23,6 @@ class MoreScreen extends StatelessWidget {
       (Icons.fact_check_rounded, l.moreReconcile, Routes.reconcile),
       (Icons.auto_awesome_rounded, l.moreAiAdvisor, Routes.advisor),
       (Icons.settings_rounded, l.moreSettings, Routes.settings),
-      (Icons.history_rounded, l.moreActivity, Routes.activity),
       (Icons.delete_outline_rounded, l.moreTrash, Routes.trash),
       (Icons.help_rounded, l.moreHelp, Routes.help),
       (Icons.backup_rounded, l.moreBackup, Routes.backup),

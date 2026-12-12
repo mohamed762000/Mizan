@@ -7,7 +7,6 @@ import '../data/db/database.dart';
 import '../data/db/key_store.dart';
 import '../data/journal.dart';
 import '../data/repositories/accounts_repository.dart';
-import '../data/repositories/activity_repository.dart';
 import '../data/repositories/planning_repository.dart';
 import '../data/repositories/categories_repository.dart';
 import '../data/repositories/rates_repository.dart';
@@ -28,7 +27,6 @@ class AppServices {
     required this.categories,
     required this.transactions,
     required this.rates,
-    required this.activity,
     required this.journal,
     required this.planning,
     required this.reports,
@@ -46,7 +44,6 @@ class AppServices {
   final CategoriesRepository categories;
   final TransactionsRepository transactions;
   final RatesRepository rates;
-  final ActivityRepository activity;
   final Journal journal;
   final PlanningRepository planning;
   final ReportsRepository reports;
@@ -85,7 +82,6 @@ class AppServices {
       categories: CategoriesRepository(db, journal),
       transactions: transactions,
       rates: RatesRepository(db, journal),
-      activity: ActivityRepository(db),
       planning: PlanningRepository(db, journal, transactions),
       reports: ReportsRepository(db),
       settings: settings,

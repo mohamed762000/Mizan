@@ -130,9 +130,6 @@ void main() {
     final may = await txs.watchTotals(DateTime(2026, 5), DateTime(2026, 6), egp).first;
     expect(june.expenses, e(0));
     expect(may.expenses, e(12000));
-    final log = await (db.select(db.activityLog)..where((a) => a.action.equals('update'))).get();
-    expect(log.single.before, contains('10000'));
-    expect(log.single.after, contains('12000'));
   });
 
   test('refunds are linked, capped and reduce expenses', () async {
@@ -280,5 +277,26 @@ void main() {
     expect(rows.single.openingBalanceMinor, 4200);
     expect(await upgraded.select(upgraded.categories).get(), isNotEmpty);
     expect(await upgraded.select(upgraded.transactions).get(), isEmpty);
+  });
+
+  test('upgrading a v2 database deletes the removed activity log', () async {
+    final raw = sqlite3.openInMemory();
+    final fresh = MizanDatabase(NativeDatabase.opened(raw, closeUnderlyingOnClose: false));
+    await fresh.select(fresh.accounts).get();
+    await fresh.close();
+    raw.execute('''
+      CREATE TABLE activity_log (id TEXT NOT NULL PRIMARY KEY, at INTEGER NOT NULL, action TEXT NOT NULL,
+        entity TEXT NOT NULL, entity_id TEXT NOT NULL, before TEXT NULL, after TEXT NULL);
+      INSERT INTO activity_log VALUES ('a1', 0, 'update', 'account', 'x', '{"name":"old"}', '{"name":"new"}');
+      PRAGMA user_version = 2;
+    ''');
+    final upgraded = MizanDatabase(NativeDatabase.opened(raw));
+    addTearDown(upgraded.close);
+    await upgraded.select(upgraded.accounts).get();
+    final left = await upgraded
+        .customSelect("SELECT name FROM sqlite_master WHERE name = 'activity_log'")
+        .get();
+    expect(left, isEmpty);
+    expect(await upgraded.select(upgraded.categories).get(), isNotEmpty);
   });
 }

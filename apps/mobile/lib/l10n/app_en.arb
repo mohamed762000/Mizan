@@ -299,10 +299,6 @@
       }
     }
   },
-  "activityTitle": "Activity log",
-  "activityEmpty": "No activity yet.",
-  "activityBefore": "Before",
-  "activityAfter": "After",
   "ratesTitle": "Exchange rates",
   "ratesEmpty": "No rates yet. Add one manually.",
   "ratesAdd": "Add rate",
@@ -313,7 +309,6 @@
   "ratesHint": "Updating a rate never changes past transactions.",
   "moreCategories": "Categories",
   "moreTrash": "Trash",
-  "moreActivity": "Activity log",
   "moreRates": "Exchange rates",
   "cardNet": "Net: {amount}",
   "@cardNet": {

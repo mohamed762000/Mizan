@@ -168,23 +168,6 @@ class ExchangeRates extends Table with SyncedRecord {
   DateTimeColumn get asOf => dateTime()();
 }
 
-/// Who changed what and when, with old and new values (PRD §20).
-@DataClassName('ActivityRow')
-class ActivityLog extends Table {
-  TextColumn get id => text()();
-  DateTimeColumn get at => dateTime()();
-
-  /// create, update, delete, restore, purge, adjust, pay, close, reopen...
-  TextColumn get action => text()();
-  TextColumn get entity => text()();
-  TextColumn get entityId => text()();
-  TextColumn get before => text().nullable()();
-  TextColumn get after => text().nullable()();
-
-  @override
-  Set<Column> get primaryKey => {id};
-}
-
 // ---------------------------------------------------------------------------
 // Phase 3 – planning and commitments (schema v2)
 // ---------------------------------------------------------------------------

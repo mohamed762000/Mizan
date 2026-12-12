@@ -206,8 +206,6 @@ void main() {
       await expectLater(txs.save(late, baseCurrency: egp), throwsA(isA<TxException>()));
       await plan.reopenPeriod(closed.id);
       await txs.save(late, baseCurrency: egp);
-      final log = await (db.select(db.activityLog)..where((a) => a.entity.equals('period'))).get();
-      expect(log.map((a) => a.action), containsAll(['close', 'reopen']));
     });
   });
 }

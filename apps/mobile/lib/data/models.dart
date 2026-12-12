@@ -197,22 +197,3 @@ class TxFilter {
       );
 }
 
-class ActivityEntry {
-  const ActivityEntry({
-    required this.id,
-    required this.at,
-    required this.action,
-    required this.entity,
-    required this.entityId,
-    this.before,
-    this.after,
-  });
-
-  final String id;
-  final DateTime at;
-  final String action;
-  final String entity;
-  final String entityId;
-  final String? before;
-  final String? after;
-}

@@ -242,7 +242,6 @@ final accountTxProvider = StreamProvider.family<List<Tx>, String>(
 
 final trashProvider = StreamProvider<List<Tx>>((ref) => ref.watch(servicesProvider).transactions.watchTrash());
 
-final activityProvider = StreamProvider<List<ActivityEntry>>((ref) => ref.watch(servicesProvider).activity.watch());
 
 final ratesProvider = StreamProvider<List<ExchangeRate>>((ref) => ref.watch(servicesProvider).rates.watchAll());
 
