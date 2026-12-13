@@ -6,11 +6,8 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
-	<!-- Google's sample AdMob app ID: the SDK needs one to start. iOS has no
-	     AdMob app of its own yet, so store builds show no ads on iPhone
-	     (ADR 0008). Replace with the iOS app ID once it exists. -->
 	<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-3940256099942544~1458002511</string>
+	<string>ca-app-pub-4471463654588927~6118957147</string>
 	<key>CFBundleDisplayName</key>
 	<string>MIZAN</string>
 	<key>CFBundleLocalizations</key>

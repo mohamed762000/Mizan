@@ -11,7 +11,7 @@
 |---|---|---|
 | معرّف التطبيق (Android applicationId / iOS Bundle ID) | `com.mizanapp.mizan` | بعد أول رفع على المتجر **مستحيل يتغير**. لو عايز معرّف تاني (مثلاً باسم دومين بتملكه) قولّي قبل الرفع. |
 | اسم التطبيق في المتجر | MIZAN / ميزان | لازم يكون متاح في المتجرين. |
-| رابط سياسة الخصوصية | لسه | المتجرين بيطلبوه إلزامياً. السياسة نفسها من غير إيميل (بقرارك)، لكن حساب المطوّر في Google Play وApple لسه بيطلب وسيلة تواصل في صفحة التطبيق. |
+| رابط سياسة الخصوصية | ✅ https://mizanapp.shipstatic.com/privacy-ar.html (والإنجليزي privacy-en.html) | المتجرين بيطلبوه إلزامياً. السياسة نفسها من غير إيميل (بقرارك)، لكن حساب المطوّر في Google Play وApple لسه بيطلب وسيلة تواصل في صفحة التطبيق. |
 
 ---
 
@@ -88,17 +88,11 @@ keytool -genkey -v -keystore mizan-upload.jks -keyalg RSA -keysize 2048 -validit
 
 ---
 
-## 5) رابط سياسة الخصوصية
-
-النص جاهز: `docs/store/PRIVACY_POLICY_AR.md` و`PRIVACY_POLICY_EN.md`.
-لازم يبقى على رابط عام. اختيارات:
-- **GitHub Pages** (مجاني): محتاج مستودع عام أو خطة GitHub مدفوعة.
-- **Google Sites / Notion عام** (مجاني).
-- دومين خاص بيك (حوالي 10-15 دولار/سنة) — شكله أحترف.
-
-سياسة الخصوصية مفيهاش إيميل (بقرارك). طلبات الحذف بتتم من جوه التطبيق.
-
----
+## 5) رابط سياسة الخصوصية وموقع المطوّر
+- الموقع: https://mizanapp.shipstatic.com (ShipStatic، خطة مجانية).
+- سياسة الخصوصية: `/privacy-ar.html` و`/privacy-en.html`. وملف AdMob: `/app-ads.txt`.
+- اكتب **https://mizanapp.shipstatic.com** كـ "Website" في Google Play وApp Store، علشان AdMob يلاقي app-ads.txt.
+- لتحديث الموقع: عدّل `docs/store/PRIVACY_POLICY_*.md`، شغّل `python3 tools/build_site.py`، وانشر `docs/site` تاني.
 
 ## 6) Checklist قبل الضغط على Publish
 

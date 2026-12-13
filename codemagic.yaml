@@ -104,7 +104,7 @@ workflows:
       - name: Set up local.properties
         script: echo "flutter.sdk=$HOME/programs/flutter" > "$CM_BUILD_DIR/apps/mobile/android/local.properties"
       - name: Build release-mode APK (test signing, not for the store)
-        script: flutter build apk --release --split-per-abi --dart-define=ADS_LIVE=true --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+        script: flutter build apk --release --split-per-abi --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
     artifacts:
       - build/app/outputs/flutter-apk/*.apk
 
@@ -160,7 +160,7 @@ workflows:
           cd "$CM_BUILD_DIR/packages/mizan_core" && dart test
           cd "$CM_BUILD_DIR/apps/mobile" && flutter test
       - name: Build app bundle
-        script: flutter build appbundle --release --dart-define=ADS_LIVE=true --build-number=$BUILD_NUMBER --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+        script: flutter build appbundle --release --build-number=$BUILD_NUMBER --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
     artifacts:
       - build/app/outputs/bundle/release/*.aab
       - build/app/outputs/mapping/release/mapping.txt
@@ -190,7 +190,7 @@ workflows:
           cd "$CM_BUILD_DIR/packages/mizan_core" && dart test
           cd "$CM_BUILD_DIR/apps/mobile" && flutter test
       - name: Build IPA
-        script: flutter build ipa --release --dart-define=ADS_LIVE=true --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
+        script: flutter build ipa --release --build-number=$BUILD_NUMBER --export-options-plist=/Users/builder/export_options.plist --dart-define=SUPABASE_URL="$SUPABASE_URL" --dart-define=SUPABASE_PUBLISHABLE_KEY="$SUPABASE_PUBLISHABLE_KEY"
     artifacts:
       - build/ios/ipa/*.ipa
     publishing:

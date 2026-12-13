@@ -1,6 +1,6 @@
 # MIZAN — Privacy Policy
 
-_Last updated: [DATE]_
+_Last updated: 2026-12-13_
 
 MIZAN is a personal finance app. It is built to keep your financial data on your device and under your control.
 
