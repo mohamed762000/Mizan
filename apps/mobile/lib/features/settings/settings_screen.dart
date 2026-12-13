@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/ads.dart';
 import '../../app/background_jobs.dart';
 import '../../app/providers.dart';
 import '../../app/router.dart';
@@ -122,6 +123,20 @@ class SettingsScreen extends ConsumerWidget {
                   title: Text(l.syncTitle),
                   trailing: const Icon(Icons.chevron_right_rounded),
                   onTap: () => context.push(Routes.devices),
+                ),
+                // Shown only where Google's consent rules require a way back
+                // to the ad privacy choices (e.g. Europe).
+                FutureBuilder<bool>(
+                  future: Ads.privacyOptionsRequired(),
+                  builder: (context, snap) => snap.data != true
+                      ? const SizedBox.shrink()
+                      : ListTile(
+                          contentPadding: EdgeInsets.zero,
+                          leading: const Icon(Icons.privacy_tip_outlined),
+                          title: Text(l.adPrivacyChoices),
+                          trailing: const Icon(Icons.chevron_right_rounded),
+                          onTap: Ads.showPrivacyOptions,
+                        ),
                 ),
               ],
             ),

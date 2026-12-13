@@ -6,7 +6,10 @@ MIZAN is a personal finance app. It is built to keep your financial data on your
 
 ## 1. Where your data lives
 - Accounts, transactions, budgets, goals, debts, notes and settings are stored **on your device only**, in a database encrypted with a key kept in the device's secure storage (Android Keystore / iOS Keychain).
-- We do not run ads. We do not use analytics or tracking SDKs. We do not sell or share data.
+- The app shows banner ads from **Google AdMob** on the Home and Reports screens only. The ads SDK sends Google device data: the advertising ID, IP address (and an approximate location from it), device type, and how you interact with ads. **Your financial data is never sent**; it is encrypted on your device and the ads SDK has no access to it.
+- In some regions (such as the EEA and UK) you are asked for consent before personalized ads, and you can change your choice in **Settings → Ad privacy choices**. You can also reset your advertising ID or opt out of ad personalization in your device settings.
+- Google's privacy policy: https://policies.google.com/privacy
+- We use no other analytics or tracking SDKs, and we do not sell your data.
 
 ## 2. Optional features that use the internet
 These are **off until you turn them on**:

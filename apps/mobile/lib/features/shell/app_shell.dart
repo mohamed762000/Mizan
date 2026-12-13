@@ -5,6 +5,7 @@ import 'package:mizan_core/mizan_core.dart';
 
 import '../../app/router.dart';
 import '../capture/smart_entry.dart';
+import '../../design/ad_banner.dart';
 import '../../design/spacing.dart';
 import '../../l10n/gen/app_localizations.dart';
 import '../../data/repositories/planning_repository.dart';
@@ -26,6 +27,10 @@ class AppShell extends ConsumerWidget {
   static bool showsQuickAdd(String location) =>
       location == Routes.home || location == Routes.transactions;
 
+  /// Pages that carry the ad banner (ADR 0008). Never the lock screen or
+  /// a form, and the banner sits below the (+) button, never under it.
+  static bool showsAd(String location) => location == Routes.home || location == Routes.reports;
+
   /// Every tab opens on its own root page, so leaving a sub-page (e.g.
   /// More > Settings) and coming back shows the tab itself again.
   void _select(int index) => shell.goBranch(index, initialLocation: true);
@@ -41,6 +46,9 @@ class AppShell extends ConsumerWidget {
       (Icons.menu_rounded, Icons.menu_open_rounded, l.navMore),
     ];
     final showFab = showsQuickAdd(location);
+    // One banner kept alive across tabs, so switching back does not load
+    // a new ad each time.
+    final ad = Visibility(visible: showsAd(location), maintainState: true, child: const AdBanner());
     final fab = FloatingActionButton(
       key: const ValueKey('quick-add'),
       tooltip: l.quickAdd,
@@ -68,7 +76,7 @@ class AppShell extends ConsumerWidget {
               ],
             ),
             const VerticalDivider(width: 1),
-            Expanded(child: shell),
+            Expanded(child: Column(children: [Expanded(child: shell), ad])),
           ],
         ),
       );
@@ -78,7 +86,11 @@ class AppShell extends ConsumerWidget {
       floatingActionButton: showFab ? fab : null,
       // Five short labels side by side: very large system text would wrap
       // them, so the bar caps its own text size (pages still scale fully).
-      bottomNavigationBar: MediaQuery.withClampedTextScaling(
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          ad,
+          MediaQuery.withClampedTextScaling(
         maxScaleFactor: 1.3,
         child: NavigationBar(
         selectedIndex: shell.currentIndex,
@@ -88,6 +100,8 @@ class AppShell extends ConsumerWidget {
             NavigationDestination(icon: Icon(icon), selectedIcon: Icon(selected), label: label),
         ],
       ),
+      ),
+        ],
       ),
     );
   }

@@ -621,5 +621,6 @@
   "budgetTools": "أدوات التخطيط",
   "budgetUsed": "استُخدم {percent}%",
   "budgetSetHint": "حدّد مبلغاً للشهر لمتابعة إنفاقك.",
-  "limitNone": "بدون حد"
+  "limitNone": "بدون حد",
+  "adPrivacyChoices": "خيارات الخصوصية للإعلانات"
 }

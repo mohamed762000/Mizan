@@ -2115,4 +2115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get limitNone => 'No limit';
+
+  @override
+  String get adPrivacyChoices => 'Ad privacy choices';
 }

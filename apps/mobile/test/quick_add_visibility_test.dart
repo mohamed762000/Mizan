@@ -32,4 +32,13 @@ void main() {
       expect(AppShell.showsQuickAdd(path), isFalse, reason: path);
     }
   });
+
+  test('the ad banner shows on Home and Reports only, never on forms', () {
+    for (final path in ['/home', '/more/reports']) {
+      expect(AppShell.showsAd(path), isTrue, reason: path);
+    }
+    for (final path in ['/transactions', '/tx/new/expense', '/budgets', '/debts', '/more', '/more/settings', '/budgets/bills']) {
+      expect(AppShell.showsAd(path), isFalse, reason: path);
+    }
+  });
 }

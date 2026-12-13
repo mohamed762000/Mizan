@@ -2098,4 +2098,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get limitNone => 'بدون حد';
+
+  @override
+  String get adPrivacyChoices => 'خيارات الخصوصية للإعلانات';
 }

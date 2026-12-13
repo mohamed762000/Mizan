@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mizan_core/mizan_core.dart';
@@ -5,6 +7,7 @@ import 'package:mizan_core/mizan_core.dart';
 import '../data/repositories/planning_repository.dart';
 import '../design/formats.dart';
 import '../l10n/gen/app_localizations.dart';
+import 'ads.dart';
 import 'planning_providers.dart';
 import 'providers.dart';
 import 'sync_providers.dart';
@@ -52,6 +55,8 @@ class _BackgroundJobsState extends ConsumerState<BackgroundJobs> {
       _ranRecurring = true;
       _runRecurring();
       _runAutoBackup();
+      // After unlock, so Google's consent form never covers the PIN screen.
+      unawaited(Ads.start());
     }
   }
 

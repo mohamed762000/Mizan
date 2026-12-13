@@ -19,7 +19,7 @@
 **خصوصيتك أولاً**
 • البيانات على جهازك في قاعدة مشفّرة، وقفل برمز أو بصمة.
 • المزامنة بين أجهزتك مشفّرة من طرف لطرف، والخادم مش بيقدر يقرأها.
-• بدون إعلانات، وبدون تتبّع، وبدون تسجيل بالإيميل.
+• إعلانات بانر بسيطة في الرئيسية والتقارير بس، ومن غير تسجيل بالإيميل.
 • نسخ احتياطي مشفّر بكلمة سر إنت بتحددها.
 
 ميزان أداة تنظيم شخصية، ومش بيقدّم استشارات مالية أو استثمارية أو فتاوى شرعية.
@@ -43,7 +43,7 @@ MIZAN is a personal finance app built so your data stays yours.
 **Privacy first**
 • Data is stored in an encrypted database on your device, locked with a PIN or biometrics.
 • Sync between your devices is end-to-end encrypted; our server cannot read it.
-• No ads, no tracking, no email sign-up.
+• Light banner ads on Home and Reports only, and no email sign-up.
 • Encrypted backups protected by a password you choose.
 
 MIZAN is a personal organization tool. It does not provide financial, investment or religious advice.

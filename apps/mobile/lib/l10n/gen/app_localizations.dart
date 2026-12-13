@@ -3826,6 +3826,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No limit'**
   String get limitNone;
+
+  /// No description provided for @adPrivacyChoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad privacy choices'**
+  String get adPrivacyChoices;
 }
 
 class _AppLocalizationsDelegate

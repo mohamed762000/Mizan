@@ -20,7 +20,13 @@
 | Photos | **No** | — | — | — | قراءة الإيصال على الجهاز. |
 | Location, Contacts, Messages, Personal info (name/email/phone) | **No** | — | — | — | — |
 
-- Ads: **No**. Analytics/crash SDKs: **لا يوجد**.
+- Ads: **Yes** (Google AdMob banners). Analytics/crash SDKs: **لا يوجد**.
+- بسبب AdMob لازم تعلن في Google Play Data safety (راجعها على صفحة جوجل الرسمية لإفصاحات AdMob قبل التقديم):
+  - **Device or other IDs** (معرّف الإعلانات): بيتجمع ويتشارك مع جوجل، للإعلانات.
+  - **Approximate location** (من الـ IP): بيتجمع، للإعلانات.
+  - **App interactions / diagnostics** المتعلقة بالإعلان: بيتجمع، للإعلانات ومنع الاحتيال.
+- في App Store (App Privacy): Identifiers + Usage data + Coarse location، مستخدمة في Third-Party Advertising.
+- في Play Console: جاوب **Yes** على "Does your app contain ads?".
 
 ## Apple — App Privacy
 
